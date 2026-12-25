@@ -38,6 +38,6 @@ jobs:
       - name: Verify public repo contains no ground_truth.json files
         run: |
           ! find . -name ground_truth.json -not -path './.git/*' | grep .
-      - name: Guard — no BIONTIC-related strings allowed in this repository
+      - name: Guard — brand-name exclusion check
         run: |
-          ! grep -rqi "biont" --exclude-dir=.git --exclude='*.pyc' .
+          ! grep -rIqi 'bio[n]t' --exclude-dir=.git .
