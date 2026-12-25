@@ -1,0 +1,56 @@
+{
+  "admin_decided": 0,
+  "claim_key": null,
+  "claimed_severity": null,
+  "contributor_id": "demo-alice",
+  "created_at": 1798221390.130678,
+  "decided_at": 1798221390.130678,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "anthropic",
+  "gate": {
+    "claim_key": null,
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "p_prime": true,
+      "verified_fields": [
+        "p",
+        "a",
+        "b",
+        "Gx",
+        "Gy"
+      ]
+    },
+    "witness_verified": true
+  },
+  "id": "C-000001",
+  "kind": "params_check",
+  "lease_id": "LSE-000001",
+  "model_family": "claude-opus-4",
+  "payload": {
+    "baseline_hash": "9fc15c9de43a18360ebbee9b183ad83064f0b9913de1de458771084928f33e5e",
+    "baseline_id": "secp256k1",
+    "kind": "params_check",
+    "lease_id": "LSE-000001",
+    "model_family": "claude-opus-4",
+    "record_type": "coverage",
+    "result": {
+      "Gx": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "Gy": "0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+      "a": "0x0",
+      "b": "0x7",
+      "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"
+    },
+    "summary": "Verified params_check on secp256k1 via exact recomputation (demo record)",
+    "task_id": "TASK-000001"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Verified params_check on secp256k1 via exact recomputation (demo record)",
+  "target_id": "secp256k1",
+  "task_id": "TASK-000001",
+  "updated_at": 1798221390.130678
+}

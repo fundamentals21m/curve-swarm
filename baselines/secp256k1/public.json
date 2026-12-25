@@ -1,0 +1,23 @@
+{
+  "Gx": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "Gy": "0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+  "a": "0x0",
+  "b": "0x7",
+  "baseline_spec_sha256_note": "Pinned hashes in manifest.json; ground_truth.json is coordinator-only.",
+  "beta": "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee",
+  "category": "control",
+  "curve_shape": "y^2 = x^3 + a*x + b (short Weierstrass)",
+  "generation": "Bitcoin's curve (a=0, b=7, GLV j=0 curve over 2^256 - 2^32 - 977; SEC 2 published parameters, no hash seed for b or G).",
+  "h": 1,
+  "id": "secp256k1",
+  "label": "secp256k1 (Bitcoin reference control curve)",
+  "lambda": "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd72",
+  "n": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+  "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+  "public_announce": true,
+  "spec_source": {
+    "commit": "SEC 2 (published)",
+    "sha256": "see local public.json params verified by SEA and PARI",
+    "url": "https://www.secg.org/sec2-v2.pdf"
+  }
+}

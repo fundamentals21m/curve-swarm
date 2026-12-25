@@ -1,0 +1,19 @@
+{
+  "completed_slots": 0,
+  "created_at": 1798221390.9622242,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000005",
+  "kind": "factorization",
+  "payload": {
+    "target": "twist_order"
+  },
+  "priority": 80,
+  "record_type": "coverage",
+  "scope": "Scope [demo] Twist factorization task",
+  "skill_track": "hybrid",
+  "slots": 4,
+  "status": "open",
+  "target_id": "secp256k1",
+  "title": "[demo] Twist factorization task"
+}

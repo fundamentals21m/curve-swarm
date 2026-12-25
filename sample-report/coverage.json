@@ -1,0 +1,65 @@
+{
+  "coverage_matrix": {
+    "bk383": {
+      "label": "bk383 (rbitcoin bip-bk-curves draft)",
+      "public_announce": true,
+      "is_canary_hidden": false,
+      "by_kind": {
+        "params_check": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        }
+      },
+      "machine_verified_coverage_records": 1,
+      "self_reported_coverage_records": 0
+    },
+    "bk511": {
+      "label": "bk511 (rbitcoin bip-bk-curves draft)",
+      "public_announce": true,
+      "is_canary_hidden": false,
+      "by_kind": {
+        "rho": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        }
+      },
+      "machine_verified_coverage_records": 1,
+      "self_reported_coverage_records": 0
+    },
+    "p521": {
+      "label": "NIST P-521 (secp521r1)",
+      "public_announce": true,
+      "is_canary_hidden": false,
+      "by_kind": {},
+      "machine_verified_coverage_records": 0,
+      "self_reported_coverage_records": 0
+    },
+    "secp256k1": {
+      "label": "secp256k1 (Bitcoin reference control curve)",
+      "public_announce": true,
+      "is_canary_hidden": false,
+      "by_kind": {
+        "params_check": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "point_vectors": {
+          "open_tasks": 1,
+          "slots_total": 2,
+          "slots_completed": 1
+        },
+        "factorization": {
+          "open_tasks": 1,
+          "slots_total": 4,
+          "slots_completed": 0
+        }
+      },
+      "machine_verified_coverage_records": 2,
+      "self_reported_coverage_records": 0
+    }
+  },
+  "known_factor_counts": {}
+}

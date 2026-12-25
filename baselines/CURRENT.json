@@ -1,0 +1,20 @@
+{
+  "baselines": {
+    "bk383": {
+      "baseline_hash": "95435bb10843326df4841ad9ff81ab5e22096384bd839db2f34364d0d32069ff",
+      "public_announce": true
+    },
+    "bk511": {
+      "baseline_hash": "25ae2c5476d5a926bbc8418227f668a79a4155d4161d7a75f6fcd3c65cb92fc3",
+      "public_announce": true
+    },
+    "p521": {
+      "baseline_hash": "7b291d8044839443fca4eba38c226936065dc4283c06dc572ea4304f2d4f4fe0",
+      "public_announce": true
+    },
+    "secp256k1": {
+      "baseline_hash": "9fc15c9de43a18360ebbee9b183ad83064f0b9913de1de458771084928f33e5e",
+      "public_announce": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+state/
+backups/
+reports/site/
+records_export/
+.last_snapshot.json
+baselines/*/ground_truth.json

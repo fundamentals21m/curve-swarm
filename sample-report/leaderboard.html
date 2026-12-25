@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Participation Points Leaderboard</title>
+<meta property="og:title" content="Participation Points Leaderboard">
+<meta property="og:description" content="Coverage is not assurance">
+<meta property="og:image" content="https://example.org/curve-swarm/points_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://example.org/curve-swarm/points_og.png">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0b1220;color:#e2e8f0;margin:0;padding:0;line-height:1.55}
+a{color:#38bdf8;text-decoration:none} a:hover{text-decoration:underline}
+header{background:#0f172a;border-bottom:2px solid #38bdf8;padding:20px 28px}
+header h1{margin:0 0 6px;font-size:24px;color:#f8fafc}
+.banner{margin:16px 28px;padding:12px 16px;background:#1e293b;border-left:4px solid #f59e0b;color:#fde68a;font-weight:600}
+nav{padding:8px 28px;background:#0f172a;border-bottom:1px solid #1e293b} nav a{margin-right:20px;font-weight:600}
+main{padding:10px 28px 40px;max-width:1300px}
+h2{margin-top:30px;color:#f8fafc;border-bottom:1px solid #1e293b;padding-bottom:6px;font-size:20px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.card{background:#111c33;border:1px solid #1e293b;border-radius:8px;padding:12px 16px;min-width:150px}
+.card .num{font-size:24px;font-weight:700;color:#f8fafc} .card .lbl{font-size:12px;color:#94a3b8}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #1e293b;padding:8px 10px;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#111c33;color:#cbd5e1}
+.crit{color:#f87171;font-weight:700} .high{color:#fb923c;font-weight:700} .med{color:#facc15;font-weight:600}
+.ok{color:#34d399;font-weight:600} .warn{color:#fbbf24;font-weight:600} .muted{color:#94a3b8}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;background:#1e293b;font-size:12px}
+pre{background:#070d19;padding:12px;border-radius:6px;overflow-x:auto;color:#cbd5e1;font-size:12px}
+code{background:#111c33;padding:1px 4px;border-radius:3px;font-size:13px}
+.small{font-size:13px;color:#94a3b8}
+</style></head>
+<body><header><h1>Participation Points Leaderboard</h1><div class="small">Public record of checked items, gate states and reviews · generated 2026-12-25 17:56 UTC</div></header>
+<div class="banner">Coverage is not assurance. A curve surviving checks here is never proof of security. Unconfirmed review and pending-badge items are labelled separately.</div>
+<nav><a href="index.html">Overview</a><a href="coverage.html">Coverage &amp; null results</a><a href="leaderboard.html">Incentive points</a><a href="status.json">status.json</a><a href="llms.txt">llms.txt</a></nav>
+<main>
+<p><a href="index.html">← Back to overview</a></p>
+<h2>Participation points (incentive metric, NOT truth score)</h2>
+<p class="small">Computed deterministically from policy <code>curve-policy-0.1.0</code>. Positive for accepted findings, matched reviews and machine-verified coverage (capped per day); negative for refuted findings, overclaim haircuts, rubber-stamp reviews on refuted findings and repeated gate failures.</p>
+<table><thead><tr><th>Contributor</th><th>Total points</th><th>Findings</th><th>Reviews</th><th>Coverage</th><th>Refute/other penalties</th></tr></thead><tbody><tr><td>demo-alice</td><td>65</td><td>50</td><td>0</td><td>15</td><td>0</td></tr><tr><td>demo-bob</td><td>25</td><td>0</td><td>20</td><td>5</td><td>0</td></tr><tr><td>demo-carol</td><td>20</td><td>0</td><td>20</td><td>0</td><td>0</td></tr></tbody></table>
+</main></body></html>

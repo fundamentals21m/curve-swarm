@@ -1,0 +1,67 @@
+{
+  "demo-alice": {
+    "total": 65,
+    "findings": 50,
+    "reviews": 0,
+    "coverage": 15,
+    "penalties": 0,
+    "gate_fail_penalties": 0,
+    "details": [
+      {
+        "amount": 50,
+        "reason": "finding accepted at low",
+        "ref": "F-000001"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000001"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000002"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000003"
+      }
+    ]
+  },
+  "demo-bob": {
+    "total": 25,
+    "findings": 0,
+    "reviews": 20,
+    "coverage": 5,
+    "penalties": 0,
+    "gate_fail_penalties": 0,
+    "details": [
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000004"
+      },
+      {
+        "amount": 20,
+        "reason": "matched support review on accepted finding (low)",
+        "ref": "F-000001"
+      }
+    ]
+  },
+  "demo-carol": {
+    "total": 20,
+    "findings": 0,
+    "reviews": 20,
+    "coverage": 0,
+    "penalties": 0,
+    "gate_fail_penalties": 0,
+    "details": [
+      {
+        "amount": 20,
+        "reason": "matched support review on accepted finding (low)",
+        "ref": "F-000001"
+      }
+    ]
+  }
+}

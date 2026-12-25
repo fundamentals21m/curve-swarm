@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "accepted_findings": 1,
+    "accepted_by_severity": {
+      "informational": 0,
+      "low": 1,
+      "medium": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "pending_badge": 1,
+    "open_review": 0,
+    "refuted_or_veto": 0,
+    "duplicate_corroborations": 0,
+    "machine_verified_coverage": 4,
+    "self_reported_coverage": 0,
+    "gate_failed_submissions": 0,
+    "gate_pass_rate_percent": 100.0,
+    "active_leases": 0,
+    "lease_release_reasons": {
+      "submitted": 11
+    },
+    "guardrail_releases": 0,
+    "review_family_distribution": {
+      "openai": 2,
+      "google": 2,
+      "anthropic": 1
+    }
+  },
+  "generated_utc": "2026-12-25T17:56:31Z",
+  "mode": "public-live",
+  "policy_version": "curve-policy-0.1.0",
+  "intake_open": true
+}

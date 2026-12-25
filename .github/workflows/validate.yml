@@ -1,0 +1,43 @@
+name: curve-swarm-validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gate-and-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python and PARI GP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pari-gp python3 python3-venv
+          gp -q -f <<<'print(default(realprecision));'
+      - name: Verify Python version (3.11+ on ubuntu-latest; code targets 3.9+)
+        run: python3 --version
+      - name: Baseline packs and local gate self-test
+        run: |
+          python3 -m gate.gate --selftest
+      - name: Unit gate tests (verifiers, witnesses, injection resistance, plain writing, pins)
+        run: python3 tests/test_gate.py
+      - name: HTTP end-to-end tests (coordinator, workers, quorum, badge, canary, reports, export validator)
+        run: python3 tests/test_e2e.py
+      - name: Bounded concurrent load and rate-limit smoke test
+        run: python3 tests/test_load.py --threads 6 --cycles 2 --gets 15
+      - name: Offline exported-records validator on committed records (if present)
+        run: |
+          if [ -f records_export/EXPORT-MANIFEST.json ]; then
+            python3 gate/validate_export.py --root . --records-dir records_export
+          else
+            echo "No records_export committed; checking committed sample export."
+          fi
+          python3 gate/validate_export.py --root . --records-dir sample-report/demo-records-export
+      - name: Verify public repo contains no ground_truth.json files
+        run: |
+          ! find . -name ground_truth.json -not -path './.git/*' | grep .
+      - name: Guard — no BIONTIC-related strings allowed in this repository
+        run: |
+          ! grep -rqi "biont" --exclude-dir=.git --exclude='*.pyc' .

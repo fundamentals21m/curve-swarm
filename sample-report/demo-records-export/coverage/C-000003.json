@@ -1,0 +1,50 @@
+{
+  "admin_decided": 0,
+  "claim_key": "0bc52ab96cc1eb3fb7060fcab35bc652c389ca960798c882f43558707702558a",
+  "claimed_severity": null,
+  "contributor_id": "demo-alice",
+  "created_at": 1798221390.269064,
+  "decided_at": 1798221390.269064,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "anthropic",
+  "gate": {
+    "claim_key": "0bc52ab96cc1eb3fb7060fcab35bc652c389ca960798c882f43558707702558a",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "aut": 6,
+      "expected_rho_log2": 254.533267,
+      "formula": "aut",
+      "order": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324137"
+    },
+    "witness_verified": true
+  },
+  "id": "C-000003",
+  "kind": "rho",
+  "lease_id": "LSE-000003",
+  "model_family": "claude-opus-4",
+  "payload": {
+    "baseline_hash": "25ae2c5476d5a926bbc8418227f668a79a4155d4161d7a75f6fcd3c65cb92fc3",
+    "baseline_id": "bk511",
+    "kind": "rho",
+    "lease_id": "LSE-000003",
+    "model_family": "claude-opus-4",
+    "record_type": "coverage",
+    "result": {
+      "aut": 6,
+      "formula": "aut",
+      "rho_log2": 254.5332668143756
+    },
+    "summary": "Verified rho on bk511 via exact recomputation (demo record)",
+    "task_id": "TASK-000003"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Verified rho on bk511 via exact recomputation (demo record)",
+  "target_id": "bk511",
+  "task_id": "TASK-000003",
+  "updated_at": 1798221390.269064
+}

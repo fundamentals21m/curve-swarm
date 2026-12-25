@@ -1,0 +1,17 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798221390.2532742,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000003",
+  "kind": "rho",
+  "payload": {},
+  "priority": 90,
+  "record_type": "coverage",
+  "scope": "Scope [demo] rho on bk511",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk511",
+  "title": "[demo] rho on bk511"
+}

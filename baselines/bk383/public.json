@@ -1,0 +1,26 @@
+{
+  "Gx": "0x3",
+  "Gy": "0x5d03d637b109e79873cc7854abd9d351fbcb19b042897d1f8837103e47e5db40163cea4797fde52cfe623d25f0a29458",
+  "a": "0x0",
+  "b": "0xe",
+  "baseline_spec_sha256_note": "Pinned hashes in manifest.json; ground_truth.json is coordinator-only.",
+  "beta": "0x2fc3bfac54427934df2d3fc5284614a5649f8bf7e95ab7ef046e45eae2dbdefdaefb72c3d76297df33551abd4cc70fff",
+  "category": "proposed-standard",
+  "curve_shape": "y^2 = x^3 + b (short Weierstrass, j = 0, GLV)",
+  "generation": "Seedless selection rule in bip-bk-curves: smallest c with p = 2^383 - c prime and p = 7 mod 12, then smallest b with n prime, n < p and quadratic twist 3*q with q prime; G = smallest positive x lift with even y. BIP section Selection rule.",
+  "h": 1,
+  "id": "bk383",
+  "k_bits": 383,
+  "label": "bk383 (rbitcoin bip-bk-curves draft)",
+  "lambda": "0x5ff2a46a591f6f99f566dd53fc649ffe6fb1a9b63923aa0b9b5bf40a2788e7335fed8ac4d8809461f81f22e3d7172eb1",
+  "n": "0x7ffffffffffffffffffffffffffffffffffffffffffffffe9d3c5f38208f2de0d5b2dc052a6530781d50115218da2b2b",
+  "p": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+  "public_announce": true,
+  "selection_b": 14,
+  "selection_c": 1694677,
+  "spec_source": {
+    "commit": "34a2b50a60d1cbdff20f120c77f3efe4de659484",
+    "sha256": "fea6e03ced8e6cbe5d3547312eabc6b510ced2a686e887b5c80695ca6bd3c4ec",
+    "url": "https://raw.githubusercontent.com/rbitcoin-org/bips/34a2b50a60d1cbdff20f120c77f3efe4de659484/bip-bk-curves.md"
+  }
+}

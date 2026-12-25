@@ -1,0 +1,28 @@
+{
+  "baseline_hash": "9fc15c9de43a18360ebbee9b183ad83064f0b9913de1de458771084928f33e5e",
+  "baseline_id": "secp256k1",
+  "created_utc": "2026-12-25T16:53:21Z",
+  "files": {
+    "certs/n_ecpp.json": {
+      "sha256": "ae797340685c82b0a9878d99b90d6021e852ae4abc666f5fd481a976498cfd08",
+      "worker_visible": true
+    },
+    "design_rationale.md": {
+      "sha256": "a4869a30b353c3d7a2d60c6eed91f146cfcde5cbcb04239679157eee8ada2201",
+      "worker_visible": true
+    },
+    "public.json": {
+      "sha256": "6c44f0e7208ab02d3b4c4de52ba9d30f1e10606ea2681d1d59fdc42b07f0403d",
+      "worker_visible": true
+    },
+    "spec.md": {
+      "sha256": "55fd71b371b56c1b5c5133e433e48518604ca104ee4f430db0bd6fe6285cccb1",
+      "worker_visible": true
+    },
+    "task_seeds.json": {
+      "sha256": "33bb9a2de55d231b1bb20185db41de6a6255e2e5cc9e856ef72a99a496a1f8f9",
+      "worker_visible": true
+    }
+  },
+  "public_announce": true
+}

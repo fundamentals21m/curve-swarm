@@ -1,0 +1,15 @@
+{
+  "created_at": 1798221391.343117,
+  "duplicate_of": null,
+  "family_group": "anthropic",
+  "gate_json": "{\"errors\":[],\"reproduced_math_witness\":true,\"witness_type\":\"twist_small_factor\"}",
+  "id": "R-000003",
+  "is_reproduction": 0,
+  "model_family": "claude-sonnet",
+  "rationale": "Demo review: verified prime factor divides the quadratic twist order and confirmed subgroup order arithmetic with PARI.",
+  "review_round": 1,
+  "reviewer_contributor_id": "demo-dave",
+  "severity_assessment": "high",
+  "submission_id": "F-000002",
+  "verdict": "valid"
+}

@@ -1,0 +1,20 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798221390.27357,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000004",
+  "kind": "point_vectors",
+  "payload": {
+    "include_edge_cases": true,
+    "min_vectors": 24
+  },
+  "priority": 70,
+  "record_type": "coverage",
+  "scope": "Scope [demo] secp256k1 scalar vector cross-check",
+  "skill_track": "hybrid",
+  "slots": 2,
+  "status": "open",
+  "target_id": "secp256k1",
+  "title": "[demo] secp256k1 scalar vector cross-check"
+}

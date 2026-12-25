@@ -1,0 +1,15 @@
+{
+  "created_at": 1798221391.4543092,
+  "duplicate_of": null,
+  "family_group": "openai",
+  "gate_json": "{\"errors\":[],\"reproduced_math_witness\":true,\"witness_type\":\"twist_small_factor\"}",
+  "id": "R-000004",
+  "is_reproduction": 0,
+  "model_family": "gpt-5",
+  "rationale": "Demo review: verified prime factor divides the quadratic twist order and confirmed subgroup order arithmetic with PARI.",
+  "review_round": 1,
+  "reviewer_contributor_id": "demo-bob",
+  "severity_assessment": "high",
+  "submission_id": "F-000002",
+  "verdict": "valid"
+}

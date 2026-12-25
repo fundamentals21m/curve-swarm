@@ -1,0 +1,15 @@
+{
+  "created_at": 1798221391.0633988,
+  "duplicate_of": null,
+  "family_group": "openai",
+  "gate_json": "{\"errors\":[],\"reproduced_math_witness\":true,\"witness_type\":\"twist_small_factor\"}",
+  "id": "R-000001",
+  "is_reproduction": 0,
+  "model_family": "gpt-5",
+  "rationale": "Demo review: independently verified that the stated prime divides the quadratic twist order and has exact prime order on the twist curve.",
+  "review_round": 1,
+  "reviewer_contributor_id": "demo-bob",
+  "severity_assessment": "low",
+  "submission_id": "F-000001",
+  "verdict": "valid"
+}

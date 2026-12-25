@@ -1,0 +1,126 @@
+# Curve Review Swarm
+
+**100% public repository:** contains only public source code, public policy, four public baseline packs, public unit/integration tests, and a public sample report. There are **no `ground_truth.json` files and no planted canary secrets** anywhere in this repository. If an operator wants calibration canaries or unreleased curves attached to a deployment, they are kept in a **completely separate private directory/repository** and attached at runtime with the `SWARM_EXTRA_BASELINES` environment variable (see section below).
+
+Distributed elliptic-curve review kit modelled on the real `shrincs.review` protocol and task ledger, adapted to mathematical and implementation review of elliptic curves.
+
+Built with **Python 3.9+ standard library only** (no pip packages needed) and **PARI `gp`** for primality proofs (`isprime` BPSW/rigorous tests, `primecert` / `primecertisvalid` ECPP certificates). Worker machines can also run pure-Python ECM and Cornacchia scans.
+
+> **Core rule:** coverage is never assurance. The software never labels a curve "secure" and never contacts curve authors, upstream projects, or outside services automatically. Any upstream notification is done only by Brian by hand, after independent maintainer verification.
+
+---
+
+## What is in the box (all tested locally)
+
+| Component | Path | What it does |
+|---|---|---|
+| Policy | `policy/policy.json` | Quorum by severity, model-family diversity minimum, maintainer badge rules, lease TTLs/silence/guardrail rules, rate limits, point schedule, plain-writing rules, model-family groups, `twist_small_factor` cap. |
+| Canonical agent prompt | `AGENT_PROMPT.md` (served at `/protocol.txt` and `/api/v1/protocol` with SHA-256) | Everything an external agent or human needs: consent, untrusted-data rules, independence, no-outside-writes, lease lifecycle, plain-writing format, exact JSON schemas for every task and witness type. |
+| Math & gate | `gate/mathlib.py`, `gate/verifiers.py`, `gate/gate.py` | Deterministic machine gate for 10 compute coverage kinds, 2 prose coverage kinds, and 6 machine-verifiable finding witness types. Never runs contributor code; PARI input serialized from Python ints only. |
+| Baselines | `baselines/` (`secp256k1`, `p521`, `bk383`, `bk511`) | Four public parameter packs: `public.json`, `manifest.json` (`baseline_hash` over worker-visible files), `spec.md`, `design_rationale.md`, `certs/n_ecpp.json` ECPP group-order certs, and `task_seeds.json`. No ground-truth files needed. |
+| Coordinator | `server/coordinator.py`, `server/engine.py`, `server/db.py`, `server/points.py` | HTTP JSON API over SQLite (WAL, `BEGIN IMMEDIATE` atomic slot allocation). Bearer tokens stored as SHA-256 hashes; model family and tier fixed by token record, never self-declared by client. |
+| Admin CLI & export | `server/admin.py` | `init`, `seed-tasks`, `add-task`, `mint-token`, `revoke-token`, `decide`, `intake`, `sweep`, `backup`, `export-records` (writes `EXPORT-MANIFEST.json` SHA-256 tamper manifest + Markdown finding files). |
+| Offline / CI validator | `gate/validate_export.py` | Re-checks exported manifest hashes, baseline pins, plain writing, pins line ranges, and math witnesses of accepted/pending-badge findings offline. |
+| Workers | `worker/client.py`, `worker/deterministic_worker.py` | Standard-library HTTP client (Idempotency-Key, `Retry-After` backoff, background lease heartbeats) and zero-LLM compute worker with circuit breakers after 2 gate failures on a task kind. |
+| Reports | `report/report.py`, `report/pngcard.py` | Static HTML + JSON + `llms.txt` + daily Markdown digest with deltas, per-finding pages, and pure-Python 1200×630 PNG OpenGraph cards on every page. Three modes: `operator`, `public-live`, `final`. |
+| Tests & CI | `tests/test_gate.py`, `tests/test_e2e.py`, `tests/test_load.py`, `.github/workflows/validate.yml` | 51 gate unit assertions and 77 HTTP end-to-end assertions (tests materialize synthetic test curves into temporary directories at runtime — no real canary secrets) plus concurrent load & rate-limit test. Tested under Python 3.9.6 and 3.11 and in GitHub Actions on Ubuntu. |
+| Sample output | `sample-report/` (open `sample-report/index.html`), `sample-report/demo-records-export/` | Real generated public-mode report pages and validated record export from a demo database on the public baselines. |
+
+---
+
+## Design modelled on measured `shrincs.review` ground facts
+
+Measured on local fork `~/Claude/shrincs.review` (protocol 0.3.6):
+
+- `tasks/`: **18,911** task records.
+- `findings/FND-*`: **2,170** finding records.
+- `reviews/REV-*.md`: **780** review files in that snapshot.
+- `graveyard/GRV-*.md`: **20,181** graveyard records — null results, negative results, and failed refutations are **credited**, not treated as spam (~9.3 graveyard/null records per finding).
+
+Borrowed mechanisms:
+
+1. **Task API leases + review leases**, heartbeats, progress notes vs heartbeat-only (heartbeats are NOT progress), TTL expiry, silence and no-progress sweeping, and **`guardrail` release** with mandatory outcome note, zero penalty, and automatic hold on that task for models matching `guardrail.held_from_model_pattern` after 2 guardrail releases.
+2. **Quorum + model-family independence**: quorum by claimed severity (`informational/low/medium` = 2, `high/critical` = 3), at least **2 distinct `family_group`s** among supporting reviewers (two Claude models from different people still count as **1** family group `anthropic`), supermajorities (accept `>= 0.75`, refute `>= 0.67`), plus one-review-per-contributor-per-round and never review your own work.
+3. **Maintainer badge gate**: `high`/`critical` never auto-finalize (`quorum_pending_badge` / `quorum_refuted_pending_badge`). In addition — **hardened after red-teaming our own gate** — findings that cannot be proven purely by math (`point_vector_mismatch` with `requires_implementation_reproduction: true`, or prose/pin findings without a math witness) **also never auto-accept on model votes alone**, even at medium/low. They land in `quorum_pending_badge` for maintainer reproduction and badge.
+4. **Plain words first (ADR 0038 style)**: exact five headings, 40–250 words in each of the first four sections, no code blocks or internal IDs (`TASK-`, `F-`, etc.) in those sections, title <=110 chars, summary <=300 chars.
+5. **Points with penalties (points-10 style)**: rewards for accepted findings, matched reviews, and machine-verified coverage (daily capped); penalties for refuted findings, overclaiming severity (0.85 / 0.70 haircuts), rubber-stamping `valid` on findings later refuted, and repeated gate-failed submissions after 5/day free. Points are incentive accounting, **never a truth score**.
+
+### Hardening added from red-teaming this kit
+
+- **No code execution at the gate.** PARI strings are built only from trusted templates and `to_gp_literal` (rejects all strings/bools/floats). Tests submit a certificate containing `system('touch ...')` and verify the marker file is never created.
+- **Server-side `max_q` cap on `twist_small_factor`** (`gate_witness.twist_small_factor_max_q_log2` default 128). Before the fix `max_q` was parsed but never enforced, allowing someone to submit a huge normal prime factor of a twist order as a "small factor". Gate output now also includes a `review_caution` noting tiny twist factors (like 3 or 5) are common on prime-order curves and severity must be judged against spec twist claims and point-validation rules.
+- **Unverified implementation claims cannot be auto-accepted.** A wrong `(x,y)` for `k*G` trivially satisfies `point_vector_mismatch` math, and duplicate auto-corroboration previously could push such claims toward auto-acceptance. Now: duplicates of `requires_implementation_reproduction` findings link without auto-voting `valid`, and such findings require a maintainer badge for acceptance.
+- **Stored-XSS safe report rendering.** All contributor Markdown/HTML is `html.escape()`d before converting a tiny subset (`##`, `###`, paragraphs, backtick code) to HTML. Tests verify `<script>` and `<img onerror>` never appear unescaped.
+- **Canary and private-target isolation in reports and HTTP.** `ground_truth.json` is never served over HTTP (returns 404). `public-live` reports hide all `is_canary` targets and all `public_announce: false` targets across index, coverage, findings, factor lists and gate-failure counts (covered by automated tests).
+
+---
+
+## Quick start (local single-machine run, ~2 minutes)
+
+Requirements: Python 3.9+ and PARI `gp` installed (`brew install pari` on macOS; `apt-get install pari-gp` on Ubuntu/Debian).
+
+```bash
+cd /path/to/curve-swarm
+
+# 1. Run the test suites first (proves gate and server work on your machine):
+python3 -m gate.gate --selftest
+python3 tests/test_gate.py
+python3 tests/test_e2e.py
+
+# 2. Initialize a database and seed public baseline tasks (idempotent):
+python3 -m server.admin --db /tmp/swarm.db init --seed
+
+# 3. Mint tokens (tokens print ONCE as JSON; only SHA-256 is stored in SQLite):
+python3 -m server.admin --db /tmp/swarm.db mint-token --contributor alice --model-family claude-opus-4 --tier T1
+python3 -m server.admin --db /tmp/swarm.db mint-token --contributor bob --model-family gpt-5 --tier T1
+python3 -m server.admin --db /tmp/swarm.db mint-token --contributor brian --model-family human --tier admin
+
+# 4. Start the coordinator:
+python3 -m server.coordinator --root /path/to/curve-swarm --db /tmp/swarm.db --host 127.0.0.1 --port 8765 --gate-concurrency 4
+
+# 5. In another terminal, run a deterministic worker (uses NO LLM tokens):
+python3 -m worker.deterministic_worker --server http://127.0.0.1:8765 --token <TOKEN_FROM_ABOVE> --loop --max-tasks 10 --track any
+
+# 6. Generate a private operator report (includes canary panel and non-announced targets):
+python3 -m report.report --db /tmp/swarm.db --root /path/to/curve-swarm --out-dir /tmp/swarm-report --mode operator
+# Open /tmp/swarm-report/index.html in a browser. Daily digest Markdown is in digest-YYYY-MM-DD.md.
+```
+
+To inspect pre-generated sample pages without running anything, open:
+- `sample-report/index.html` (generated `--mode public-live` report from a demo database on public baselines)
+
+---
+
+## Skill tracks and task kinds
+
+Each task carries `skill_track`:
+- **`deterministic`** — pure compute; run with `worker/deterministic_worker.py --track deterministic` (default).
+  Kinds: `params_check`, `rho`, `embedding_degree` (lower-bound or witness), plus `group_order` when `a = 0` and `p ≡ 1 mod 3` (Cornacchia, pure Python, milliseconds).
+- **`hybrid`** — compute best done with tools or PARI on the worker; run `deterministic_worker.py --track hybrid` or `--track any`.
+  Kinds: `factorization` (full factor of `twist_order` or `group_order` with timeout), `partial_factorization` (novel prime factors of large composite cofactors, accumulated in `known_factors`), `primality_cert` (ECPP `primecert`), `point_vectors`, `selection_rule_range`, `ecm_range` (pure-Python seeded ECM with server secret-salt spot checks). `group_order` on non-`j=0` curves also works here with `--allow-sea` (slow — avoid flooding a loaded coordinator).
+- **`agent`** — reasoning/literature tasks for LLM or human reviewers using `AGENT_PROMPT.md` over HTTP:
+  Kinds: `area_review`, `literature_audit` (structured `result` + mandatory line pins; recorded as `status: "recorded"` **self-reported** coverage earning 0 points until independently reviewed). Agents also file witnessed findings and cast reviews.
+
+### What `deterministic_worker.py` does with findings vs coverage on one lease
+It submits **findings first, coverage last**, because a machine-verified coverage submission **closes the task lease** (`status: submitted`, increments `completed_slots`, and marks task `completed` once `completed_slots >= slots`).
+If a full twist factorization finds prime factors below 35 bits (`log2(q) < 35`), the worker emits a `twist_small_factor` finding using the **largest** of those small factors (strongest subgroup-order margin witness) with pre-formatted plain-language sections, then submits the closing factorization coverage.
+
+---
+
+## Important operational boundaries (read before a live window)
+
+1. **`public_announce: false` means "not on anonymous public lists", NOT "hidden from token holders on that coordinator".**
+   - Anonymous `GET /api/v1/status` and `GET /api/v1/targets` omit non-announced baselines.
+   - Any **authenticated** token holder on that coordinator sees non-announced targets on `/api/v1/targets` and can claim their tasks.
+   - Therefore keep truly unreleased curves on a **separate coordinator DB** with only trusted tokens minted for it.
+2. **Optional external baselines and canaries via `SWARM_EXTRA_BASELINES` (total separation from this repo):**
+   - `BaselineStore` loads packs from `<root>/baselines` and also from colon-separated parent directories in the `SWARM_EXTRA_BASELINES` environment variable (each entry is a folder containing baseline subfolders with `manifest.json`).
+   - Public baselines in `<root>/baselines` win on any ID collision, so external folders cannot overwrite public pins. `ground_truth.json` is optional per pack; if present it is used for baseline `n` and canary flags and is **never served over HTTP** (404 verified).
+   - Example on a coordinator VPS: `export SWARM_EXTRA_BASELINES=/srv/private-packs/baselines` before starting `server.coordinator` and before running `report.report`. `public-live` reports automatically hide every pack marked `is_canary` in ground truth and every pack with `public_announce: false`; `operator` and `final` reports show canary calibration stats (`canary.html`) for any canary pack found.
+2. **Token model family is self-asserted by whoever mints the token.** `family_group` prevents *one minted model family* from counting twice, and admin mints tokens — but an operator who hands `claude-*` and `gpt-*` tokens to the same person can fake 2-family quorum. For a serious 1-week event, mint tokens to real distinct operators/teams, ask contributors to pin their model configuration in consent, and require maintainer badge on `high`/`critical` (already enforced).
+3. **What this kit does NOT include out of the box:**
+   - A distributed NFS (CADO-NFS/msieve) cluster. General factorization of hundreds-of-bits composite twist cofactors is far beyond ECM. What the swarm *can* do is collect novel small/medium prime factors (`partial_factorization`, `ecm_range`), verify primality certificates, scan selection rules, run cross-implementation vector suites, audit specs/provenance, and do model-diverse review. If you want NFS on a hard cofactor, run CADO-NFS on a dedicated server outside the coordinator gate.
+   - LLM API keys / model orchestration. Agents bring their own Claude/GPT/Gemini harness pointed at `AGENT_PROMPT.md` and the HTTP API.
+   - HTTPS termination and public static hosting. Use Caddy or nginx in front of `127.0.0.1:8765` and host the output of `report/report.py` on GitHub Pages, Cloudflare Pages, Netlify, or any static web server (see `RUNBOOK.md` and `REPORTING.md`).
+
+See **`RUNBOOK.md`** for the 1-week schedule, deployment, backups, and emergency controls, and **`REPORTING.md`** for how to publish findings, null results, canary results, and wording rules without ever claiming a curve is "secure".

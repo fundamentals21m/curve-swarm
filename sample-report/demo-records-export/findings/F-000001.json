@@ -1,0 +1,98 @@
+{
+  "admin_decided": 0,
+  "claim_key": "c3bf785ceac596ebc7bb7165b19cddffdb29291087bcbe023e7686d4c9dfba63",
+  "claimed_severity": "low",
+  "contributor_id": "demo-alice",
+  "created_at": 1798221391.052772,
+  "decided_at": 1798221391.2236118,
+  "decided_severity": "low",
+  "dedup_of": null,
+  "family_group": "anthropic",
+  "gate": {
+    "claim_key": "c3bf785ceac596ebc7bb7165b19cddffdb29291087bcbe023e7686d4c9dfba63",
+    "errors": [],
+    "is_coverage": false,
+    "pass": true,
+    "quorum_snapshot": {
+      "accept_ratio_observed": 1.0,
+      "accept_threshold_met": true,
+      "assessed_severity_from_support": "low",
+      "duplicate_review_count": 0,
+      "min_model_families_required": 2,
+      "quorum_required": 2,
+      "refute_count": 0,
+      "refute_ratio_observed": 0.0,
+      "refute_threshold_met": false,
+      "review_round": 1,
+      "reviews_count": 2,
+      "support_count": 2,
+      "support_family_count": 2,
+      "support_model_families": [
+        "google",
+        "openai"
+      ]
+    },
+    "recomputed": {
+      "canonical_witness": {
+        "point": [
+          "101864565860542639870668181043399212547372140381226090620689396051843838717746",
+          "107584532006018938425634922659459731701846384039122640286681179640674664473478"
+        ],
+        "q": "13",
+        "twist_coeffs": [
+          "0",
+          "189"
+        ],
+        "type": "twist_small_factor",
+        "u": "3"
+      },
+      "requires_implementation_reproduction": false,
+      "witness": {
+        "divides_twist_order": true,
+        "q": "13",
+        "q_log2": 3.7004,
+        "review_caution": "Small twist factors are common on prime-order curves; severity depends on specification twist claims and point-validation assumptions.",
+        "twist_rho_on_subgroup_log2": 1.676
+      },
+      "witness_verified": true
+    },
+    "witness_verified": true
+  },
+  "id": "F-000001",
+  "kind": "math",
+  "lease_id": "LSE-000005",
+  "model_family": "claude-opus-4",
+  "payload": {
+    "baseline_hash": "9fc15c9de43a18360ebbee9b183ad83064f0b9913de1de458771084928f33e5e",
+    "baseline_id": "secp256k1",
+    "finding": {
+      "body_md": "## What the specification says\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## The issue\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Does it matter\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## What would fix it\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Words I introduce\nNone.\n",
+      "claimed_severity": "low",
+      "finding_type": "math",
+      "pins": [
+        {
+          "lines": "1-5",
+          "path": "spec.md"
+        }
+      ],
+      "summary": "Demo record illustrating an accepted low-severity witness after cross-family review.",
+      "title": "[Demo sample] Illustrative twist prime factor witness record",
+      "witness": {
+        "q": 13
+      },
+      "witness_type": "twist_small_factor"
+    },
+    "lease_id": "LSE-000005",
+    "model_family": "claude-opus-4",
+    "record_type": "finding",
+    "summary": "Demo record illustrating an accepted low-severity witness after cross-family review.",
+    "task_id": "TASK-000005"
+  },
+  "record_type": "finding",
+  "review_round": 1,
+  "status": "accepted",
+  "summary": "Demo record illustrating an accepted low-severity witness after cross-family review.",
+  "target_id": "secp256k1",
+  "task_id": "TASK-000005",
+  "updated_at": 1798221391.2236118
+}

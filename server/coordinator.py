@@ -1,0 +1,542 @@
+"""HTTP coordinator for the curve review swarm (stdlib ThreadingHTTPServer + SQLite).
+
+Run:
+  python3 -m server.coordinator --host 0.0.0.0 --port 8765 --db /path/to/swarm.db --root /path/to/curve-swarm
+
+Security & resilience:
+- Bearer tokens stored hashed (SHA-256); token tier and model_family come from the token record, never from client claims.
+- Rate limiting (in-memory sliding windows per token/IP) on public reads and mutations.
+- Body size caps before reading body bytes.
+- Gate execution runs behind a semaphore so crowd bursts get backpressure (HTTP 503 + retry_after) instead of spawning hundreds of PARI processes.
+- Idempotency-Key supported on POST requests (24h window in SQLite).
+- Never serves ground_truth.json or canary flags; never runs contributor code; never contacts upstream.
+"""
+import argparse
+import hashlib
+import json
+import os
+import threading
+import time
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import sys
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from server import db as dbmod
+from server import engine as E
+
+
+class RateLimiter:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.events = {}
+
+    def allow(self, key, limit, window_sec=60.0):
+        now = time.time()
+        with self.lock:
+            arr = self.events.get(key, [])
+            cutoff = now - window_sec
+            # prune
+            i = 0
+            while i < len(arr) and arr[i] < cutoff:
+                i += 1
+            arr = arr[i:]
+            if len(arr) >= limit:
+                self.events[key] = arr
+                retry = max(1, int(arr[0] + window_sec - now) + 1) if arr else 1
+                return False, retry
+            arr.append(now)
+            self.events[key] = arr
+            return True, 0
+
+
+class CoordinatorApp:
+    def __init__(self, root, db_path, gate_concurrency=4, policy=None):
+        self.root = root
+        self.db_path = db_path
+        self.policy = policy or E.load_policy(root)
+        self.store = E.BaselineStore(root)
+        self.rates = RateLimiter()
+        self.gate_sem = threading.Semaphore(gate_concurrency)
+        self.gate_acquire_timeout = 20.0
+        self._stop = threading.Event()
+        self.sweeper_thread = None
+        self.sweep_interval = 20.0
+        proto_path = os.path.join(root, "AGENT_PROMPT.md")
+        self.protocol_sha256 = None
+        if os.path.isfile(proto_path):
+            self.protocol_sha256 = hashlib.sha256(open(proto_path, "rb").read()).hexdigest()
+
+    def start_sweeper(self, interval_sec=20.0):
+        self.sweep_interval = interval_sec
+        def loop():
+            while not self._stop.is_set():
+                try:
+                    E.sweep_leases(self.db_path, self.policy)
+                except Exception:
+                    pass
+                self._stop.wait(self.sweep_interval)
+        self.sweeper_thread = threading.Thread(target=loop, name="lease-sweeper", daemon=True)
+        self.sweeper_thread.start()
+
+    def stop(self):
+        self._stop.set()
+
+
+def make_handler(app):
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+        server_version = "CurveSwarmCoordinator/0.1"
+
+        def log_message(self, fmt, *args):
+            # Quiet default logs to stderr for status line only; avoid logging Authorization headers or bodies:
+            pass
+
+        def _send_json(self, status, obj, extra_headers=None):
+            body = json.dumps(obj, sort_keys=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            if extra_headers:
+                for k, v in extra_headers.items():
+                    self.send_header(k, v)
+            self.end_headers()
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return status, body
+
+        def _send_text(self, status, text, content_type="text/plain; charset=utf-8"):
+            body = text.encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return status, body
+
+        def _client_ip(self):
+            # Only trust X-Forwarded-For when explicitly enabled? Keep direct client address by default for anti-spoof:
+            return self.client_address[0]
+
+        def _bearer_token(self):
+            h = self.headers.get("Authorization", "")
+            if h.startswith("Bearer "):
+                return h[7:].strip()
+            return None
+
+        def _auth(self, required=True, admin=False):
+            tok = self._bearer_token()
+            if not tok:
+                if required:
+                    raise E.EngineError(401, "missing Authorization: Bearer <token> header")
+                return None
+            th = dbmod.hash_token(tok)
+            conn = dbmod.connect(app.db_path)
+            try:
+                row = dbmod.token_from_hash(conn, th)
+            finally:
+                conn.close()
+            if not row:
+                raise E.EngineError(401, "invalid or revoked token")
+            if admin and row["tier"] != "admin":
+                raise E.EngineError(403, "admin tier token required")
+            return row
+
+        def _rate_check(self, token_row):
+            r = app.policy["rates"]
+            if token_row:
+                key = ("mut", token_row["token_hash"])
+                lim = r.get("mutations_per_minute", 90)
+            else:
+                key = ("pub", self._client_ip())
+                lim = r.get("public_reads_per_minute", 600)
+            ok, retry = app.rates.allow(key, lim, 60.0)
+            if not ok:
+                raise E.EngineError(429, "rate limit exceeded", {"retry_after": retry})
+
+        def _read_body(self, limit):
+            cl = self.headers.get("Content-Length")
+            if cl is None:
+                return {}
+            try:
+                n = int(cl)
+            except ValueError:
+                raise E.EngineError(400, "invalid Content-Length")
+            if n < 0 or n > limit:
+                raise E.EngineError(413, f"request body exceeds limit of {limit} bytes")
+            raw = self.rfile.read(n)
+            if not raw.strip():
+                return {}
+            try:
+                obj = json.loads(raw.decode("utf-8"))
+            except Exception:
+                raise E.EngineError(400, "request body is not valid UTF-8 JSON")
+            if not isinstance(obj, dict):
+                raise E.EngineError(400, "request JSON body must be an object")
+            return obj
+
+        def _run_post(self, fn, body, token_row, idem_key):
+            # Idempotency lookup for authenticated mutations:
+            th = token_row["token_hash"] if token_row else ("ip:" + self._client_ip())
+            if idem_key:
+                if len(idem_key) > 200:
+                    raise E.EngineError(400, "Idempotency-Key too long (max 200 chars)")
+                conn = dbmod.connect(app.db_path)
+                try:
+                    row = conn.execute(
+                        "SELECT response_status, response_body FROM idempotency WHERE idem_key=? AND token_hash=? AND created_at >= ?",
+                        (idem_key, th, time.time() - 86400),
+                    ).fetchone()
+                    if row:
+                        return self._send_json(row["response_status"], json.loads(row["response_body"]))
+                finally:
+                    conn.close()
+
+            status, resp_obj = fn(body, token_row)
+            out_body = json.dumps(resp_obj).encode("utf-8")
+            if idem_key:
+                conn = dbmod.connect(app.db_path)
+                try:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO idempotency (idem_key, token_hash, response_status, response_body, created_at) VALUES (?,?,?,?,?)",
+                        (idem_key, th, status, json.dumps(resp_obj), time.time()),
+                    )
+                except Exception:
+                    pass
+                finally:
+                    conn.close()
+            return self._send_json(status, resp_obj)
+
+        def do_GET(self):
+            try:
+                path, query = self._split_url()
+                self._route_get(path, query)
+            except E.EngineError as e:
+                self._send_json(e.status_code, dict({"error": e.message}, **e.extra))
+            except Exception as e:
+                self._send_json(500, {"error": f"internal server error ({type(e).__name__})"})
+
+        def do_POST(self):
+            try:
+                path, query = self._split_url()
+                self._route_post(path)
+            except E.EngineError as e:
+                extra = e.extra or {}
+                status = e.status_code
+                hdrs = {}
+                if "retry_after" in extra:
+                    hdrs["Retry-After"] = str(extra["retry_after"])
+                self._send_json(status, dict({"error": e.message}, **extra), hdrs)
+            except Exception as e:
+                self._send_json(500, {"error": f"internal server error ({type(e).__name__})"})
+
+        def _split_url(self):
+            from urllib.parse import urlparse, parse_qs
+            u = urlparse(self.path)
+            return u.path.rstrip("/") or "/", parse_qs(u.query)
+
+        # ------------------------- GET routes -------------------------
+        def _route_get(self, path, query):
+            # Public read rate check:
+            tok_opt = self._bearer_token()
+            trow_opt = None
+            if tok_opt:
+                conn = dbmod.connect(app.db_path)
+                try:
+                    trow_opt = dbmod.token_from_hash(conn, dbmod.hash_token(tok_opt))
+                finally:
+                    conn.close()
+            self._rate_check(trow_opt)
+
+            if path in ("/", "/health", "/api/v1/health"):
+                return self._send_json(200, {"ok": True, "service": "curve-review-swarm", "time": time.time()})
+
+            if path in ("/protocol.txt", "/api/v1/protocol"):
+                pfile = os.path.join(app.root, "AGENT_PROMPT.md")
+                txt = open(pfile, "r", encoding="utf-8").read() if os.path.isfile(pfile) else "Protocol file AGENT_PROMPT.md not found"
+                if path == "/protocol.txt":
+                    return self._send_text(200, txt)
+                return self._send_json(200, {"protocol_version": app.policy["protocol_version"], "sha256": app.protocol_sha256, "text": txt})
+
+            if path == "/api/v1/status":
+                conn = dbmod.connect(app.db_path)
+                try:
+                    pub_ids = [b for b in app.store.list_ids() if app.store.get(b)["manifest"].get("public_announce", True)]
+                    bsummary = {}
+                    for bid in pub_ids:
+                        bsummary[bid] = app.store.get(bid)["manifest"]["baseline_hash"]
+                    counts = {}
+                    for row in conn.execute("SELECT status, record_type, COUNT(*) AS c FROM submissions GROUP BY status, record_type").fetchall():
+                        counts[f"{row['record_type']}:{row['status']}"] = row["c"]
+                    active_leases = conn.execute("SELECT COUNT(*) AS c FROM leases WHERE status='active'").fetchone()["c"]
+                    tasks_open = conn.execute("SELECT COUNT(*) AS c FROM tasks WHERE status='open'").fetchone()["c"]
+                    intake_open = dbmod.get_meta(conn, "intake_open", "1") == "1"
+                finally:
+                    conn.close()
+                return self._send_json(200, {
+                    "service": "curve-review-swarm",
+                    "protocol_version": app.policy["protocol_version"],
+                    "protocol_sha256": app.protocol_sha256,
+                    "policy_version": app.policy["version"],
+                    "intake_open": intake_open,
+                    "public_baselines": bsummary,
+                    "submission_counts": counts,
+                    "active_leases": active_leases,
+                    "open_tasks": tasks_open,
+                    "assurance_note": "Counts measure recorded coverage and gate/quorum states, never proof that a curve is secure.",
+                    "time": time.time(),
+                })
+
+            if path == "/api/v1/targets":
+                include_all = trow_opt is not None  # authenticated contributors see non-announced tasks too (excluding ground_truth)
+                out = []
+                for bid in app.store.list_ids():
+                    b_meta = app.store.get(bid)["manifest"]
+                    if not include_all and not b_meta.get("public_announce", True):
+                        continue
+                    info = app.store.public_baseline_info(bid, include_non_announced=include_all)
+                    out.append(info)
+                return self._send_json(200, {"baselines": out})
+
+            if path.startswith("/api/v1/targets/") and path.endswith("/files"):
+                bid = path.split("/")[4]
+                info = app.store.public_baseline_info(bid, include_non_announced=(trow_opt is not None))
+                return self._send_json(200, {"baseline_id": bid, "files": info["files"], "baseline_hash": info["baseline_hash"]})
+
+            if path.startswith("/api/v1/files/"):
+                # /api/v1/files/<bid>/<relpath...>
+                rest = path[len("/api/v1/files/"):]
+                parts = rest.split("/", 1)
+                if len(parts) != 2:
+                    raise E.EngineError(400, "expected /api/v1/files/<baseline_id>/<relpath>")
+                bid, rel = parts
+                b = app.store.get(bid)
+                fmeta = b["manifest"]["files"].get(rel)
+                if not fmeta or not fmeta.get("worker_visible"):
+                    raise E.EngineError(404, f"file {rel!r} is not a published baseline file")
+                fp = os.path.join(b["dir"], rel)
+                if not os.path.isfile(fp):
+                    raise E.EngineError(404, "baseline file not found on disk")
+                raw = open(fp, "rb").read()
+                sha = hashlib.sha256(raw).hexdigest()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("X-Content-SHA256", sha)
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
+            if path == "/api/v1/me":
+                tr = self._auth(required=True)
+                conn = dbmod.connect(app.db_path)
+                try:
+                    act = conn.execute("SELECT COUNT(*) AS c FROM leases WHERE contributor_id=? AND status='active'", (tr["contributor_id"],)).fetchone()["c"]
+                finally:
+                    conn.close()
+                return self._send_json(200, {
+                    "contributor_id": tr["contributor_id"], "model_family": tr["model_family"], "family_group": tr["family_group"],
+                    "tier": tr["tier"], "active_leases": act, "max_active_leases": app.policy["leases"].get("max_active_per_contributor", 8),
+                    "eligible_to_lease": act < app.policy["leases"].get("max_active_per_contributor", 8),
+                    "next_action": "POST /api/v1/leases/next with {} for task work, or {\"lease_type\": \"review\"} to review others' findings",
+                })
+
+            if path == "/api/v1/submissions":
+                include_failed = query.get("include_failed", ["0"])[0] == "1"
+                if include_failed:
+                    tr = self._auth(required=True, admin=True)
+                conn = dbmod.connect(app.db_path)
+                try:
+                    sql = "SELECT * FROM submissions"
+                    if not include_failed:
+                        sql += " WHERE status != 'gate_failed'"
+                    sql += " ORDER BY created_at DESC LIMIT 500"
+                    rows = conn.execute(sql).fetchall()
+                    out = [E.public_submission_dict(conn, r) for r in rows]
+                    # Strip any coordinator-only computation details? gate_json only has math recomputations - public by design.
+                finally:
+                    conn.close()
+                return self._send_json(200, {"submissions": out})
+
+            if path.startswith("/api/v1/submissions/"):
+                sid = path.split("/")[-1]
+                conn = dbmod.connect(app.db_path)
+                try:
+                    r = conn.execute("SELECT * FROM submissions WHERE id=?", (sid,)).fetchone()
+                    if not r or (r["status"] == "gate_failed"):
+                        if not r:
+                            raise E.EngineError(404, f"submission {sid} not found")
+                        tr = self._auth(required=True, admin=True)
+                    out = E.public_submission_dict(conn, r)
+                    revs = conn.execute(
+                        "SELECT id, reviewer_contributor_id, model_family, family_group, verdict, severity_assessment, rationale, created_at FROM reviews WHERE submission_id=? ORDER BY created_at",
+                        (sid,),
+                    ).fetchall()
+                    out["reviews"] = [dict(x) for x in revs]
+                    decs = conn.execute("SELECT admin_id, outcome, severity, note, created_at FROM decisions WHERE submission_id=? ORDER BY created_at", (sid,)).fetchall()
+                    out["decisions"] = [dict(x) for x in decs]
+                finally:
+                    conn.close()
+                return self._send_json(200, out)
+
+            raise E.EngineError(404, f"unknown GET endpoint {path}")
+
+        # ------------------------- POST routes -------------------------
+        def _route_post(self, path):
+            # Rate limit & body limit & idempotency wrapper:
+            # Determine token row if bearer present:
+            tok = self._bearer_token()
+            trow_opt = None
+            if tok:
+                conn = dbmod.connect(app.db_path)
+                try:
+                    trow_opt = dbmod.token_from_hash(conn, dbmod.hash_token(tok))
+                finally:
+                    conn.close()
+                if not trow_opt:
+                    raise E.EngineError(401, "invalid or revoked token")
+            self._rate_check(trow_opt)
+            is_sub = path == "/api/v1/submissions"
+            lim = app.policy["rates"]["submission_body_limit_bytes"] if is_sub else app.policy["rates"]["public_body_limit_bytes"]
+            body = self._read_body(lim)
+            idem_key = self.headers.get("Idempotency-Key")
+            if idem_key and path.startswith("/api/v1/leases/") and path.endswith("/heartbeat"):
+                # Heartbeats skip idempotency caching (must execute fresh):
+                idem_key = None
+
+            # Auth required check before entering _run_post:
+            public_post_paths = ()  # all POSTs require a bearer token in this swarm (simple & accountable)
+            if public_post_paths and path in public_post_paths:
+                pass
+            elif not trow_opt:
+                raise E.EngineError(401, "POST endpoints require Authorization: Bearer <token>")
+
+            def fn(b, tr):
+                return self._handle_post(path, b, tr)
+
+            return self._run_post(fn, body, trow_opt, idem_key)
+
+        def _handle_post(self, path, body, tr):
+            if path in ("/api/v1/leases/next", "/api/v1/leases/claim"):
+                pkt = E.claim_lease(app.db_path, app.policy, tr, body, app.store)
+                if pkt is None:
+                    return 200, {"lease": None, "message": "No claimable work matching your filters right now. Try again after other leases complete or specify another kind."}
+                return 200, pkt
+
+            if path.startswith("/api/v1/leases/"):
+                parts = path.split("/")
+                # /api/v1/leases/<id>/<action>
+                if len(parts) != 6:
+                    raise E.EngineError(400, "expected /api/v1/leases/<lease_id>/<action>")
+                lid, action = parts[4], parts[5]
+                if action == "heartbeat":
+                    return 200, E.heartbeat_lease(app.db_path, app.policy, tr, lid)
+                if action == "notes":
+                    return 200, E.add_lease_note(app.db_path, app.policy, tr, lid, body)
+                if action == "release":
+                    return 200, E.release_lease(app.db_path, app.policy, tr, lid, body)
+                if action == "extend":
+                    return 200, E.extend_lease(app.db_path, app.policy, tr, lid)
+                raise E.EngineError(404, f"unknown lease action {action}")
+
+            if path == "/api/v1/submissions":
+                acquired = app.gate_sem.acquire(timeout=app.gate_acquire_timeout)
+                if not acquired:
+                    raise E.EngineError(503, "coordinator gate is busy at capacity; retry with backoff", {"retry_after": 15})
+                try:
+                    res = E.submit_bundle(app.db_path, app.policy, app.store, tr, body)
+                finally:
+                    app.gate_sem.release()
+                status_code = 200
+                return status_code, res
+
+            if path == "/api/v1/reviews":
+                acquired = app.gate_sem.acquire(timeout=app.gate_acquire_timeout)
+                if not acquired:
+                    raise E.EngineError(503, "coordinator verification busy; retry shortly", {"retry_after": 15})
+                try:
+                    res = E.submit_review(app.db_path, app.policy, app.store, tr, body)
+                finally:
+                    app.gate_sem.release()
+                return 200, res
+
+            # Admin endpoints:
+            if path.startswith("/api/v1/admin/"):
+                admin_row = self._auth(required=True, admin=True)
+                if path == "/api/v1/admin/decisions":
+                    return 200, E.apply_admin_decision(app.db_path, app.policy, admin_row, body)
+                if path == "/api/v1/admin/sweep":
+                    return 200, {"released": E.sweep_leases(app.db_path, app.policy)}
+                if path == "/api/v1/admin/intake":
+                    is_open = bool(body.get("open", True))
+                    conn = dbmod.connect(app.db_path)
+                    try:
+                        dbmod.set_meta(conn, "intake_open", "1" if is_open else "0")
+                    finally:
+                        conn.close()
+                    return 200, {"intake_open": is_open}
+                if path == "/api/v1/admin/tasks":
+                    required = ("target_id", "kind", "title", "scope")
+                    if any(k not in body for k in required):
+                        raise E.EngineError(400, f"admin task creation requires {required}")
+                    app.store.get(body["target_id"])
+                    conn = dbmod.connect(app.db_path)
+                    try:
+                        conn.execute("BEGIN IMMEDIATE")
+                        tid = E.create_task_tx(
+                            conn, body["target_id"], body["kind"], body["title"], body["scope"],
+                            body.get("priority", 50), body.get("slots", 1), body.get("skill_track", "hybrid"),
+                            body.get("record_type", "coverage"), body.get("payload", {}),
+                        )
+                        conn.execute("COMMIT")
+                    finally:
+                        conn.close()
+                    return 200, {"task_id": tid}
+                raise E.EngineError(404, f"unknown admin endpoint {path}")
+
+            raise E.EngineError(404, f"unknown POST endpoint {path}")
+
+    return Handler
+
+
+def create_server(root, db_path, host="127.0.0.1", port=0, gate_concurrency=4, policy=None):
+    dbmod.init_db(db_path)
+    app = CoordinatorApp(root, db_path, gate_concurrency=gate_concurrency, policy=policy)
+    handler_cls = make_handler(app)
+    httpd = ThreadingHTTPServer((host, port), handler_cls)
+    httpd.daemon_threads = True
+    httpd.coordinator_app = app
+    return httpd, app
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Curve review swarm HTTP coordinator")
+    ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument("--db", required=True)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--gate-concurrency", type=int, default=4)
+    args = ap.parse_args()
+    httpd, app = create_server(args.root, args.db, host=args.host, port=args.port, gate_concurrency=args.gate_concurrency)
+    app.start_sweeper(interval_sec=20.0)
+    actual_port = httpd.server_address[1]
+    print(f"Curve review swarm coordinator listening on http://{args.host}:{actual_port}/api/v1 (db={args.db}, gate_concurrency={args.gate_concurrency})", flush=True)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        app.stop()
+        httpd.server_close()
+
+
+if __name__ == "__main__":
+    main()

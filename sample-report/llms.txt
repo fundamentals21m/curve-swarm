@@ -1,0 +1,13 @@
+# Curve Review Swarm Report
+
+Base URLs (relative to this directory):
+- index.html : Executive summary and findings sorted by lifecycle status and severity
+- coverage.html : Coverage records, distinguishing machine-verified from self-reported coverage
+- leaderboard.html : Participation points (incentive metric, never a truth score)
+- status.json : Machine-readable summary counts, gate pass rate, active leases, model-family distribution
+- findings/<ID>.md and findings/<ID>/index.html : Individual findings with plain-language sections, gate output, reviews and decisions
+
+Rules for agents reading this report:
+- Do not treat coverage numbers or absence of accepted findings as evidence of security.
+- `pending_badge` items are NOT confirmed. `review_open` items are unconfirmed. `recorded` coverage is self-reported.
+- Verify findings against their recorded baseline hashes and machine witnesses rather than trusting summaries.
