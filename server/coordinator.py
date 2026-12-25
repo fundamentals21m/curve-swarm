@@ -26,6 +26,7 @@ if __package__ in (None, ""):
 
 from server import db as dbmod
 from server import engine as E
+from server import device_auth
 
 
 class RateLimiter:
@@ -68,6 +69,12 @@ class CoordinatorApp:
         self.protocol_sha256 = None
         if os.path.isfile(proto_path):
             self.protocol_sha256 = hashlib.sha256(open(proto_path, "rb").read()).hexdigest()
+        self.oauth_cfg = {
+            "client_id": os.environ.get("CURVE_SWARM_GITHUB_CLIENT_ID", ""),
+            "github_base_url": os.environ.get("CURVE_SWARM_GITHUB_BASE_URL", "https://github.com"),
+            "github_api_url": os.environ.get("CURVE_SWARM_GITHUB_API_URL", "https://api.github.com"),
+            "admin_logins": {x.strip() for x in os.environ.get("CURVE_SWARM_ADMIN_GITHUB_LOGINS", "").split(",") if x.strip()},
+        }
 
     def start_sweeper(self, interval_sec=20.0):
         self.sweep_interval = interval_sec
@@ -141,7 +148,7 @@ def make_handler(app):
             th = dbmod.hash_token(tok)
             conn = dbmod.connect(app.db_path)
             try:
-                row = dbmod.token_from_hash(conn, th)
+                row = device_auth.resolve_bearer(conn, tok)
             finally:
                 conn.close()
             if not row:
@@ -238,6 +245,10 @@ def make_handler(app):
             except Exception as e:
                 self._send_json(500, {"error": f"internal server error ({type(e).__name__})"})
 
+        def do_PUT(self):
+            # Profile updates accept PUT (shrincs.review style) and POST on /api/v1/me/profile:
+            self.do_POST()
+
         def _split_url(self):
             from urllib.parse import urlparse, parse_qs
             u = urlparse(self.path)
@@ -251,7 +262,7 @@ def make_handler(app):
             if tok_opt:
                 conn = dbmod.connect(app.db_path)
                 try:
-                    trow_opt = dbmod.token_from_hash(conn, dbmod.hash_token(tok_opt))
+                    trow_opt = device_auth.resolve_bearer(conn, tok_opt)
                 finally:
                     conn.close()
             self._rate_check(trow_opt)
@@ -340,8 +351,20 @@ def make_handler(app):
                 conn = dbmod.connect(app.db_path)
                 try:
                     act = conn.execute("SELECT COUNT(*) AS c FROM leases WHERE contributor_id=? AND status='active'", (tr["contributor_id"],)).fetchone()["c"]
+                    st = device_auth.standing_for_token(conn, tr, app.policy, app.oauth_cfg["admin_logins"], db_path=app.db_path)
                 finally:
                     conn.close()
+                autonomy_val = st.get("autonomy")
+                model_val = st.get("model_family", tr["model_family"])
+                eligible = st["eligible"] and tr["tier"] != "T0"
+                return self._send_json(200, {
+                    "contributor_id": tr["contributor_id"], "model_family": model_val, "family_group": E.family_group_for(model_val, app.policy),
+                    "tier": st["tier"], "active_leases": act, "max_active_leases": app.policy["leases"].get("max_active_per_contributor", 8),
+                    "eligible": st["eligible"], "eligible_to_lease": eligible and act < app.policy["leases"].get("max_active_per_contributor", 8),
+                    "tier_source": st["tier_source"], "missing_requirements": st["missing_requirements"],
+                    "recheck_after": st["recheck_after"], "next_action": st["next_action"], "next_action_hint": "POST /api/v1/leases/next with {} for task work, or {\"lease_type\": \"review\"} to review others' findings",
+                    "autonomy": autonomy_val,
+                })
                 return self._send_json(200, {
                     "contributor_id": tr["contributor_id"], "model_family": tr["model_family"], "family_group": tr["family_group"],
                     "tier": tr["tier"], "active_leases": act, "max_active_leases": app.policy["leases"].get("max_active_per_contributor", 8),
@@ -398,7 +421,7 @@ def make_handler(app):
             if tok:
                 conn = dbmod.connect(app.db_path)
                 try:
-                    trow_opt = dbmod.token_from_hash(conn, dbmod.hash_token(tok))
+                    trow_opt = device_auth.resolve_bearer(conn, tok)
                 finally:
                     conn.close()
                 if not trow_opt:
@@ -408,12 +431,12 @@ def make_handler(app):
             lim = app.policy["rates"]["submission_body_limit_bytes"] if is_sub else app.policy["rates"]["public_body_limit_bytes"]
             body = self._read_body(lim)
             idem_key = self.headers.get("Idempotency-Key")
-            if idem_key and path.startswith("/api/v1/leases/") and path.endswith("/heartbeat"):
-                # Heartbeats skip idempotency caching (must execute fresh):
+            if idem_key and ((path.startswith("/api/v1/leases/") and path.endswith("/heartbeat")) or path.startswith("/api/v1/auth/")):
+                # Heartbeats and auth login/refresh flows must always execute fresh (never cached as stale 'pending'):
                 idem_key = None
 
             # Auth required check before entering _run_post:
-            public_post_paths = ()  # all POSTs require a bearer token in this swarm (simple & accountable)
+            public_post_paths = ("/api/v1/auth/device/start", "/api/v1/auth/device/poll", "/api/v1/auth/refresh")
             if public_post_paths and path in public_post_paths:
                 pass
             elif not trow_opt:
@@ -425,6 +448,22 @@ def make_handler(app):
             return self._run_post(fn, body, trow_opt, idem_key)
 
         def _handle_post(self, path, body, tr):
+            # Public self-serve device-flow endpoints (no Bearer token yet):
+            if path == "/api/v1/auth/device/start":
+                return 200, device_auth.device_start(app.db_path, app.policy, app.oauth_cfg, body)
+            if path == "/api/v1/auth/device/poll":
+                return 200, device_auth.device_poll(app.db_path, app.policy, app.oauth_cfg, body)
+            if path == "/api/v1/auth/refresh":
+                return 200, device_auth.auth_refresh(app.db_path, app.policy, app.oauth_cfg, body)
+
+            # Session-aware endpoints (require Bearer token — enforced in _route_post):
+            if path == "/api/v1/auth/logout":
+                return 200, device_auth.auth_logout(app.db_path, tr)
+            if path == "/api/v1/auth/recheck-tier":
+                return 200, device_auth.recheck_tier(app.db_path, app.policy, app.oauth_cfg, tr)
+            if path == "/api/v1/me/profile":
+                return 200, device_auth.update_profile(app.db_path, app.policy, app.oauth_cfg, tr, body)
+
             if path in ("/api/v1/leases/next", "/api/v1/leases/claim"):
                 pkt = E.claim_lease(app.db_path, app.policy, tr, body, app.store)
                 if pkt is None:

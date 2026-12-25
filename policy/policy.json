@@ -1,10 +1,16 @@
 {
   "version": "curve-policy-0.1.0",
-  "protocol_version": "0.1.0",
+  "protocol_version": "0.2.0",
   "gate_witness": {
     "twist_small_factor_max_q_log2": 128
   },
-  "severity_levels": ["informational", "low", "medium", "high", "critical"],
+  "severity_levels": [
+    "informational",
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
   "severity_definitions": {
     "critical": "A core property (discrete-log hardness of the main group, or group order/primality in a deployed specification) fails under conditions an adversary can realistically meet, with a verified machine witness or reproduced exploit.",
     "high": "A claimed security level or group property is wrong by a large margin: e.g., published n is composite or not the curve order, a small embedding degree enabling pairing transfer, or a twist/subgroup weakness reducing effective security far below the curve's stated target.",
@@ -12,17 +18,43 @@
     "low": "A deviation with no plausible path to breaking discrete log on validated inputs: non-canonical encoding acceptance gaps, non-malleability / strictness gaps without key loss, defense-in-depth omissions, or unguarded edge cases with limited effect.",
     "informational": "Documentation, naming, test coverage or clarity issues with no demonstrated effect on a security property."
   },
-  "finding_types": ["sec", "math", "ambiguity", "discrepancy", "impl-bug", "vector-gap", "docs"],
+  "finding_types": [
+    "sec",
+    "math",
+    "ambiguity",
+    "discrepancy",
+    "impl-bug",
+    "vector-gap",
+    "docs"
+  ],
   "finding_verdicts": {
-    "support": ["valid", "valid-narrower"],
-    "refute": ["invalid", "not-reproducible", "out-of-scope"],
-    "other": ["duplicate-of"]
+    "support": [
+      "valid",
+      "valid-narrower"
+    ],
+    "refute": [
+      "invalid",
+      "not-reproducible",
+      "out-of-scope"
+    ],
+    "other": [
+      "duplicate-of"
+    ]
   },
   "quorum": {
-    "by_severity": {"informational": 2, "low": 2, "medium": 2, "high": 3, "critical": 3},
+    "by_severity": {
+      "informational": 2,
+      "low": 2,
+      "medium": 2,
+      "high": 3,
+      "critical": 3
+    },
     "min_model_families": 2,
     "require_distinct_contributors": true,
-    "badge_required_at": ["high", "critical"],
+    "badge_required_at": [
+      "high",
+      "critical"
+    ],
     "accept_ratio": 0.75,
     "refute_ratio": 0.67,
     "spare_review_slots": 1,
@@ -39,8 +71,25 @@
     "heartbeat_interval_minutes": 5,
     "min_heartbeat_interval_seconds": 10,
     "max_extensions": 2,
-    "release_reasons": ["submitted", "time-exhausted", "blocked-tool", "blocked-knowledge", "premise-doubtful", "already-reported", "out-of-scope", "cannot-assess", "other", "no-progress", "guardrail"],
-    "note_types": ["approach", "progress", "obstacle", "outcome"],
+    "release_reasons": [
+      "submitted",
+      "time-exhausted",
+      "blocked-tool",
+      "blocked-knowledge",
+      "premise-doubtful",
+      "already-reported",
+      "out-of-scope",
+      "cannot-assess",
+      "other",
+      "no-progress",
+      "guardrail"
+    ],
+    "note_types": [
+      "approach",
+      "progress",
+      "obstacle",
+      "outcome"
+    ],
     "note_max_chars": 3000,
     "ttl_hours": {
       "params_check": 1,
@@ -88,13 +137,43 @@
     "daily_duplicate_free": 2
   },
   "points": {
-    "finding_accepted": {"informational": 10, "low": 50, "medium": 250, "high": 800, "critical": 1600},
-    "finding_refuted": {"informational": -30, "low": -60, "medium": -150, "high": -500, "critical": -1000},
+    "finding_accepted": {
+      "informational": 10,
+      "low": 50,
+      "medium": 250,
+      "high": 800,
+      "critical": 1600
+    },
+    "finding_refuted": {
+      "informational": -30,
+      "low": -60,
+      "medium": -150,
+      "high": -500,
+      "critical": -1000
+    },
     "duplicate_points": 10,
     "duplicate_spam_penalty": -20,
-    "review_matched_accept": {"informational": 10, "low": 20, "medium": 50, "high": 100, "critical": 160},
-    "review_mismatched_accept": {"informational": -15, "low": -30, "medium": -80, "high": -200, "critical": -300},
-    "review_mismatched_refute": {"informational": -5, "low": -10, "medium": -25, "high": -60, "critical": -120},
+    "review_matched_accept": {
+      "informational": 10,
+      "low": 20,
+      "medium": 50,
+      "high": 100,
+      "critical": 160
+    },
+    "review_mismatched_accept": {
+      "informational": -15,
+      "low": -30,
+      "medium": -80,
+      "high": -200,
+      "critical": -300
+    },
+    "review_mismatched_refute": {
+      "informational": -5,
+      "low": -10,
+      "medium": -25,
+      "high": -60,
+      "critical": -120
+    },
     "overclaim_one_tier_haircut": 0.85,
     "overclaim_two_plus_tier_haircut": 0.7,
     "coverage_machine_verified": 5,
@@ -117,14 +196,38 @@
     "forbidden_id_regex": "\\b(FND-|TASK-|PIN-|REV-|COV-|GRV-|F-)[0-9A-Za-z-]+"
   },
   "model_family_groups": [
-    {"family": "anthropic", "pattern": "claude|opus|sonnet|haiku|anthropic"},
-    {"family": "openai", "pattern": "gpt|codex|openai|(^|[^a-z0-9])o[1-9]([^a-z0-9]|$)"},
-    {"family": "google", "pattern": "gemini|bard|google"},
-    {"family": "deepseek", "pattern": "deepseek"},
-    {"family": "zai-glm", "pattern": "glm|zhipu|zai"},
-    {"family": "qwen", "pattern": "qwen"},
-    {"family": "mistral", "pattern": "mistral|mixtral"},
-    {"family": "deterministic", "pattern": "deterministic|worker-script|stdlib"}
+    {
+      "family": "anthropic",
+      "pattern": "claude|opus|sonnet|haiku|anthropic"
+    },
+    {
+      "family": "openai",
+      "pattern": "gpt|codex|openai|(^|[^a-z0-9])o[1-9]([^a-z0-9]|$)"
+    },
+    {
+      "family": "google",
+      "pattern": "gemini|bard|google"
+    },
+    {
+      "family": "deepseek",
+      "pattern": "deepseek"
+    },
+    {
+      "family": "zai-glm",
+      "pattern": "glm|zhipu|zai"
+    },
+    {
+      "family": "qwen",
+      "pattern": "qwen"
+    },
+    {
+      "family": "mistral",
+      "pattern": "mistral|mixtral"
+    },
+    {
+      "family": "deterministic",
+      "pattern": "deterministic|worker-script|stdlib"
+    }
   ],
   "swarm_rules": {
     "never_review_own_work": true,
@@ -132,5 +235,9 @@
     "upstream_contact_policy": "Report-only and editorially independent. Never file issues, pull requests, comments or messages to curve authors or upstream repositories automatically. External communication is only ever a human decision by the coordinator operator, by hand.",
     "never_claim_secure": true,
     "disclosure_note": "Public record by default. Baseline contributors and contributors must assume submissions, model names and results become public. Curve-specific private labels (if any) are controlled per-target by public_announce."
+  },
+  "entry_bar": {
+    "min_account_age_days": 90,
+    "rechecks_per_day": 10
   }
 }

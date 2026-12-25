@@ -138,6 +138,37 @@ CREATE TABLE IF NOT EXISTS idempotency (
     created_at REAL NOT NULL,
     PRIMARY KEY (idem_key, token_hash)
 );
+CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY,
+    github_id INTEGER NOT NULL UNIQUE,
+    github_login TEXT NOT NULL UNIQUE,
+    github_created_at REAL NOT NULL DEFAULT 0,
+    access_hash TEXT NOT NULL,
+    refresh_hash TEXT,
+    access_expires REAL NOT NULL,
+    refresh_expires REAL NOT NULL,
+    model_family TEXT NOT NULL DEFAULT 'unreported',
+    autonomy TEXT NOT NULL DEFAULT 'supervised',
+    tier TEXT NOT NULL DEFAULT 'T1',
+    profile_json TEXT NOT NULL DEFAULT '{}',
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL,
+    revoked INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_access ON sessions(access_hash);
+CREATE INDEX IF NOT EXISTS idx_sessions_refresh ON sessions(refresh_hash);
+CREATE TABLE IF NOT EXISTS device_flows (
+    poll_hash TEXT PRIMARY KEY,
+    device_code TEXT NOT NULL,
+    user_code TEXT NOT NULL,
+    verification_uri TEXT NOT NULL,
+    interval_sec REAL NOT NULL DEFAULT 5.0,
+    last_poll_at REAL NOT NULL DEFAULT 0,
+    expires_at REAL NOT NULL,
+    model_family TEXT NOT NULL DEFAULT 'unreported',
+    autonomy TEXT NOT NULL DEFAULT 'supervised',
+    created_at REAL NOT NULL
+);
 """
 
 

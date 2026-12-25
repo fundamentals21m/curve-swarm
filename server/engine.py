@@ -231,9 +231,34 @@ def _find_lease_for_token(conn, lease_id, token_row):
     r = conn.execute("SELECT * FROM leases WHERE id=?", (lease_id,)).fetchone()
     if not r:
         raise EngineError(404, f"unknown lease {lease_id}")
-    if r["token_hash"] != token_row["token_hash"] or r["contributor_id"] != token_row["contributor_id"]:
+    if token_row.get("session_id"):
+        # Self-serve session: leases belong to the GitHub person (survives access-token refresh / new chat login):
+        ok_holder = r["contributor_id"] == token_row["contributor_id"]
+    else:
+        ok_holder = (r["token_hash"] == token_row["token_hash"] and r["contributor_id"] == token_row["contributor_id"])
+    if not ok_holder:
         raise EngineError(403, "lease belongs to a different contributor token")
     return r
+
+
+def _require_task_tier(tier):
+    if tier == "T0":
+        raise EngineError(403, "T0 observer account is not eligible to claim tasks or submit work (entry bar: GitHub account age requirement not met)", {"next_action": "POST /api/v1/auth/recheck-tier"})
+
+
+def _live_tier_tx(conn, token_row, default_tier, policy):
+    sid = token_row.get("session_id")
+    if not sid:
+        return default_tier
+    s = conn.execute("SELECT tier, github_login, github_created_at FROM sessions WHERE id=? AND revoked=0", (sid,)).fetchone()
+    if not s:
+        raise EngineError(401, "session revoked")
+    if s["tier"] == "admin":
+        return "admin"
+    min_days = float(policy.get("entry_bar", {}).get("min_account_age_days", 90))
+    import time as _t
+    age_days = (_t.time() - float(s["github_created_at"] or 0)) / 86400.0 if s["github_created_at"] else 0.0
+    return "T1" if age_days >= min_days else "T0"
 
 
 def _task_review_open_slots(conn, s, policy):
@@ -254,6 +279,7 @@ def _task_review_open_slots(conn, s, policy):
 
 
 def claim_lease(db_path, policy, token_row, body, store):
+    _require_task_tier(token_row.get("tier"))
     c0 = dbmod.connect(db_path)
     try:
         intake_open = dbmod.get_meta(c0, "intake_open", "1")
@@ -273,6 +299,7 @@ def claim_lease(db_path, policy, token_row, body, store):
         trow = conn.execute("SELECT * FROM tokens WHERE token_hash=? AND revoked=0", (token_row["token_hash"],)).fetchone()
         if not trow:
             raise EngineError(401, "token revoked or invalid")
+        _require_task_tier(_live_tier_tx(conn, token_row, trow["tier"], policy))
         active_cnt = conn.execute("SELECT COUNT(*) AS c FROM leases WHERE contributor_id=? AND status='active'", (trow["contributor_id"],)).fetchone()["c"]
         if active_cnt >= max_active:
             raise EngineError(429, f"active lease cap reached ({active_cnt}/{max_active}); release or submit existing leases first")
@@ -673,6 +700,7 @@ def _lease_gate_fail_count_tx(conn, lease_id):
 
 def submit_bundle(db_path, policy, store, token_row, body, instance_secret_hex=None, gate_runner=None):
     """Validate lease ownership, run machine gate (outside write tx), persist results atomically."""
+    _require_task_tier(token_row.get("tier"))
     b = body if isinstance(body, dict) else {}
     lease_id = b.get("lease_id")
     if not lease_id:
@@ -740,6 +768,7 @@ def submit_bundle(db_path, policy, store, token_row, body, instance_secret_hex=N
         trow = conn.execute("SELECT * FROM tokens WHERE token_hash=? AND revoked=0", (token_row["token_hash"],)).fetchone()
         if not trow:
             raise EngineError(401, "token revoked")
+        _require_task_tier(_live_tier_tx(conn, token_row, trow["tier"], policy))
         lease = _find_lease_for_token(conn, lease_id, token_row)
         if lease["status"] != "active":
             raise EngineError(400, f"lease became {lease['status']} while gate ran")
@@ -866,6 +895,7 @@ def errors_if_zero_is_ok(kind):
 # ---------------------------------------------------------------------------
 
 def submit_review(db_path, policy, store, token_row, body):
+    _require_task_tier(token_row.get("tier"))
     sid = body.get("submission_id")
     lease_id = body.get("lease_id")
     verdict = body.get("verdict")
@@ -903,6 +933,7 @@ def submit_review(db_path, policy, store, token_row, body):
         trow = conn.execute("SELECT * FROM tokens WHERE token_hash=? AND revoked=0", (token_row["token_hash"],)).fetchone()
         if not trow:
             raise EngineError(401, "token revoked")
+        _require_task_tier(_live_tier_tx(conn, token_row, trow["tier"], policy))
 
         if s["record_type"] == "finding":
             cl_sev = s["claimed_severity"] or "informational"

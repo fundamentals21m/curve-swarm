@@ -73,6 +73,10 @@ python3 -m server.admin --db $DB mint-token --contributor brian-admin --model-fa
 # Save admin token output in your password manager. For non-admin tokens, `--tier` choices are T0, T1, T2, admin.
 ```
 
+With `CURVE_SWARM_GITHUB_CLIENT_ID` set, **you do not mint tokens for contributors** — they paste one line into their chatbot:
+`Get https://api.swarm.example.com/protocol.txt and tell me the next steps.`
+Their agent asks their consent and mode, runs GitHub device-flow sign-in through your coordinator (`/api/v1/auth/device/start` and `/poll`), receives 24h/30d session tokens from your server, and works purely over HTTP. You only need `mint-token` CLI for extra admin CLI tokens or custom machine scripts. Advertise your protocol hash from `GET /api/v1/status` (`protocol_sha256`) so newcomers can cross-check `protocol.txt`.
+
 Tiers `T0`, `T1`, `T2` currently share the same lease/rate policy limits (reserved for future policy splits); only `admin` gates admin endpoints (`/api/v1/admin/*`).
 
 ### 1.4 Run coordinator under systemd
@@ -87,6 +91,7 @@ After=network.target
 User=swarm
 WorkingDirectory=/srv/curve-swarm/app
 ExecStart=/usr/bin/python3 -m server.coordinator --root /srv/curve-swarm/app --db /srv/curve-swarm/state/swarm.db --host 127.0.0.1 --port 8765 --gate-concurrency 4
+EnvironmentFile=/srv/curve-swarm/state/oauth.env
 Restart=always
 RestartSec=3
 LimitNOFILE=65536
@@ -95,8 +100,15 @@ NoNewPrivileges=true
 [Install]
 WantedBy=multi-user.target
 ```
-Commands:
+Commands and OAuth env file:
 ```bash
+# Create /srv/curve-swarm/state/oauth.env (readable only by swarm user) with:
+#   CURVE_SWARM_GITHUB_CLIENT_ID=<public client id from GitHub OAuth App with Enable Device Flow ticked>
+#   CURVE_SWARM_ADMIN_GITHUB_LOGINS=<your-github-login>   (optional: lets your device-flow session have admin tier)
+#   # Do NOT put a client secret here — public device flow with Enable Device Flow uses only public client_id.
+sudo chown swarm:swarm /srv/curve-swarm/state/oauth.env
+sudo chmod 600 /srv/curve-swarm/state/oauth.env
+
 sudo systemctl daemon-reload
 sudo systemctl enable --now curve-swarm
 curl -s http://127.0.0.1:8765/api/v1/status | python3 -m json.tool

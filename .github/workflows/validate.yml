@@ -23,6 +23,18 @@ jobs:
           python3 -m gate.gate --selftest
       - name: Unit gate tests (verifiers, witnesses, injection resistance, plain writing, pins)
         run: python3 tests/test_gate.py
+      - name: Self-serve GitHub device-flow auth and onboarding tests (mock GitHub server, offline)
+        run: python3 tests/test_device_flow.py
+      - name: Verify README pinned protocol SHA-256 matches AGENT_PROMPT.md
+        run: |
+          python3 - <<'PY'
+          import hashlib, re
+          h = hashlib.sha256(open("AGENT_PROMPT.md", "rb").read()).hexdigest()
+          md = open("README.md").read()
+          m = re.search(r"Protocol SHA-256[^\n]*`([0-9a-f]{64})`", md)
+          assert m and m.group(1) == h, f"README protocol SHA-256 mismatch: {m.group(1) if m else None} vs {h}"
+          print("README protocol SHA-256 matches AGENT_PROMPT.md:", h)
+          PY
       - name: HTTP end-to-end tests (coordinator, workers, quorum, badge, canary, reports, export validator)
         run: python3 tests/test_e2e.py
       - name: Bounded concurrent load and rate-limit smoke test
