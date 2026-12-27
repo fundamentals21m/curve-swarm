@@ -1,0 +1,79 @@
+{
+  "admin_decided": 0,
+  "claim_key": "f7d1cef6e50000da111682760eadcee33793d1a49951db29b42d413fcdc79b4f",
+  "claimed_severity": null,
+  "contributor_id": "demo-bob",
+  "created_at": 1798385028.7664971,
+  "decided_at": 1798385028.7664971,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "openai",
+  "gate": {
+    "claim_key": "f7d1cef6e50000da111682760eadcee33793d1a49951db29b42d413fcdc79b4f",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "exact_embedding_degree": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324136",
+      "exact_order_verified": true,
+      "k_log2": 511.0,
+      "modulus_value": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324137"
+    },
+    "witness_verified": true
+  },
+  "id": "C-000022",
+  "kind": "embedding_degree",
+  "lease_id": "LSE-000022",
+  "model_family": "gpt-5",
+  "payload": {
+    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+    "baseline_id": "bk511",
+    "kind": "embedding_degree",
+    "lease_id": "LSE-000022",
+    "model_family": "gpt-5",
+    "record_type": "coverage",
+    "result": {
+      "k": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324136",
+      "mode": "exact",
+      "n_minus_1_factors": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1451,
+          1
+        ],
+        [
+          2011010467,
+          1
+        ],
+        [
+          2306037724141815431563,
+          1
+        ],
+        [
+          5884780700394733652945328195658870697,
+          1
+        ],
+        [
+          2351347696777653821414374726748581307831974357408568509450034256312608763577896599,
+          1
+        ]
+      ]
+    },
+    "summary": "Computed exact multiplicative order of p modulo group order (511.00 bits)",
+    "task_id": "TASK-000028"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Computed exact multiplicative order of p modulo group order (511.00 bits)",
+  "target_id": "bk511",
+  "task_id": "TASK-000028",
+  "updated_at": 1798385028.7664971
+}

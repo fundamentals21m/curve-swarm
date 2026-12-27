@@ -1,0 +1,25 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798385131.264089,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000046",
+  "kind": "selection_rule_range",
+  "payload": {
+    "c_end": 978,
+    "c_start": 1,
+    "gate_scan_timeout_seconds": 30,
+    "k_bits": 256,
+    "offset": 4294967296,
+    "variant": "prime_order",
+    "worker_timeout_seconds": 60
+  },
+  "priority": 88,
+  "record_type": "coverage",
+  "scope": "Scope [demo] [secp256k1] Verify BIP regeneration claim: secp256k1 template without twist clause -> (c,b)=(977,7)",
+  "skill_track": "hybrid",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "secp256k1",
+  "title": "[demo] [secp256k1] Verify BIP regeneration claim: secp256k1 template without twist clause -> (c,b)=(977,7)"
+}

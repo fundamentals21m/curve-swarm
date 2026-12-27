@@ -1,0 +1,47 @@
+{
+  "admin_decided": 0,
+  "claim_key": "f5042f8adca2e2c163515b75067adbb9c9a072b4f74bbda9748cfcf4bd054efe",
+  "claimed_severity": null,
+  "contributor_id": "demo-bob",
+  "created_at": 1798385014.6548102,
+  "decided_at": 1798385014.6548102,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "openai",
+  "gate": {
+    "claim_key": "f5042f8adca2e2c163515b75067adbb9c9a072b4f74bbda9748cfcf4bd054efe",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "generator_rule_verified": true,
+      "rule": "smallest_positive_x_even_y"
+    },
+    "witness_verified": true
+  },
+  "id": "C-000017",
+  "kind": "generator_rule",
+  "lease_id": "LSE-000017",
+  "model_family": "gpt-5",
+  "payload": {
+    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+    "baseline_id": "bk511",
+    "kind": "generator_rule",
+    "lease_id": "LSE-000017",
+    "model_family": "gpt-5",
+    "record_type": "coverage",
+    "result": {
+      "Gx": "1",
+      "Gy": "2"
+    },
+    "summary": "Generator point derivation rule (smallest_positive_x_even_y) verified for bk511",
+    "task_id": "TASK-000021"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Generator point derivation rule (smallest_positive_x_even_y) verified for bk511",
+  "target_id": "bk511",
+  "task_id": "TASK-000021",
+  "updated_at": 1798385014.6548102
+}

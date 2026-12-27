@@ -1,9 +1,9 @@
 {
   "demo-alice": {
-    "total": 45,
+    "total": 70,
     "findings": 10,
     "reviews": 0,
-    "coverage": 35,
+    "coverage": 60,
     "penalties": 0,
     "gate_fail_penalties": 0,
     "details": [
@@ -46,36 +46,11 @@
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
         "ref": "C-000007"
-      }
-    ]
-  },
-  "demo-bob": {
-    "total": 45,
-    "findings": 0,
-    "reviews": 10,
-    "coverage": 35,
-    "penalties": 0,
-    "gate_fail_penalties": 0,
-    "details": [
+      },
       {
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
         "ref": "C-000008"
-      },
-      {
-        "amount": 5,
-        "reason": "machine-verified deterministic coverage",
-        "ref": "C-000009"
-      },
-      {
-        "amount": 5,
-        "reason": "machine-verified deterministic coverage",
-        "ref": "C-000010"
-      },
-      {
-        "amount": 5,
-        "reason": "machine-verified deterministic coverage",
-        "ref": "C-000011"
       },
       {
         "amount": 5,
@@ -85,12 +60,67 @@
       {
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
-        "ref": "C-000013"
+        "ref": "C-000023"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000027"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000031"
+      }
+    ]
+  },
+  "demo-carol": {
+    "total": -105,
+    "findings": 0,
+    "reviews": 10,
+    "coverage": 35,
+    "penalties": -150,
+    "gate_fail_penalties": 0,
+    "details": [
+      {
+        "amount": -150,
+        "reason": "finding refuted (medium)",
+        "ref": "F-000004"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000010"
       },
       {
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
         "ref": "C-000014"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000025"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000029"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000033"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000035"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000036"
       },
       {
         "amount": 10,
@@ -99,14 +129,94 @@
       }
     ]
   },
-  "demo-carol": {
-    "total": 20,
+  "demo-bob": {
+    "total": 70,
     "findings": 0,
     "reviews": 10,
-    "coverage": 10,
+    "coverage": 60,
     "penalties": 0,
     "gate_fail_penalties": 0,
     "details": [
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000009"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000013"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000016"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000017"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000018"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000019"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000020"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000021"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000022"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000024"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000028"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000032"
+      },
+      {
+        "amount": 10,
+        "reason": "matched support review on accepted finding (informational)",
+        "ref": "F-000001"
+      }
+    ]
+  },
+  "demo-dave": {
+    "total": 25,
+    "findings": 0,
+    "reviews": 0,
+    "coverage": 25,
+    "penalties": 0,
+    "gate_fail_penalties": 0,
+    "details": [
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000011"
+      },
       {
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
@@ -115,12 +225,17 @@
       {
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
-        "ref": "C-000016"
+        "ref": "C-000026"
       },
       {
-        "amount": 10,
-        "reason": "matched support review on accepted finding (informational)",
-        "ref": "F-000001"
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000030"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000034"
       }
     ]
   }

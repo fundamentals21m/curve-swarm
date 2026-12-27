@@ -1,158 +1,54 @@
 {
   "admin_decided": 0,
-  "claim_key": "bab221194e1ebafda3f3d7a943825558b3ce1bed826c2ff083fb9b6403188805",
+  "claim_key": "77eaa3a38a0f62b4dc90ef832f1d9b3fdc1a8ae77b60d1ecebaba05192b16b2a",
   "claimed_severity": null,
-  "contributor_id": "demo-bob",
-  "created_at": 1798381974.573631,
-  "decided_at": 1798381974.573631,
+  "contributor_id": "demo-carol",
+  "created_at": 1798384982.6062038,
+  "decided_at": 1798384982.6062038,
   "decided_severity": null,
   "dedup_of": null,
-  "family_group": "openai",
+  "family_group": "google",
   "gate": {
-    "claim_key": "bab221194e1ebafda3f3d7a943825558b3ce1bed826c2ff083fb9b6403188805",
+    "claim_key": "77eaa3a38a0f62b4dc90ef832f1d9b3fdc1a8ae77b60d1ecebaba05192b16b2a",
     "errors": [],
     "is_coverage": true,
     "pass": true,
     "recomputed": {
-      "b_non_residue": true,
-      "encoding_vectors_checked": 23,
-      "valid_point_decodes_in_set": 9
+      "chunk": [
+        400001,
+        600001
+      ],
+      "gate_first_hit": null,
+      "range_exhaustively_verified_by_gate": true
     },
     "witness_verified": true
   },
   "id": "C-000010",
-  "kind": "point_encoding_vectors",
+  "kind": "selection_rule_range",
   "lease_id": "LSE-000010",
-  "model_family": "gpt-5",
+  "model_family": "gemini-3",
   "payload": {
-    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
-    "baseline_id": "bk511",
-    "kind": "point_encoding_vectors",
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "selection_rule_range",
     "lease_id": "LSE-000010",
-    "model_family": "gpt-5",
+    "model_family": "gemini-3",
     "record_type": "coverage",
     "result": {
-      "vectors": [
-        {
-          "input_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
-          "ok": true,
-          "x": "1",
-          "y": "2"
-        },
-        {
-          "input_hex": "a7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec3130f",
-          "ok": true,
-          "x": "2094969989053530796808441405969663457418650909467561465269306475581525629698991715125292859088578660576567477841638445445899044189366651554130257636430607",
-          "y": "1780724490695501177287175195074213938805853273047427245478910504244296785244142957856498930225291861490082356165392678629014187560961653821010718990966017"
-        },
-        {
-          "input_hex": "18e8f10537b5f1867addd53fca2404b672c9a2c18e8f10537b5f1867addd53fca2404b672c9a2c18e8f10537b5f1867addd53fca2404b672c9a2c18e8e4af619",
-          "ok": true,
-          "x": "1304638772933270460708057659260003436467420211339693767194666070789494461834901349484995000742078703023093172262721851102140417262437930540481380692456985",
-          "y": "2275432870256277499644493495455726714296174509278707060697973550699556609024939689061927351432866649919175149890648107249696393032044810594425859222273812"
-        },
-        {
-          "input_hex": "c0978e1acd26b8737060909e41b8648d9ae0bf49e80073f9439b7529fc8658dddc8575fbaf99bdc08720e906efb92a8c6981af74f601b1671c0a372cf538634b",
-          "ok": true,
-          "x": "3382958171818114632081809109628429249499382794265817349610735910098371853316491188030104415489514146037387873683595307943144923222526242232073735496033099",
-          "y": "1989989063244985017610876918027866150464875438842899531426394085880204559712001271475196711183049691878690300759315025767004319279495085131983502335519163"
-        },
-        {
-          "input_hex": "a7eeaac88e7d1e5b16393d4b6aa18f070cff484f23319947f87025c5706b9dc3e85530f2696021b1fb9bb8e222d030953bbf8649f5ea6f7c7399f890f8f88c8c",
-          "ok": true,
-          "x": "2091423909203822262544688151667604388681319287129326715454579673625987732103523205172920511460125486803593967416386987193017020824235731888933736510164108",
-          "y": "2701780429845376380637286596843620671114465378425393328158582230173280792295391309850282889531359405301397742137117381044562121457852456980192601898796989"
-        },
-        {
-          "input_hex": "72a19f35fbb6c6617281007768987b23cfa8fc02290c94bb7735b3b8e62b2b8a0d44d37d8a8520fdc817187d88b72f9980937b5ff590134dd6c58cdbe7844be1",
-          "ok": true,
-          "x": "6003730197969666145818437110345716956761712496744724502071830764168817139594164756053646353505483093018178246844388587097679207537218325906707628507286497",
-          "y": "3381944535229921658318639523089723081846953016007438450762907164112213689585048012482152739041933886043184516440292074686898306122003329959272256491887742"
-        },
-        {
-          "input_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-          "ok": false
-        },
-        {
-          "input_hex": "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-          "ok": false
-        },
-        {
-          "input_hex": "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
-          "ok": true,
-          "x": "1",
-          "y": "6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824436577945"
-        },
-        {
-          "input_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
-          "ok": true,
-          "x": "2",
-          "y": "2519291894089637850431429079111876877935082992846940442493892340779826001046275859562479286279185882017525651863007279747877050193479177765851465823541922"
-        },
-        {
-          "input_hex": "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
-          "ok": true,
-          "x": "2",
-          "y": "4184612070881660699355583419991046185804599917449256246367888381081056013990497628838457862804265831827490277230235745678999891212494107207365358613036025"
-        },
-        {
-          "input_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
-          "ok": false
-        },
-        {
-          "input_hex": "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
-          "ok": false
-        },
-        {
-          "input_hex": "7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc09d69a",
-          "ok": false
-        },
-        {
-          "input_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc09d69a",
-          "ok": false
-        },
-        {
-          "input_hex": "7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc09d69b",
-          "ok": false
-        },
-        {
-          "input_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc09d69b",
-          "ok": false
-        },
-        {
-          "input_hex": "7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc09d69c",
-          "ok": false
-        },
-        {
-          "input_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc09d69c",
-          "ok": false
-        },
-        {
-          "input_hex": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-          "ok": false
-        },
-        {
-          "input_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-          "ok": false
-        },
-        {
-          "input_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-          "ok": false
-        },
-        {
-          "input_hex": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
-          "ok": false
-        }
+      "first_hit": null,
+      "scanned_range": [
+        400001,
+        600001
       ]
     },
-    "summary": "Computed reference decode results for 23 point encoding edge cases (9 decode to curve points)",
-    "task_id": "TASK-000010"
+    "summary": "Selection rule scan complete on [400001, 600001): first hit = None",
+    "task_id": "TASK-000013"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
-  "summary": "Computed reference decode results for 23 point encoding edge cases (9 decode to curve points)",
-  "target_id": "bk511",
-  "task_id": "TASK-000010",
-  "updated_at": 1798381974.573631
+  "summary": "Selection rule scan complete on [400001, 600001): first hit = None",
+  "target_id": "bk383",
+  "task_id": "TASK-000013",
+  "updated_at": 1798384982.6062038
 }

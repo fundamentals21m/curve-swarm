@@ -398,6 +398,17 @@ def main():
         adm_res = E.apply_admin_decision(db2, pol, tr2(tok_adm2), {"submission_id": fid_bf, "outcome": "rescoped", "severity": "informational", "note": "Maintainer badge: q=3 is expected algebraic torsion, rescoped to informational."})
         ok("maintainer badge can rescope it down to informational (status rescoped)", adm_res.get("status") == "rescoped", adm_res)
 
+        # Regression: twist_small_factor construction for q=3 on secp256k1 (where 3^2 divides twist order and naive (nt/3)*P is always O):
+        r_q3 = run_finding_on_dir(store.get("secp256k1")["dir"], {
+            "finding_type": "math", "claimed_severity": "informational",
+            "title": "Point of order 3 on quadratic twist construction regression check",
+            "summary": "Verifies point-of-order-q construction when q squared divides twist order.",
+            "body_md": plain_body(), "pins": [{"path": "spec.md", "lines": "1-3"}],
+            "witness_type": "twist_small_factor", "witness": {"q": 3},
+        })
+        ok("twist_small_factor q=3 on secp256k1 (3^2 | twist) constructs and verifies non-infinity point of exact order 3",
+           r_q3["pass"] and r_q3["recomputed"]["witness_verified"], r_q3)
+
         print(f"\nALL {PASS_COUNT} NEW PROPERTY GATE & WITNESS TESTS PASSED")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

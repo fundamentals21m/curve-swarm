@@ -1,0 +1,62 @@
+{
+  "admin_decided": 0,
+  "claim_key": "1bd51ed9e0cad5d7ccf39e2b7f21fc382684223bb3cee42883f5dab6b8b6bd00",
+  "claimed_severity": null,
+  "contributor_id": "demo-erin",
+  "created_at": 1798385131.799119,
+  "decided_at": null,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "deepseek",
+  "gate": {
+    "claim_key": "1bd51ed9e0cad5d7ccf39e2b7f21fc382684223bb3cee42883f5dab6b8b6bd00",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "coverage_status_label": "self_reported_coverage_unreviewed",
+      "note": "Prose/code-review coverage is recorded as self-reported until independently reviewed; not a security proof.",
+      "structure_and_pins_checked": true
+    },
+    "witness_verified": false
+  },
+  "id": "C-000037",
+  "kind": "area_review",
+  "lease_id": "LSE-000037",
+  "model_family": "deepseek-r1",
+  "payload": {
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "area_review",
+    "lease_id": "LSE-000037",
+    "model_family": "deepseek-r1",
+    "pins": [
+      {
+        "lines": "94-103",
+        "path": "bip-bk-schnorr.md"
+      },
+      {
+        "lines": "108-116",
+        "path": "spec.md"
+      }
+    ],
+    "record_type": "coverage",
+    "result": {
+      "avenues_not_examined": "Batch verification performance and external library code were not examined in this demo pass.",
+      "checked_items": [
+        "verification steps 3 and 6 compared against decode_point definition"
+      ],
+      "method": "Read lines 94-103 of the Schnorr specification alongside lines 108-116 of the curve specification and traced what each step rejects on edge inputs.",
+      "null_results": "In this demo pass no contradiction was found between the two statements about invalid encodings."
+    },
+    "summary": "Demo self-reported prose coverage note",
+    "task_id": "TASK-000047"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "recorded",
+  "summary": "Demo self-reported prose coverage note",
+  "target_id": "bk383",
+  "task_id": "TASK-000047",
+  "updated_at": 1798385131.799119
+}

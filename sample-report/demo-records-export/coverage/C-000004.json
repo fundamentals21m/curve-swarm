@@ -1,15 +1,15 @@
 {
   "admin_decided": 0,
-  "claim_key": "732c25b2e59214fe847359882c3c38c145886c1b38740a258b49965b185fe054",
+  "claim_key": "7bf37eea1cc400209c437830b664a5bf03bfcd2bc23e3699106be505e5c90fa2",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798381971.956395,
-  "decided_at": 1798381971.956395,
+  "created_at": 1798384962.39359,
+  "decided_at": 1798384962.39359,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
-    "claim_key": "732c25b2e59214fe847359882c3c38c145886c1b38740a258b49965b185fe054",
+    "claim_key": "7bf37eea1cc400209c437830b664a5bf03bfcd2bc23e3699106be505e5c90fa2",
     "errors": [],
     "is_coverage": true,
     "pass": true,
@@ -84,13 +84,13 @@
       ]
     },
     "summary": "Computed pure-Python Schnorr reference verification/signing results for 8 vectors of BK383",
-    "task_id": "TASK-000004"
+    "task_id": "TASK-000006"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
   "summary": "Computed pure-Python Schnorr reference verification/signing results for 8 vectors of BK383",
   "target_id": "bk383",
-  "task_id": "TASK-000004",
-  "updated_at": 1798381971.956395
+  "task_id": "TASK-000006",
+  "updated_at": 1798384962.39359
 }

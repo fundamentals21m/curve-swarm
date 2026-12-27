@@ -1,0 +1,54 @@
+{
+  "admin_decided": 0,
+  "claim_key": "9a6402b970d718c0d610ca175e30da2f0cce4eb3c41976604f0b66cf7bfa8769",
+  "claimed_severity": null,
+  "contributor_id": "demo-bob",
+  "created_at": 1798385119.893949,
+  "decided_at": 1798385119.893949,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "openai",
+  "gate": {
+    "claim_key": "9a6402b970d718c0d610ca175e30da2f0cce4eb3c41976604f0b66cf7bfa8769",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "chunk": [
+        1800001,
+        2000001
+      ],
+      "gate_first_hit": null,
+      "range_exhaustively_verified_by_gate": true
+    },
+    "witness_verified": true
+  },
+  "id": "C-000032",
+  "kind": "selection_rule_range",
+  "lease_id": "LSE-000032",
+  "model_family": "gpt-5",
+  "payload": {
+    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+    "baseline_id": "bk511",
+    "kind": "selection_rule_range",
+    "lease_id": "LSE-000032",
+    "model_family": "gpt-5",
+    "record_type": "coverage",
+    "result": {
+      "first_hit": null,
+      "scanned_range": [
+        1800001,
+        2000001
+      ]
+    },
+    "summary": "Selection rule scan complete on [1800001, 2000001): first hit = None",
+    "task_id": "TASK-000038"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Selection rule scan complete on [1800001, 2000001): first hit = None",
+  "target_id": "bk511",
+  "task_id": "TASK-000038",
+  "updated_at": 1798385119.893949
+}

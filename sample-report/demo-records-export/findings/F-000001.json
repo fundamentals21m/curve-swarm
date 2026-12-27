@@ -3,8 +3,8 @@
   "claim_key": "c3bf785ceac596ebc7bb7165b19cddffdb29291087bcbe023e7686d4c9dfba63",
   "claimed_severity": "informational",
   "contributor_id": "demo-alice",
-  "created_at": 1798381979.981599,
-  "decided_at": 1798381980.187593,
+  "created_at": 1798385131.885715,
+  "decided_at": 1798385132.061554,
   "decided_severity": "informational",
   "dedup_of": null,
   "family_group": "anthropic",
@@ -60,13 +60,13 @@
   },
   "id": "F-000001",
   "kind": "math",
-  "lease_id": "LSE-000017",
+  "lease_id": "LSE-000038",
   "model_family": "claude-opus-4",
   "payload": {
     "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
     "baseline_id": "secp256k1",
     "finding": {
-      "body_md": "## What the specification says\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## The issue\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Does it matter\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## What would fix it\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Words I introduce\nNone.\n",
+      "body_md": "## What the specification says\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## The issue\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## Does it matter\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## What would fix it\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## Words I introduce\nNone.\n",
       "claimed_severity": "informational",
       "finding_type": "math",
       "pins": [
@@ -75,24 +75,24 @@
           "path": "spec.md"
         }
       ],
-      "summary": "Demo record illustrating an accepted informational witness after cross-family review.",
-      "title": "[Demo sample] Illustrative twist prime factor observation (informational)",
+      "summary": "Accepted informational demo record after two-family review.",
+      "title": "[Demo] Accepted finding: informational twist factor observation",
       "witness": {
         "q": 13
       },
       "witness_type": "twist_small_factor"
     },
-    "lease_id": "LSE-000017",
+    "lease_id": "LSE-000038",
     "model_family": "claude-opus-4",
     "record_type": "finding",
-    "summary": "Demo record illustrating an accepted informational witness after cross-family review.",
-    "task_id": "TASK-000017"
+    "summary": "acc",
+    "task_id": "TASK-000048"
   },
   "record_type": "finding",
   "review_round": 1,
   "status": "accepted",
-  "summary": "Demo record illustrating an accepted informational witness after cross-family review.",
+  "summary": "Accepted informational demo record after two-family review.",
   "target_id": "secp256k1",
-  "task_id": "TASK-000017",
-  "updated_at": 1798381980.187593
+  "task_id": "TASK-000048",
+  "updated_at": 1798385132.061554
 }

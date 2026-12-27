@@ -1,96 +1,54 @@
 {
   "admin_decided": 0,
-  "claim_key": "7510534ed7a41f84de235ae873a8d825397a6011a3af1f3be02281a1ada20e99",
+  "claim_key": "5161fc5433cf843d6f7e97cb0ba592957c734578e0ef2ad42edff3b75c12ab47",
   "claimed_severity": null,
-  "contributor_id": "demo-bob",
-  "created_at": 1798381975.5329301,
-  "decided_at": 1798381975.5329301,
+  "contributor_id": "demo-dave",
+  "created_at": 1798384988.636632,
+  "decided_at": 1798384988.636632,
   "decided_severity": null,
   "dedup_of": null,
-  "family_group": "openai",
+  "family_group": "anthropic",
   "gate": {
-    "claim_key": "7510534ed7a41f84de235ae873a8d825397a6011a3af1f3be02281a1ada20e99",
+    "claim_key": "5161fc5433cf843d6f7e97cb0ba592957c734578e0ef2ad42edff3b75c12ab47",
     "errors": [],
     "is_coverage": true,
     "pass": true,
     "recomputed": {
-      "reference_vs_csv_disagreements": [],
-      "spec_csv_discrepancy_detected": false,
-      "vectors_verified": 8
+      "chunk": [
+        600001,
+        800001
+      ],
+      "gate_first_hit": null,
+      "range_exhaustively_verified_by_gate": true
     },
     "witness_verified": true
   },
   "id": "C-000011",
-  "kind": "schnorr_vectors",
+  "kind": "selection_rule_range",
   "lease_id": "LSE-000011",
-  "model_family": "gpt-5",
+  "model_family": "claude-sonnet",
   "payload": {
-    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
-    "baseline_id": "bk511",
-    "kind": "schnorr_vectors",
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "selection_rule_range",
     "lease_id": "LSE-000011",
-    "model_family": "gpt-5",
+    "model_family": "claude-sonnet",
     "record_type": "coverage",
     "result": {
-      "vectors": [
-        {
-          "index": 0,
-          "pk_hex": "18e8f10537b5f1867addd53fca2404b672c9a2c18e8f10537b5f1867addd53fca2404b672c9a2c18e8f10537b5f1867addd53fca2404b672c9a2c18e8e4af619",
-          "sig_hex": "fdc61f9ab7daae1726ff0fb64086223f910bb9e934cd89c9a730780d831ca9d384d2f883928d6ae9dd6fc17613e68b4cd120450f4105dbfbedfae485ca85cc356d46c6eff63e6e618e31d0b629f0c3ad4833814349da9c29efd91c85e013d9fad6dbad33604ca9acff244179bc58bc726f3d8aea1379ae58faa5959c5e12007d",
-          "valid": true
-        },
-        {
-          "index": 1,
-          "pk_hex": "e8d766a6ff89a061fcc7ac0188083d59f41e87e3976846d6b163e80ca66f2bdbb86916b6673a23318fc891db03ae4e149269ecf9f30175dfc0d9d6575cb6cb82",
-          "sig_hex": "432eaa3eefeb68c99e8a99d14d99a3b4b88f0788b53b871eed0706183fdca9a2bff5cd71889b883943d202a01150a42c7d281ee2bf26baf590851f9c960fa352349720721c3e807dcdded1396f8d308dbb5a9eae8c19bb3e7d5882a1db5a4d6e5add84c43efe650c3b6e4e4729aafcde9e86398f5fb0c732ed867df0fe2cacfd",
-          "valid": true
-        },
-        {
-          "index": 2,
-          "pk_hex": "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
-          "sig_hex": "1c367c29720cd3f205f7e6d6b29c8dfeac32ddac19e4cbd00219c75f86b5647871e55537cd242358649dd739b2671a47db5950ae3f74f0a710617c4cffadc541753540427d89bbb5302b0779c97c4c192a140daf16504b0be88609a847a3cbb0bb7a25257d1263b91cb3d6ca23d479ce3b66170fcfe5e178d20b54fc3ff3b524",
-          "valid": true
-        },
-        {
-          "index": 3,
-          "pk_hex": "e9e56c3e15f347fb75183e8398e21082653192ea5025a7001bad4c7a2eed7004bc6fc28845b823155c267df81189b23a21f3ed0fdea32fd26ce8c8dab893148a",
-          "sig_hex": "108a2fcb696fdccb34c2f9c0a73b88c83c15c15f6bab8b821b23c4b7e75744ef94e738a2e51140068871be3f5c269875f8d00b302e1929a3dfb0f0a107d115503b10c46acde411d0696edeba38007f6ea6b57ec872f42d34361c01eab2b7440830731afe725fc7d1dc77f0baa1be8e4244d0309e28ce74f76ee5d920edc3ba30",
-          "valid": true
-        },
-        {
-          "index": 4,
-          "pk_hex": "d943f4ba0145693fde03b22057efec7863577b0aa1f52f8f7f87778fd13214554fb7357d8c85d9428cbd2718e3a35b4776596cbc60d7359f6eb7ccd93142a522",
-          "sig_hex": "a5e0e6bf2593455fb0d25d64d4da60dcf115d5bd7348fcbc4c746555bbfc87ce41ce2d2de00173e5bf5854e3f1d59eec93e1285dc8f4acfe188cbc89d89c848c397bfce742ca11b0293ffd70fe2a2f0e73c9980733d5da028cd8d2efeac2accbb5d5741d10eca6c821d6958bab60c4b14cfa68ea83cbff916b8468e50ff8e941",
-          "valid": true
-        },
-        {
-          "index": 5,
-          "pk_hex": null,
-          "sig_hex": null,
-          "valid": false
-        },
-        {
-          "index": 6,
-          "pk_hex": null,
-          "sig_hex": null,
-          "valid": false
-        },
-        {
-          "index": 7,
-          "pk_hex": null,
-          "sig_hex": null,
-          "valid": false
-        }
+      "first_hit": null,
+      "scanned_range": [
+        600001,
+        800001
       ]
     },
-    "summary": "Computed pure-Python Schnorr reference verification/signing results for 8 vectors of BK511",
-    "task_id": "TASK-000011"
+    "summary": "Selection rule scan complete on [600001, 800001): first hit = None",
+    "task_id": "TASK-000014"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
-  "summary": "Computed pure-Python Schnorr reference verification/signing results for 8 vectors of BK511",
-  "target_id": "bk511",
-  "task_id": "TASK-000011",
-  "updated_at": 1798381975.5329301
+  "summary": "Selection rule scan complete on [600001, 800001): first hit = None",
+  "target_id": "bk383",
+  "task_id": "TASK-000014",
+  "updated_at": 1798384988.636632
 }

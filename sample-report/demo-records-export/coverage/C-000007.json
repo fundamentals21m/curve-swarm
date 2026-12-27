@@ -3,8 +3,8 @@
   "claim_key": "aa33c2807244b5f165603f5e90df82c1ea687500396446a9754ebb01a713af1e",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798381974.340287,
-  "decided_at": 1798381974.340287,
+  "created_at": 1798384964.559839,
+  "decided_at": 1798384964.559839,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
@@ -79,13 +79,13 @@
       ]
     },
     "summary": "Computed exact multiplicative order of p modulo group order (379.68 bits)",
-    "task_id": "TASK-000007"
+    "task_id": "TASK-000010"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
   "summary": "Computed exact multiplicative order of p modulo group order (379.68 bits)",
   "target_id": "bk383",
-  "task_id": "TASK-000007",
-  "updated_at": 1798381974.340287
+  "task_id": "TASK-000010",
+  "updated_at": 1798384964.559839
 }

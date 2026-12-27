@@ -122,15 +122,31 @@ def verify_point_on_twist_with_prime_order(q, p, a_t, b_t, nt, Q=None):
     if q < 2 or nt % q != 0 or not m.pari_isprime(q, timeout=30):
         return None, "q is not a prime factor of twist order"
     if Q is None:
-        for x in range(0, 5000):
+        # Multiply curve point P by nt / q^k for smallest k where result is non-infinity; then q*Q divides nt*P = O
+        # and Q != O so Q has exact prime order q (handles q^2 | nt algebraic cofactor cases like q=3 on secp256k1).
+        powers = []
+        pk = 1
+        while pk * q <= nt and len(powers) < 12:
+            pk *= q
+            if nt % pk != 0:
+                break
+            powers.append(pk)
+        found = False
+        for x in range(0, 500):
             rhs = (x * x * x + a_t * x + b_t) % p
             y = m.tonelli_shanks(rhs, p)
-            if y is not None:
-                cof = nt // q
-                cand = m.ec_mul(cof, (x, y), a_t, p)
-                if cand is not None:
+            if y is None:
+                continue
+            P0 = (x, y)
+            for pk in powers:
+                scalar = nt // pk
+                cand = m.ec_mul_projective(scalar, P0, a_t, p)
+                if cand is not None and m.ec_mul_projective(q, cand, a_t, p) is None:
                     Q = list(cand)
+                    found = True
                     break
+            if found:
+                break
         if Q is None:
             return None, "could not construct non-trivial point of order q"
     Q = [int(Q[0]), int(Q[1])]

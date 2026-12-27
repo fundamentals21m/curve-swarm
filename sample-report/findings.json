@@ -5,6 +5,10 @@
   "pending_badge": [
     "F-000002"
   ],
-  "open_review": [],
-  "other": []
+  "open_review": [
+    "F-000003"
+  ],
+  "other": [
+    "F-000004"
+  ]
 }

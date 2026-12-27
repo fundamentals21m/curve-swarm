@@ -3,8 +3,8 @@
   "claim_key": "7f22376e83c09a63de5db58247bd9dcc13833050d647b4b137f310d4721d9f72",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798381971.245146,
-  "decided_at": 1798381971.245146,
+  "created_at": 1798384961.705884,
+  "decided_at": 1798384961.705884,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
@@ -158,5 +158,5 @@
   "summary": "GLV endomorphism and lattice decomposition vectors computed for bk383 (22 scalars)",
   "target_id": "bk383",
   "task_id": "TASK-000001",
-  "updated_at": 1798381971.245146
+  "updated_at": 1798384961.705884
 }

@@ -1,15 +1,15 @@
 {
   "admin_decided": 0,
-  "claim_key": "4c6812180d9965eea34a59ce139b72df0e181412f031ae937ca6345f30926082",
+  "claim_key": "8f165a9acda4d1dd3c8c60112e0e4e3b4cbe183162ca5c9cf95455123231dca1",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798381971.501267,
-  "decided_at": 1798381971.501267,
+  "created_at": 1798384961.786837,
+  "decided_at": 1798384961.786837,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
-    "claim_key": "4c6812180d9965eea34a59ce139b72df0e181412f031ae937ca6345f30926082",
+    "claim_key": "8f165a9acda4d1dd3c8c60112e0e4e3b4cbe183162ca5c9cf95455123231dca1",
     "errors": [],
     "is_coverage": true,
     "pass": true,
@@ -154,13 +154,13 @@
       ]
     },
     "summary": "Computed reference decode results for 25 point encoding edge cases (9 decode to curve points)",
-    "task_id": "TASK-000003"
+    "task_id": "TASK-000004"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
   "summary": "Computed reference decode results for 25 point encoding edge cases (9 decode to curve points)",
   "target_id": "bk383",
-  "task_id": "TASK-000003",
-  "updated_at": 1798381971.501267
+  "task_id": "TASK-000004",
+  "updated_at": 1798384961.786837
 }

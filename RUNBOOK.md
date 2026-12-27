@@ -133,7 +133,11 @@ sudo systemctl reload caddy
 ```
 Verify from another machine: `curl https://api.swarm.example.com/api/v1/status` and confirm `protocol_sha256` matches `sha256sum AGENT_PROMPT.md` on the server.
 
-### 1.6 Hosting static reports
+### 1.6 Live dashboard and static reports
+
+The coordinator **already serves the live public dashboard at `GET /`** (auto-refreshing HTML with per-property lane progress, `/dashboard.json`, `/coverage`, `/leaderboard`, `/findings/<ID>` and in-memory OG PNGs). Caddy's `reverse_proxy 127.0.0.1:8765` therefore publishes the public dashboard automatically at `https://api.swarm.example.com/`, and JSON health remains at `/health` (`/api/v1/health`) and `/api/v1/status`.
+
+Static hosting is **optional** (for archiving or GitHub Pages mirrors). Never put `--mode operator` output on a public URL during a live window — operator mode contains canary sensitivity and non-announced targets. Generate operator reports into a private directory on the VPS (not inside any Caddy file_server root):
 
 Host the output folder of `report/report.py` (e.g. `/srv/curve-swarm/reports/public-live`) on a static host (GitHub Pages, Cloudflare Pages, Netlify, S3, or a second Caddy file-server site) separate from the API origin. Pass `--base-url https://reports.example.com` so OpenGraph cards resolve to absolute URLs for link previews.
 

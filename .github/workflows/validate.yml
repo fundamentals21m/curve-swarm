@@ -39,6 +39,8 @@ jobs:
           PY
       - name: HTTP end-to-end tests (coordinator, workers, quorum, badge, canary, reports, export validator)
         run: python3 tests/test_e2e.py
+      - name: Live dashboard and shared static renderer tests
+        run: python3 tests/test_dashboard.py
       - name: Bounded concurrent load and rate-limit smoke test
         run: python3 tests/test_load.py --threads 6 --cycles 2 --gets 15
       - name: Offline exported-records validator on committed records (if present)

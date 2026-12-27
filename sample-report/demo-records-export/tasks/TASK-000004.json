@@ -1,30 +1,46 @@
 {
   "completed_slots": 1,
-  "created_at": 1798381971.512002,
+  "created_at": 1798384961.744341,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000004",
-  "kind": "schnorr_vectors",
+  "kind": "point_encoding_vectors",
   "payload": {
     "L": 48,
-    "indices": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
-    "name": "BK383"
+    "inputs": [
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+      "e18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9adda00",
+      "0c4f0564582bbcd83c1f14bd9f4e591936b8db82afd2c2df1fed6dc7cd8d9f8115b38df35c5be7478851978f63313e4c",
+      "66d8d7e24d2712b5ce0d5f42f8c5d64c7a1e8fa5782d9ab2546f72977ebe9f110befc11b8db83ac74d4f5e1ba63e28c3",
+      "7511d0c1f9b99d752417f68006fde2c7ef3f49f89065600ba8056ad995900fca5fa936b32893971a8149f6d7a7e65c6a",
+      "36e541d547cc1abc413680573bfe042dcae59e662826f780e699836994499deb1e50f20b2df483c908d483cb731f847c",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+      "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+    ]
   },
   "priority": 90,
   "record_type": "coverage",
-  "scope": "Scope [demo] [bk383] Independently verify BK Schnorr published test vectors rows 0..7 (pure Python spec math)",
+  "scope": "Scope [demo] [bk383] Cross-check point encoding/decoding on parity, boundary, non-residue and length vectors",
   "skill_track": "deterministic",
   "slots": 1,
   "status": "completed",
   "target_id": "bk383",
-  "title": "[demo] [bk383] Independently verify BK Schnorr published test vectors rows 0..7 (pure Python spec math)"
+  "title": "[demo] [bk383] Cross-check point encoding/decoding on parity, boundary, non-residue and length vectors"
 }

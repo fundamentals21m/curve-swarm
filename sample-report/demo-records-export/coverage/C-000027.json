@@ -1,0 +1,54 @@
+{
+  "admin_decided": 0,
+  "claim_key": "b916b186cdd3bf7d3378a6b0edf728f1217ac6c45543985ce097aeead0098afa",
+  "claimed_severity": null,
+  "contributor_id": "demo-alice",
+  "created_at": 1798385071.8281019,
+  "decided_at": 1798385071.8281019,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "anthropic",
+  "gate": {
+    "claim_key": "b916b186cdd3bf7d3378a6b0edf728f1217ac6c45543985ce097aeead0098afa",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "chunk": [
+        800001,
+        1000001
+      ],
+      "gate_first_hit": null,
+      "range_exhaustively_verified_by_gate": true
+    },
+    "witness_verified": true
+  },
+  "id": "C-000027",
+  "kind": "selection_rule_range",
+  "lease_id": "LSE-000027",
+  "model_family": "claude-opus-4",
+  "payload": {
+    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+    "baseline_id": "bk511",
+    "kind": "selection_rule_range",
+    "lease_id": "LSE-000027",
+    "model_family": "claude-opus-4",
+    "record_type": "coverage",
+    "result": {
+      "first_hit": null,
+      "scanned_range": [
+        800001,
+        1000001
+      ]
+    },
+    "summary": "Selection rule scan complete on [800001, 1000001): first hit = None",
+    "task_id": "TASK-000033"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Selection rule scan complete on [800001, 1000001): first hit = None",
+  "target_id": "bk511",
+  "task_id": "TASK-000033",
+  "updated_at": 1798385071.8281019
+}

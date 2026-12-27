@@ -1,0 +1,25 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798385111.101155,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000038",
+  "kind": "selection_rule_range",
+  "payload": {
+    "c_end": 2000001,
+    "c_start": 1800001,
+    "gate_scan_timeout_seconds": 60,
+    "k_bits": 511,
+    "offset": 0,
+    "variant": "bk_twist",
+    "worker_timeout_seconds": 90
+  },
+  "priority": 72,
+  "record_type": "coverage",
+  "scope": "Scope [demo] [bk511] Selection rule shard 9: c in [1800001, 2000001)",
+  "skill_track": "hybrid",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk511",
+  "title": "[demo] [bk511] Selection rule shard 9: c in [1800001, 2000001)"
+}

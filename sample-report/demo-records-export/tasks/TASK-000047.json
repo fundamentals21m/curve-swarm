@@ -1,0 +1,17 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798385131.7811332,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000047",
+  "kind": "area_review",
+  "payload": {},
+  "priority": 65,
+  "record_type": "coverage",
+  "scope": "Scope [demo] Cross-document encoding prose review",
+  "skill_track": "agent",
+  "slots": 3,
+  "status": "open",
+  "target_id": "bk383",
+  "title": "[demo] Cross-document encoding prose review"
+}

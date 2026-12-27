@@ -1,0 +1,15 @@
+{
+  "created_at": 1798385132.5479412,
+  "duplicate_of": null,
+  "family_group": "anthropic",
+  "gate_json": "{\"errors\":[],\"reproduced_math_witness\":true,\"witness_type\":\"twist_small_factor\"}",
+  "id": "R-000006",
+  "is_reproduction": 0,
+  "model_family": "claude-opus-4",
+  "rationale": "Verified the prime factor divides twist order but judge security margin impact narrower than claimed pending specification context.",
+  "review_round": 1,
+  "reviewer_contributor_id": "demo-alice",
+  "severity_assessment": "low",
+  "submission_id": "F-000003",
+  "verdict": "valid-narrower"
+}

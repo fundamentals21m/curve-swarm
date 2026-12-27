@@ -1,15 +1,15 @@
 {
   "admin_decided": 0,
-  "claim_key": "87597cdf1a50575506498346e79d89c8f58132faa4c6c9772f13706806c6b494",
+  "claim_key": "4700632631e313d3f2e915bbfa7d27680d9e22d26422db9dafe6ba7fa720446b",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798381972.794923,
-  "decided_at": 1798381972.794923,
+  "created_at": 1798384962.9058402,
+  "decided_at": 1798384962.9058402,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
-    "claim_key": "87597cdf1a50575506498346e79d89c8f58132faa4c6c9772f13706806c6b494",
+    "claim_key": "4700632631e313d3f2e915bbfa7d27680d9e22d26422db9dafe6ba7fa720446b",
     "errors": [],
     "is_coverage": true,
     "pass": true,
@@ -51,13 +51,13 @@
       ]
     },
     "summary": "Independently verified 3 upstream ECPP primality certificates via PARI primecertisvalid",
-    "task_id": "TASK-000005"
+    "task_id": "TASK-000007"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
   "summary": "Independently verified 3 upstream ECPP primality certificates via PARI primecertisvalid",
   "target_id": "bk383",
-  "task_id": "TASK-000005",
-  "updated_at": 1798381972.794923
+  "task_id": "TASK-000007",
+  "updated_at": 1798384962.9058402
 }

@@ -1,97 +1,54 @@
 {
   "admin_decided": 0,
-  "claim_key": "f6c6f8e5e1a700ff74198c59a5fd897da6ad0bfe5500515cbec56cbef9b07272",
+  "claim_key": "3c20b386b0c6720478978fd95322f68f52813be554b0a12f9161363aac39c080",
   "claimed_severity": null,
   "contributor_id": "demo-bob",
-  "created_at": 1798381978.302356,
-  "decided_at": 1798381978.302356,
+  "created_at": 1798385001.490696,
+  "decided_at": 1798385001.490696,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "openai",
   "gate": {
-    "claim_key": "f6c6f8e5e1a700ff74198c59a5fd897da6ad0bfe5500515cbec56cbef9b07272",
+    "claim_key": "3c20b386b0c6720478978fd95322f68f52813be554b0a12f9161363aac39c080",
     "errors": [],
     "is_coverage": true,
     "pass": true,
     "recomputed": {
-      "claims_verified_against_gate": 12,
-      "mismatch_count": 0,
-      "spec_claim_mismatches": [],
-      "spec_discrepancy_detected": false
+      "chunk": [
+        1000001,
+        1200001
+      ],
+      "gate_first_hit": null,
+      "range_exhaustively_verified_by_gate": true
     },
     "witness_verified": true
   },
   "id": "C-000013",
-  "kind": "spec_claim_check",
+  "kind": "selection_rule_range",
   "lease_id": "LSE-000013",
   "model_family": "gpt-5",
   "payload": {
-    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
-    "baseline_id": "bk511",
-    "kind": "spec_claim_check",
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "selection_rule_range",
     "lease_id": "LSE-000013",
     "model_family": "gpt-5",
     "record_type": "coverage",
     "result": {
-      "results": [
-        {
-          "id": "fold_bits",
-          "value": 27
-        },
-        {
-          "id": "rho_aut",
-          "value": 254.533267
-        },
-        {
-          "id": "twist_rho",
-          "value": 253.740786
-        },
-        {
-          "id": "c_param",
-          "value": 66464101
-        },
-        {
-          "id": "b_param",
-          "value": 3
-        },
-        {
-          "id": "gx_param",
-          "value": 1
-        },
-        {
-          "id": "n_lt_p",
-          "value": true
-        },
-        {
-          "id": "gy_even",
-          "value": true
-        },
-        {
-          "id": "b_non_res",
-          "value": true
-        },
-        {
-          "id": "p_mod_12",
-          "value": 7
-        },
-        {
-          "id": "twist_3q",
-          "value": true
-        },
-        {
-          "id": "emb_exact_ratio",
-          "value": 1
-        }
+      "first_hit": null,
+      "scanned_range": [
+        1000001,
+        1200001
       ]
     },
-    "summary": "Independently computed 12 typed numeric specification claims for bk511",
-    "task_id": "TASK-000013"
+    "summary": "Selection rule scan complete on [1000001, 1200001): first hit = None",
+    "task_id": "TASK-000016"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
-  "summary": "Independently computed 12 typed numeric specification claims for bk511",
-  "target_id": "bk511",
-  "task_id": "TASK-000013",
-  "updated_at": 1798381978.302356
+  "summary": "Selection rule scan complete on [1000001, 1200001): first hit = None",
+  "target_id": "bk383",
+  "task_id": "TASK-000016",
+  "updated_at": 1798385001.490696
 }

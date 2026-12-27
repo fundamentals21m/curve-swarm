@@ -220,7 +220,7 @@ def main():
         ptxt = proto_raw.decode()
         ok("protocol.txt contains self-serve device flow, consent/mode, guardrail, curl-only loop, no git clone needed",
            all(k in ptxt for k in ("CONSENT FIRST", "/auth/device/start", "BASE/auth/device/poll", "guardrail", "Idempotency-Key", "POST /submissions", "POST /reviews")))
-        ok("protocol version updated to 0.3.0", st_body["protocol_version"] == "0.3.0" and app.policy["protocol_version"] == "0.3.0")
+        ok("protocol version updated to 0.3.1", st_body["protocol_version"] == "0.3.1" and app.policy["protocol_version"] == "0.3.1")
 
         # Unauthenticated task claim still blocked (no anonymous work):
         code_unauth, body_unauth = post_json_raw(base + "/leases/next", {})

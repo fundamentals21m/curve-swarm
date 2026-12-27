@@ -1,0 +1,135 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798385022.533376,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000026",
+  "kind": "spec_claim_check",
+  "payload": {
+    "claims": [
+      {
+        "L_bytes": 64,
+        "claimed": 27,
+        "id": "fold_bits",
+        "kind": "fold_bits",
+        "spec_lines": "102"
+      },
+      {
+        "claimed": 254.5,
+        "id": "rho_aut",
+        "kind": "rho_log2_aut",
+        "spec_lines": "214"
+      },
+      {
+        "claimed": 253.7,
+        "factors": [
+          "3",
+          "2234634654990432849929004166367641021246560970098732229620593573953627338345613692713267846217187353679191340684950501698373613734023156544088689581277253"
+        ],
+        "id": "twist_rho",
+        "kind": "twist_rho_log2",
+        "spec_lines": "215"
+      },
+      {
+        "claimed": 66464101,
+        "field": "c",
+        "id": "c_param",
+        "k_bits": 511,
+        "kind": "param_value",
+        "spec_lines": "86"
+      },
+      {
+        "claimed": 3,
+        "field": "b",
+        "id": "b_param",
+        "kind": "param_value",
+        "spec_lines": "86"
+      },
+      {
+        "claimed": 1,
+        "field": "Gx",
+        "id": "gx_param",
+        "kind": "param_value",
+        "spec_lines": "86"
+      },
+      {
+        "claimed": true,
+        "id": "n_lt_p",
+        "kind": "curve_property",
+        "prop": "n_lt_p",
+        "spec_lines": "92"
+      },
+      {
+        "claimed": true,
+        "id": "gy_even",
+        "kind": "curve_property",
+        "prop": "gy_even",
+        "spec_lines": "84"
+      },
+      {
+        "claimed": true,
+        "id": "b_non_res",
+        "kind": "curve_property",
+        "prop": "b_non_residue",
+        "spec_lines": "118"
+      },
+      {
+        "claimed": 7,
+        "id": "p_mod_12",
+        "kind": "curve_property",
+        "prop": "p_mod_12",
+        "spec_lines": "89"
+      },
+      {
+        "claimed": true,
+        "id": "twist_3q",
+        "kind": "twist_structure_3q",
+        "spec_lines": "94"
+      },
+      {
+        "claimed": 1,
+        "id": "emb_exact_ratio",
+        "kind": "embedding_exact_ratio",
+        "n_minus_1_factors": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1451,
+            1
+          ],
+          [
+            2011010467,
+            1
+          ],
+          [
+            2306037724141815431563,
+            1
+          ],
+          [
+            5884780700394733652945328195658870697,
+            1
+          ],
+          [
+            2351347696777653821414374726748581307831974357408568509450034256312608763577896599,
+            1
+          ]
+        ],
+        "spec_lines": "216"
+      }
+    ]
+  },
+  "priority": 90,
+  "record_type": "coverage",
+  "scope": "Scope [demo] [bk511] Independently recompute published numeric security and parameter claims in spec table",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk511",
+  "title": "[demo] [bk511] Independently recompute published numeric security and parameter claims in spec table"
+}

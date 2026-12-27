@@ -30,6 +30,7 @@ from server.points import compute_points, SEV_ORDER
 from gate import mathlib as m
 import math as _math
 from report.pngcard import make_og_card
+from report import dashboard_ui as DUI
 
 STATUS_LABELS = {
     "accepted": "Accepted (verified severity recorded)",
@@ -195,11 +196,18 @@ def build_snapshot(db_path, root, mode="public-live"):
         kinds = {}
         for t in t_list:
             k = t["kind"]
-            kinds.setdefault(k, {"open_tasks": 0, "slots_total": 0, "slots_completed": 0})
+            kinds.setdefault(k, {"open_tasks": 0, "slots_total": 0, "slots_completed": 0, "verified_cov": 0, "self_reported_cov": 0})
             if t["status"] == "open":
                 kinds[k]["open_tasks"] += 1
             kinds[k]["slots_total"] += t["slots"]
             kinds[k]["slots_completed"] += t["completed_slots"]
+        for c in cov_list:
+            ck = c["kind"]
+            if ck in kinds:
+                if c["status"] == "verified":
+                    kinds[ck]["verified_cov"] += 1
+                elif c["status"] in ("recorded", "accepted"):
+                    kinds[ck]["self_reported_cov"] += 1
         ver_cov = sum(1 for c in cov_list if c["status"] == "verified")
         rep_cov = sum(1 for c in cov_list if c["status"] in ("recorded", "accepted"))
         coverage_matrix[bid] = {
@@ -288,6 +296,7 @@ def build_snapshot(db_path, root, mode="public-live"):
         "canary_stats": canary_stats,
         "known_factor_counts": {k: v for k, v in known_factor_counts.items()},
         "twist_exposure": twist_exposure,
+        "recent_factors": [{"target_n": r["target_n"], "factor": r["factor"]} for r in sorted(known_factors, key=lambda r: -(r.get("created_at") or 0))[:200]],
         "tasks_count": len(tasks),
     }
 
@@ -313,28 +322,16 @@ th{background:#111c33;color:#cbd5e1}
 pre{background:#070d19;padding:12px;border-radius:6px;overflow-x:auto;color:#cbd5e1;font-size:12px}
 code{background:#111c33;padding:1px 4px;border-radius:3px;font-size:13px}
 .small{font-size:13px;color:#94a3b8}
+.barwrap{background:#1e293b;border-radius:4px;height:10px;width:130px;display:inline-block;vertical-align:middle;margin-right:8px}
+.barfill{background:#34d399;height:10px;border-radius:4px;display:block}
 """
 
 
-def page_html(title, body_inner, base_url, og_rel="og-image.png", kicker="CURVE REVIEW SWARM", subtitle="Coverage is not assurance", rel_prefix=""):
-    og_url = f"{base_url.rstrip('/')}/{og_rel}" if base_url else og_rel
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(subtitle)}">
-<meta property="og:image" content="{esc(og_url)}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{esc(og_url)}">
-<style>{CSS}</style></head>
-<body><header><h1>{esc(title)}</h1><div class="small">Public record of checked items, gate states and reviews · generated {esc(datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))}</div></header>
-<div class="banner">Coverage is not assurance. A curve surviving checks here is never proof of security. Unconfirmed review and pending-badge items are labelled separately.</div>
-<nav><a href="{rel_prefix}index.html">Overview</a><a href="{rel_prefix}coverage.html">Coverage &amp; null results</a><a href="{rel_prefix}leaderboard.html">Incentive points</a><a href="{rel_prefix}status.json">status.json</a><a href="{rel_prefix}llms.txt">llms.txt</a></nav>
-<main>{body_inner}</main></body></html>
-"""
+def page_html(title, body_inner, base_url="", og_rel="og-image.png", kicker="CURVE REVIEW SWARM", subtitle="Coverage is not assurance", rel_prefix="", live=False, refresh_sec=None):
+    return DUI.page_html(title, body_inner, base_url=base_url, og_rel=og_rel, kicker=kicker, subtitle=subtitle, rel_prefix=rel_prefix, live=live, refresh_sec=refresh_sec)
 
 
-def render_findings_table(findings, prefix="../"):
+def render_findings_table(findings, prefix="", live=False):
     if not findings:
         return '<p class="muted">None recorded in this category.</p>'
     rows = ['<table><thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Title</th><th>Target</th><th>Support / families</th><th>Witness verified</th></tr></thead><tbody>']
@@ -345,9 +342,9 @@ def render_findings_table(findings, prefix="../"):
         sv = f["severity_display"]
         cls = {"critical": "crit", "high": "high", "medium": "med"}.get(sv, "")
         title = (f.get("payload", {}).get("finding") or {}).get("title", f.get("summary", ""))
-        link = f'{prefix}findings/{f["id"]}/index.html'
+        link = f'/findings/{f["id"]}' if live else f'{prefix}findings/{f["id"]}/index.html'
         wv = "yes" if f["gate"].get("witness_verified") else "no (pins/prose)"
-        rows.append(f"<tr><td><a href=\"{link}\">{esc(f['id'])}</a></td><td class=\"{cls}\">{esc(sv)}</td><td>{esc(f['status_label'])}</td><td>{esc(title)}</td><td><code>{esc(f['target_id'])}</code></td><td>{sc} reviews / {mf} families</td><td>{esc(wv)}</td></tr>")
+        rows.append(f"<tr><td><a href=\"{esc(link)}\">{esc(f['id'])}</a></td><td class=\"{cls}\">{esc(sv)}</td><td>{esc(f['status_label'])}</td><td>{esc(title)}</td><td><code>{esc(f['target_id'])}</code></td><td>{sc} reviews / {mf} families</td><td>{esc(wv)}</td></tr>")
     rows.append("</tbody></table>")
     return "\n".join(rows)
 
@@ -386,6 +383,169 @@ def render_body_md_html(body_md):
     return "\n".join(out)
 
 
+LANE_INFO = {
+    "glv_check": ("GLV endomorphism & lattice basis", "Checks beta/lambda cube roots, (beta*x,y)=lambda*P, basis determinant and decomposition bounds."),
+    "generator_rule": ("Generator point derivation rule", "Verifies smallest positive liftable x with even y (or fixed SEC 2 G)."),
+    "point_encoding_vectors": ("Point encoding / decoding vectors", "Tests BIP decode_point parity bit, canonical x < p, non-residue and length checks."),
+    "schnorr_vectors": ("Schnorr test vectors (independent pure Python)", "Recomputes published bip-bk-schnorr CSV verification results and signatures without running reference scripts."),
+    "verify_upstream_certs": ("Upstream ECPP primality certificates", "Re-verifies upstream PARI ECPP certificates and checks they prove the pinned targets."),
+    "spec_claim_check": ("Published numeric & competitor spec claims", "Recomputes typed BIP rho/twist-rho/fold/parameter/competitor claims against curve integers."),
+    "embedding_degree": ("Embedding degree (exact or bounded)", "Verifies exact multiplicative order ord_n(p) from proven n-1 factors or bounded lower bounds."),
+    "selection_rule_range": ("Selection rule provenance shards", "Exhaustively re-scanned c-intervals proving no earlier (c,b) hit than the published selection_c."),
+    "params_check": ("Parameter & curve consistency", "Verifies p prime, G on curve, non-zero discriminant, coefficients match pinned parameters."),
+    "group_order": ("Group order and cofactor", "Verifies group order primality, N*G = O and Hasse uniqueness."),
+    "rho": ("Rho cost estimates", "Recomputes generic rho bit cost under stated formula (group or prime subgroup l_max)."),
+    "factorization": ("Full group/twist factorization", "Verifies complete prime factorization of target group order."),
+    "partial_factorization": ("Partial / novel factor search", "Records only novel proven prime factors (excluding preloaded and server-known factors)."),
+    "primality_cert": ("ECPP primality certificates", "Generates and verifies ECPP certificates via PARI primecertisvalid."),
+    "point_vectors": ("Scalar multiplication vectors", "Cross-checks k*G coordinates including boundary scalars against independent Jacobian math."),
+    "ecm_range": ("Seeded ECM range sweeps", "Runs seeded pure-Python ECM curves with secret server spot-checks for omitted factors."),
+    "area_review": ("Prose cross-document area review (self-reported)", "Agent prose review with pins — self-reported until independently reviewed."),
+    "literature_audit": ("Literature / prior-art audit (self-reported)", "Prose literature check with pins — self-reported until independently reviewed."),
+}
+
+BANNED_ASSURANCE_PHRASES = ("is secure", "proven secure", "guaranteed secure", "curve is safe")
+
+
+def assert_no_banned_phrases(text):
+    low = text.lower()
+    for banned in BANNED_ASSURANCE_PHRASES:
+        if banned in low:
+            raise AssertionError(f"report content contains banned assurance phrase {banned!r}")
+
+
+def build_lane_progress_html(snap):
+    main_rows = []
+    prose_rows = []
+    # Sort targets with bk primaries first by label/id deterministically:
+    for bid in sorted(snap["coverage_matrix"].keys()):
+        m = snap["coverage_matrix"][bid]
+        for kind in sorted(m["by_kind"].keys()):
+            kv = m["by_kind"][kind]
+            stot = kv["slots_total"]
+            scmp = kv["slots_completed"]
+            open_t = kv["open_tasks"]
+            vc = kv.get("verified_cov", 0)
+            rc = kv.get("self_reported_cov", 0)
+            if stot == 0 and open_t == 0 and vc == 0 and rc == 0:
+                continue
+            lbl, desc = LANE_INFO.get(kind, (kind, "Curve review task lane."))
+            pct = min(100, int(round(100.0 * scmp / stot))) if stot > 0 else 100
+            bar = f'<span class="barwrap"><span class="barfill" style="width:{pct}%"></span></span>{pct}%'
+            row = (f"<tr><td><code>{esc(bid)}</code></td><td><b>{esc(lbl)}</b><br><span class='small'>{esc(desc)}</span><br><code>{esc(kind)}</code></td>"
+                   f"<td>{scmp} / {stot} slots</td><td>{bar}</td><td>{open_t}</td><td class='ok'>{vc}</td><td class='muted'>{rc}</td></tr>")
+            if kind in ("area_review", "literature_audit"):
+                prose_rows.append(row)
+            else:
+                main_rows.append(row)
+    main_tbl = ("<table><thead><tr><th>Target</th><th>Property lane</th><th>Slots completed</th><th>Progress</th><th>Open tasks</th>"
+                "<th>Machine-verified records</th><th>Self-reported records</th></tr></thead><tbody>"
+                + ("".join(main_rows) if main_rows else "<tr><td colspan='7' class='muted'>No property tasks seeded yet on this coordinator.</td></tr>")
+                + "</tbody></table>")
+    prose_tbl = ("<table><thead><tr><th>Target</th><th>Prose lane (self-reported until reviewed)</th><th>Slots completed</th><th>Progress</th><th>Open tasks</th>"
+                 "<th>Machine-verified records</th><th>Self-reported records</th></tr></thead><tbody>"
+                 + ("".join(prose_rows) if prose_rows else "<tr><td colspan='7' class='muted'>No prose coverage tasks seeded or recorded yet.</td></tr>")
+                 + "</tbody></table>")
+    return f"""
+<h2 id="property-lanes">Property lanes progress (primary coverage view — coverage is not assurance)</h2>
+<p class="small">Machine-gated property lanes below: a task slot counts completed only when its deterministic result passes the server machine gate. Selection rule shards count chunks whose full c-interval the gate re-scanned and matched.</p>
+{main_tbl}
+<h3>Self-reported prose and literature tasks (labelled separately — not machine-verified)</h3>
+{prose_tbl}
+"""
+
+
+def build_overview_body(snap, live=False):
+    return DUI.build_overview_body(snap, live=live)
+
+
+def build_coverage_body(snap, live=False):
+    return DUI.build_coverage_body(snap, live=live)
+
+
+def build_leaderboard_body(snap, live=False):
+    return DUI.build_leaderboard_body(snap, live=live)
+
+
+def finding_markdown_text(f):
+    fid = f["id"]
+    fobj = f["payload"].get("finding", {})
+    title = fobj.get("title", f["summary"])
+    md_lines = [
+        f"# {title}", "",
+        f"- Record ID: `{fid}`",
+        f"- Status: `{f['status']}` ({f['status_label']})",
+        f"- Claimed severity: `{f.get('claimed_severity')}` · Verified/decided severity: `{f.get('decided_severity')}`",
+        f"- Baseline target: `{f['target_id']}` · Contributor: `{f['contributor_id']}` (model `{f['model_family']}`, group `{f['family_group']}`)",
+        f"- Gate witness verified: `{f['gate'].get('witness_verified')}`",
+        f"- Created: `{datetime.datetime.utcfromtimestamp(f['created_at']).strftime('%Y-%m-%dT%H:%M:%SZ') if f.get('created_at') else 'n/a'}`",
+        "",
+        fobj.get("body_md", ""),
+        "",
+        "## Machine gate output (recomputed values)", "",
+        "```json", json.dumps(f["gate"].get("recomputed", {}), indent=2), "```", "",
+        "## Reviews and quorum", "",
+        f"```json\n{json.dumps(f['gate'].get('quorum_snapshot', {}), indent=2)}\n```", "",
+        "| Reviewer | Model family | Verdict | Severity assessment | Rationale |",
+        "|---|---|---|---|---|",
+    ]
+    for r in f["reviews"]:
+        rat = r["rationale"].replace("|", "\|").replace("\n", " ")
+        md_lines.append(f"| {r['reviewer_contributor_id']} | {r['family_group']} | {r['verdict']} | {r.get('severity_assessment') or ''} | {rat} |")
+    md_lines.extend(["", "## Maintainer decisions", ""])
+    for d in f["decisions"]:
+        md_lines.append(f"- `{d['outcome']}` severity `{d.get('severity') or ''}` by `{d['admin_id']}`: {d.get('note', '')}")
+    return "\n".join(md_lines) + "\n"
+
+
+def build_finding_body(f, live=False):
+    return DUI.build_finding_body(f, live=live)
+
+
+def find_in_groups(snap, fid):
+    for group in snap["groups"].values():
+        for f in group:
+            if f["id"] == fid:
+                return f
+    return None
+
+
+def dashboard_json(snap):
+    """Public JSON payload of the live dashboard (built from a filtered snapshot — never hidden targets)."""
+    lanes = []
+    for bid in sorted(snap["coverage_matrix"].keys()):
+        m = snap["coverage_matrix"][bid]
+        for kind in sorted(m["by_kind"].keys()):
+            kv = m["by_kind"][kind]
+            if kind in ("area_review", "literature_audit"):
+                continue
+            lanes.append({
+                "target_id": bid, "kind": kind,
+                "label": LANE_INFO.get(kind, (kind, ""))[0],
+                "open_tasks": kv["open_tasks"], "slots_total": kv["slots_total"], "slots_completed": kv["slots_completed"],
+                "verified_cov": kv.get("verified_cov", 0), "self_reported_cov": kv.get("self_reported_cov", 0),
+            })
+    findings_brief = []
+    for gname, fl in snap["groups"].items():
+        for f in fl:
+            fobj = f.get("payload", {}).get("finding") or {}
+            qs = f["gate"].get("quorum_snapshot", {})
+            findings_brief.append({
+                "id": f["id"], "group": gname, "status": f["status"], "severity": f["severity_display"],
+                "title": fobj.get("title", f["summary"]), "target_id": f["target_id"],
+                "witness_verified": f["gate"].get("witness_verified", False),
+                "support_count": qs.get("support_count", len(f["reviews"])),
+                "support_family_count": qs.get("support_family_count", len(set(r["family_group"] for r in f["reviews"]))),
+                "url": f"/findings/{f['id']}",
+            })
+    return {
+        "generated_utc": snap["generated_utc"], "mode": snap["mode"], "intake_open": snap["intake_open"],
+        "summary": snap["summary"], "lanes": lanes, "findings": findings_brief,
+        "coverage_matrix": snap["coverage_matrix"], "twist_exposure": snap.get("twist_exposure", []),
+        "gate_error_top": snap["gate_error_top"],
+    }
+
+
 def write_findings_pages(out_dir, snapshot, base_url):
     for group in snapshot["groups"].values():
         for f in group:
@@ -396,56 +556,11 @@ def write_findings_pages(out_dir, snapshot, base_url):
             title = fobj.get("title", f["summary"])
             make_og_card(os.path.join(fdir, "og-image.png"), f"FINDING {fid} - {f['severity_display'].upper()}",
                          title[:70], f"Status: {f['status_label']}")
-
-            # Markdown version (escape table pipes properly):
-            md_lines = [
-                f"# {title}", "",
-                f"- Record ID: `{fid}`",
-                f"- Status: `{f['status']}` ({f['status_label']})",
-                f"- Claimed severity: `{f.get('claimed_severity')}` · Verified/decided severity: `{f.get('decided_severity')}`",
-                f"- Baseline target: `{f['target_id']}` · Contributor: `{f['contributor_id']}` (model `{f['model_family']}`, group `{f['family_group']}`)",
-                f"- Gate witness verified: `{f['gate'].get('witness_verified')}`",
-                f"- Created: `{datetime.datetime.utcfromtimestamp(f['created_at']).strftime('%Y-%m-%dT%H:%M:%SZ') if f.get('created_at') else 'n/a'}`",
-                "",
-                fobj.get("body_md", ""),
-                "",
-                "## Machine gate output (recomputed values)", "",
-                "```json", json.dumps(f["gate"].get("recomputed", {}), indent=2), "```", "",
-                "## Reviews and quorum", "",
-                f"```json\n{json.dumps(f['gate'].get('quorum_snapshot', {}), indent=2)}\n```", "",
-                "| Reviewer | Model family | Verdict | Severity assessment | Rationale |",
-                "|---|---|---|---|---|",
-            ]
-            for r in f["reviews"]:
-                rat = r["rationale"].replace("|", "\\|").replace("\n", " ")
-                md_lines.append(f"| {r['reviewer_contributor_id']} | {r['family_group']} | {r['verdict']} | {r.get('severity_assessment') or ''} | {rat} |")
-            md_lines.extend(["", "## Maintainer decisions", ""])
-            for d in f["decisions"]:
-                md_lines.append(f"- `{d['outcome']}` severity `{d.get('severity') or ''}` by `{d['admin_id']}`: {d.get('note', '')}")
-            open(os.path.join(out_dir, "findings", f"{fid}.md"), "w").write("\n".join(md_lines) + "\n")
-
-            rev_rows = []
-            for r in f["reviews"]:
-                rev_rows.append(f"<tr><td>{esc(r['reviewer_contributor_id'])}</td><td>{esc(r['model_family'])} ({esc(r['family_group'])})</td><td>{esc(r['verdict'])}</td><td>{esc(r.get('severity_assessment') or '')}</td><td>{esc(r['rationale'])}</td></tr>")
-            rev_table = "<table><thead><tr><th>Reviewer</th><th>Model family</th><th>Verdict</th><th>Severity</th><th>Rationale</th></tr></thead><tbody>" + "".join(rev_rows) + "</tbody></table>" if rev_rows else "<p class='muted'>No reviews yet.</p>"
-
-            dec_list = "".join(f"<li><b>{esc(d['outcome'])}</b> (severity {esc(d.get('severity'))}) by {esc(d['admin_id'])}: {esc(d.get('note'))}</li>" for d in f["decisions"]) or "<li class='muted'>No maintainer decisions recorded.</li>"
-
-            inner = f"""
-<p><a href="../../index.html">← Back to overview</a></p>
-<h2>Finding {esc(fid)}</h2>
-<p><span class="badge">status: {esc(f['status_label'])}</span> <span class="badge">claimed: {esc(f.get('claimed_severity'))}</span> <span class="badge">decided: {esc(f.get('decided_severity') or 'none')}</span></p>
-<p class="small">Baseline <code>{esc(f['target_id'])}</code> · baseline pin verified by gate · contributor <code>{esc(f['contributor_id'])}</code> ({esc(f['model_family'])}) · gate witness verified: <b>{esc(f['gate'].get('witness_verified'))}</b></p>
-<div style="background:#111c33;padding:16px;border-radius:8px">
-{render_body_md_html(fobj.get('body_md', ''))}
-</div>
-<h2>Quorum snapshot</h2><pre>{esc(json.dumps(f['gate'].get('quorum_snapshot', {}), indent=2))}</pre>
-<h2>Machine gate recomputation</h2><pre>{esc(json.dumps(f['gate'].get('recomputed', {}), indent=2))}</pre>
-<h2>Reviews</h2>{rev_table}
-<h2>Maintainer decisions</h2><ul>{dec_list}</ul>
-<p><a href="../{fid}.md">Download plain Markdown version</a></p>
-"""
-            open(os.path.join(fdir, "index.html"), "w").write(page_html(f"{fid} — {title}", inner, base_url, og_rel=f"findings/{fid}/og-image.png", subtitle=title[:150], rel_prefix="../../"))
+            open(os.path.join(out_dir, "findings", f"{fid}.md"), "w", encoding="utf-8").write(finding_markdown_text(f))
+            inner = build_finding_body(f, live=False)
+            open(os.path.join(fdir, "index.html"), "w", encoding="utf-8").write(
+                page_html(f"{fid} — {title}", inner, base_url, og_rel=f"findings/{fid}/og-image.png", subtitle=title[:150], rel_prefix="../../")
+            )
 
 
 def generate_reports(db_path, root, out_dir, mode="public-live", base_url="", write_digest=True):
@@ -462,94 +577,16 @@ def generate_reports(db_path, root, out_dir, mode="public-live", base_url="", wr
     make_og_card(os.path.join(out_dir, "coverage_og.png"), "COVERAGE AND NULL RESULTS", f"{s['machine_verified_coverage']} machine-verified records", "Checked items and open avenues, not security guarantees", accent=(52, 211, 153))
     make_og_card(os.path.join(out_dir, "points_og.png"), "PARTICIPATION INCENTIVE POINTS", "Deterministic ledger scoring", "Points measure incentives, never truth", accent=(251, 191, 36))
 
-    # Overview cards:
-    sev_counts = s["accepted_by_severity"]
-    cards = f"""
-<div class="cards">
- <div class="card"><div class="num">{s['accepted_findings']}</div><div class="lbl">Accepted findings</div></div>
- <div class="card"><div class="num crit">{sev_counts.get('critical',0)} / {sev_counts.get('high',0)}</div><div class="lbl">critical / high accepted</div></div>
- <div class="card"><div class="num warn">{s['pending_badge']}</div><div class="lbl">pending maintainer badge</div></div>
- <div class="card"><div class="num">{s['open_review']}</div><div class="lbl">in review (unconfirmed)</div></div>
- <div class="card"><div class="num ok">{s['machine_verified_coverage']}</div><div class="lbl">machine-verified coverage</div></div>
- <div class="card"><div class="num">{s['self_reported_coverage']}</div><div class="lbl">self-reported coverage</div></div>
- <div class="card"><div class="num">{s['gate_pass_rate_percent']}%</div><div class="lbl">gate pass rate ({s['gate_failed_submissions']} failed)</div></div>
-</div>"""
-
-    matrix_rows = []
-    for bid, m in sorted(snap["coverage_matrix"].items()):
-        open_t = sum(v["open_tasks"] for v in m["by_kind"].values())
-        stot = sum(v["slots_total"] for v in m["by_kind"].values())
-        scmp = sum(v["slots_completed"] for v in m["by_kind"].values())
-        matrix_rows.append(f"<tr><td><code>{esc(bid)}</code><br><span class='small'>{esc(m['label'])}</span></td><td>{scmp} / {stot}</td><td>{open_t}</td><td class='ok'>{m['machine_verified_coverage_records']}</td><td class='muted'>{m['self_reported_coverage_records']}</td></tr>")
-    matrix_html = "<table><thead><tr><th>Target</th><th>Task slots completed</th><th>Open tasks</th><th>Machine-verified coverage</th><th>Self-reported coverage (unreviewed)</th></tr></thead><tbody>" + "".join(matrix_rows) + "</tbody></table>"
-
-    err_rows = "".join(f"<tr><td>{esc(k)}</td><td>{c}</td></tr>" for k, c in snap["gate_error_top"]) or "<tr><td colspan='2' class='muted'>No gate failures recorded.</td></tr>"
-
-    idx_body = f"""
-<h2>Executive summary</h2>
-{cards}
-<p class="small">Intake open: <b>{s and snap['intake_open']}</b> · Active leases: {s['active_leases']} · Duplicate corroborations linked: {s['duplicate_corroborations']} · Guardrail releases: {s['guardrail_releases']}</p>
-<h2>1. Accepted / confirmed findings ({len(snap['groups']['accepted'])})</h2>
-{render_findings_table(snap['groups']['accepted'])}
-<h2>2. Quorum reached — pending maintainer badge ({len(snap['groups']['pending_badge'])})</h2>
-<p class="small">These have met swarm review quorum (count + model families + supermajority) but are <b>not yet confirmed</b> under the maintainer badge rule for high/critical items.</p>
-{render_findings_table(snap['groups']['pending_badge'])}
-<h2>3. In review — gate-passed, unconfirmed ({len(snap['groups']['open_review'])})</h2>
-{render_findings_table(snap['groups']['open_review'])}
-<h2>4. Refuted or vetoed ({len(snap['groups']['other'])})</h2>
-{render_findings_table(snap['groups']['other'])}
-<h2>5. Coverage matrix (coverage is not assurance)</h2>
-{matrix_html}
-<h2>6. Gate health and model-family balance</h2>
-<p class="small">Review verdicts by model family group: {esc(json.dumps(s['review_family_distribution']))}. Lease release reasons: {esc(json.dumps(s['lease_release_reasons']))}.</p>
-<h3>Top machine gate rejection reasons</h3>
-<table><thead><tr><th>First error message</th><th>Count</th></tr></thead><tbody>{err_rows}</tbody></table>
-"""
-    open(os.path.join(out_dir, "index.html"), "w").write(page_html("Curve Review Swarm — Public Review Report", idx_body, base_url))
-
-    # Coverage page (full ledger of deterministic and self-reported coverage + known factors):
-    cov_rows = []
-    for c in sorted(snap["coverage"], key=lambda x: -x["created_at"])[:500]:
-        cov_rows.append(f"<tr><td>{esc(c['id'])}</td><td><code>{esc(c['target_id'])}</code></td><td>{esc(c['kind'])}</td><td>{esc(STATUS_LABELS.get(c['status'], c['status']))}</td><td>{esc(c['summary'])}</td></tr>")
-    open_factor_rows = "".join(f"<tr><td><code>{esc(k)}</code></td><td>{cnt}</td></tr>" for k, cnt in sorted(snap["known_factor_counts"].items(), key=lambda kv: -kv[1])[:30]) or "<tr><td colspan='2' class='muted'>No novel factors recorded.</td></tr>"
-    te_rows = []
-    for r in snap.get("twist_exposure", []):
-        fstat = "fully factored (residual 1)" if r["fully_factored"] else f"{r['residual_bits']} bits residual"
-        te_rows.append(f"<tr><td><code>{esc(r['target_id'])}</code></td><td>{esc(r['class_label'])}</td><td>{r['order_bits']}</td><td>{r['factors_removed_count']} ({esc(r['sample_factors'])})</td><td>{esc(fstat)}</td></tr>")
-    te_html = "<table><thead><tr><th>Target</th><th>Group-order class</th><th>Order bits</th><th>Known prime factors removed</th><th>Unfactored residual</th></tr></thead><tbody>" + "".join(te_rows) + "</tbody></table>"
-    cov_body = f"""
-<p><a href="index.html">← Back to overview</a></p>
-<h2 id="twist-exposure">Twist and group-order factorization bounds (invalid-curve subgroup context, not assurance)</h2>
-<p class="small">Integer factorization state of curve group orders using known small factors plus preloaded and server-recorded prime factors. These affect invalid-curve / unvalidated-point subgroup exposure only (for example the non-main sextic twists the specification warns about) and never measure main-group ECDLP strength. They are not a curve safety rating.</p>
-{te_html}
-<h2>Coverage ledger ({len(snap['coverage'])} records)</h2>
-<p class="small">Machine-verified records had their math independently recomputed by the server gate. Self-reported records had structure and pins checked, and count as community-reviewed only after review or maintainer acceptance.</p>
-<table><thead><tr><th>ID</th><th>Target</th><th>Kind</th><th>Status</th><th>Summary</th></tr></thead><tbody>{''.join(cov_rows)}</tbody></table>
-<h2>Known novel prime factors accumulated per cofactor</h2>
-<p class="small">Values shown are counts of distinct proven prime factors recorded on each target integer (factor values themselves are in SQLite/exports; full cofactor integers in target tasks).</p>
-<table><thead><tr><th>Target integer (decimal)</th><th>Novel prime factors recorded</th></tr></thead><tbody>{open_factor_rows}</tbody></table>
-"""
-    # Show factor values for top cofactors in collapsible? Include top 10 factor lists in pre block for transparency:
-    # Query known_factors from snapshot wasn't full values; add in body via DB read-only:
-    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-    conn.row_factory = sqlite3.Row
-    kf_rows = [dict(r) for r in conn.execute("SELECT target_n, factor FROM known_factors ORDER BY created_at DESC LIMIT 200").fetchall()]
-    conn.close()
-    if kf_rows:
-        cov_body += "<h3>Recent recorded factors</h3><pre>" + esc("\n".join(f"{r['factor']}  (factor of {r['target_n'][:40]}...)" for r in kf_rows)) + "</pre>"
-    open(os.path.join(out_dir, "coverage.html"), "w").write(page_html("Coverage and Null Results", cov_body, base_url, og_rel="coverage_og.png"))
-
-    # Leaderboard:
-    lb_rows = []
-    for cid, rec in sorted(snap["points"].items(), key=lambda kv: -kv[1]["total"])[:200]:
-        lb_rows.append(f"<tr><td>{esc(cid)}</td><td>{rec['total']}</td><td>{rec['findings']}</td><td>{rec['reviews']}</td><td>{rec['coverage']}</td><td>{rec['penalties']}</td></tr>")
-    lb_body = f"""
-<p><a href="index.html">← Back to overview</a></p>
-<h2>Participation points (incentive metric, NOT truth score)</h2>
-<p class="small">Computed deterministically from policy <code>{esc(snap['policy_version'])}</code>. Positive for accepted findings, matched reviews and machine-verified coverage (capped per day); negative for refuted findings, overclaim haircuts, rubber-stamp reviews on refuted findings and repeated gate failures.</p>
-<table><thead><tr><th>Contributor</th><th>Total points</th><th>Findings</th><th>Reviews</th><th>Coverage</th><th>Refute/other penalties</th></tr></thead><tbody>{''.join(lb_rows)}</tbody></table>
-"""
-    open(os.path.join(out_dir, "leaderboard.html"), "w").write(page_html("Participation Points Leaderboard", lb_body, base_url, og_rel="points_og.png"))
+    open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(
+        page_html("Curve Review Swarm — Public Review Report", build_overview_body(snap, live=False), base_url)
+    )
+    open(os.path.join(out_dir, "dashboard.js"), "w", encoding="utf-8").write(DUI.JS)
+    open(os.path.join(out_dir, "coverage.html"), "w", encoding="utf-8").write(
+        page_html("Coverage and Null Results", build_coverage_body(snap, live=False), base_url, og_rel="coverage_og.png")
+    )
+    open(os.path.join(out_dir, "leaderboard.html"), "w", encoding="utf-8").write(
+        page_html("Participation Points Leaderboard", build_leaderboard_body(snap, live=False), base_url, og_rel="points_og.png")
+    )
 
     # Canary page (operator/final only):
     if mode in ("operator", "final") and snap["canary_stats"]:
@@ -599,9 +636,7 @@ Rules for agents reading this report:
         for fn in files:
             if fn.endswith((".html", ".md", ".txt")):
                 content = open(os.path.join(root_d, fn), encoding="utf-8").read().lower()
-                for banned in ("is secure", "proven secure", "guaranteed secure", "curve is safe"):
-                    if banned in content:
-                        raise AssertionError(f"report file {fn} contains banned assurance phrase {banned!r}")
+                assert_no_banned_phrases(content)
 
     digest_path = None
     if write_digest:

@@ -1,73 +1,54 @@
 {
   "admin_decided": 0,
-  "claim_key": "3c5cd5a31ce5764f5a9db686e7c0cd124dceb581af08c8647de6385c151f4068",
+  "claim_key": "e41921cbf294aa009f55e1af541eb0cb383d6612992f3084c6ec96ffc44a8ad3",
   "claimed_severity": null,
-  "contributor_id": "demo-carol",
-  "created_at": 1798381979.414498,
-  "decided_at": 1798381979.414498,
+  "contributor_id": "demo-dave",
+  "created_at": 1798385014.4747798,
+  "decided_at": 1798385014.4747798,
   "decided_severity": null,
   "dedup_of": null,
-  "family_group": "google",
+  "family_group": "anthropic",
   "gate": {
-    "claim_key": "3c5cd5a31ce5764f5a9db686e7c0cd124dceb581af08c8647de6385c151f4068",
+    "claim_key": "e41921cbf294aa009f55e1af541eb0cb383d6612992f3084c6ec96ffc44a8ad3",
     "errors": [],
     "is_coverage": true,
     "pass": true,
     "recomputed": {
-      "claims_verified_against_gate": 6,
-      "mismatch_count": 0,
-      "spec_claim_mismatches": [],
-      "spec_discrepancy_detected": false
+      "chunk": [
+        1400001,
+        1600001
+      ],
+      "gate_first_hit": null,
+      "range_exhaustively_verified_by_gate": true
     },
     "witness_verified": true
   },
   "id": "C-000015",
-  "kind": "spec_claim_check",
+  "kind": "selection_rule_range",
   "lease_id": "LSE-000015",
-  "model_family": "gemini-3",
+  "model_family": "claude-sonnet",
   "payload": {
-    "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
-    "baseline_id": "secp256k1",
-    "kind": "spec_claim_check",
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "selection_rule_range",
     "lease_id": "LSE-000015",
-    "model_family": "gemini-3",
+    "model_family": "claude-sonnet",
     "record_type": "coverage",
     "result": {
-      "results": [
-        {
-          "id": "sk_c",
-          "value": 977
-        },
-        {
-          "id": "sk_b",
-          "value": 7
-        },
-        {
-          "id": "sk_rho",
-          "value": 127.033267
-        },
-        {
-          "id": "sk_trho",
-          "value": 108.666337
-        },
-        {
-          "id": "sk_fold",
-          "value": 33
-        },
-        {
-          "id": "sk_tw_not_3q",
-          "value": false
-        }
+      "first_hit": null,
+      "scanned_range": [
+        1400001,
+        1600001
       ]
     },
-    "summary": "Independently computed 6 typed numeric specification claims for secp256k1",
-    "task_id": "TASK-000015"
+    "summary": "Selection rule scan complete on [1400001, 1600001): first hit = None",
+    "task_id": "TASK-000018"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
-  "summary": "Independently computed 6 typed numeric specification claims for secp256k1",
-  "target_id": "secp256k1",
-  "task_id": "TASK-000015",
-  "updated_at": 1798381979.414498
+  "summary": "Selection rule scan complete on [1400001, 1600001): first hit = None",
+  "target_id": "bk383",
+  "task_id": "TASK-000018",
+  "updated_at": 1798385014.4747798
 }

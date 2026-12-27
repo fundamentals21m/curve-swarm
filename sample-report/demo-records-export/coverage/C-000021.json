@@ -1,0 +1,97 @@
+{
+  "admin_decided": 0,
+  "claim_key": "c979319d209eb803612f09db17e8287f30fbaf4b7796a4eff6805d115edc990b",
+  "claimed_severity": null,
+  "contributor_id": "demo-bob",
+  "created_at": 1798385026.904651,
+  "decided_at": 1798385026.904651,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "openai",
+  "gate": {
+    "claim_key": "c979319d209eb803612f09db17e8287f30fbaf4b7796a4eff6805d115edc990b",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "claims_verified_against_gate": 12,
+      "mismatch_count": 0,
+      "spec_claim_mismatches": [],
+      "spec_discrepancy_detected": false
+    },
+    "witness_verified": true
+  },
+  "id": "C-000021",
+  "kind": "spec_claim_check",
+  "lease_id": "LSE-000021",
+  "model_family": "gpt-5",
+  "payload": {
+    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+    "baseline_id": "bk511",
+    "kind": "spec_claim_check",
+    "lease_id": "LSE-000021",
+    "model_family": "gpt-5",
+    "record_type": "coverage",
+    "result": {
+      "results": [
+        {
+          "id": "fold_bits",
+          "value": 27
+        },
+        {
+          "id": "rho_aut",
+          "value": 254.533267
+        },
+        {
+          "id": "twist_rho",
+          "value": 253.740786
+        },
+        {
+          "id": "c_param",
+          "value": 66464101
+        },
+        {
+          "id": "b_param",
+          "value": 3
+        },
+        {
+          "id": "gx_param",
+          "value": 1
+        },
+        {
+          "id": "n_lt_p",
+          "value": true
+        },
+        {
+          "id": "gy_even",
+          "value": true
+        },
+        {
+          "id": "b_non_res",
+          "value": true
+        },
+        {
+          "id": "p_mod_12",
+          "value": 7
+        },
+        {
+          "id": "twist_3q",
+          "value": true
+        },
+        {
+          "id": "emb_exact_ratio",
+          "value": 1
+        }
+      ]
+    },
+    "summary": "Independently computed 12 typed numeric specification claims for bk511",
+    "task_id": "TASK-000026"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Independently computed 12 typed numeric specification claims for bk511",
+  "target_id": "bk511",
+  "task_id": "TASK-000026",
+  "updated_at": 1798385026.904651
+}

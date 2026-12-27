@@ -1,0 +1,19 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798385014.6242628,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000021",
+  "kind": "generator_rule",
+  "payload": {
+    "rule": "smallest_positive_x_even_y"
+  },
+  "priority": 90,
+  "record_type": "coverage",
+  "scope": "Scope [demo] [bk511] Verify published generator G equals smallest positive x lift with even y",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk511",
+  "title": "[demo] [bk511] Verify published generator G equals smallest positive x lift with even y"
+}

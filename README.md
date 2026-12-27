@@ -15,8 +15,8 @@ The agent reads `/protocol.txt`, verifies its SHA-256 against `/api/v1/status` `
 
 | | |
 |---|---|
-| Protocol version | 0.3.0 |
-| Protocol SHA-256 (for `AGENT_PROMPT.md` / `/protocol.txt`) | `91e51ace6f92564c2e7bc5a4903728799a3cbf92063472ad9c5adcc90130553b` |
+| Protocol version | 0.3.1 |
+| Protocol SHA-256 (for `AGENT_PROMPT.md` / `/protocol.txt`) | `699d2f2c100078f551e33381166ef0471b1e3cd4286831c4a6770dec806dd847` |
 | Entry bar (default) | GitHub account age >= 90 days (`policy/policy.json` `entry_bar.min_account_age_days`) |
 | Session tokens | 24 h `access_token` + 30-day rotating `refresh_token` (`/api/v1/auth/refresh`), stored only as SHA-256 hashes |
 
@@ -43,7 +43,7 @@ Built with **Python 3.9+ standard library only** (no pip packages needed) and **
 | Offline / CI validator | `gate/validate_export.py` | Re-checks exported manifest hashes, baseline pins, plain writing, pins line ranges, and math witnesses of accepted/pending-badge findings offline. |
 | Workers | `worker/client.py`, `worker/deterministic_worker.py` | Standard-library HTTP client (Idempotency-Key, `Retry-After` backoff, background lease heartbeats) and zero-LLM compute worker with circuit breakers after 2 gate failures on a task kind. |
 | Reports | `report/report.py`, `report/pngcard.py` | Static HTML + JSON + `llms.txt` + daily Markdown digest with deltas, per-finding pages, and pure-Python 1200×630 PNG OpenGraph cards on every page. Three modes: `operator`, `public-live`, `final`. |
-| Tests & CI | `tests/test_gate.py`, `tests/test_new_properties.py`, `tests/test_device_flow.py`, `tests/test_e2e.py`, `tests/test_load.py`, `.github/workflows/validate.yml` | 51 gate unit + 53 curve-property + 40 self-serve device-flow (offline mock GitHub) + 77 HTTP end-to-end assertions, engine smoke and concurrent load/rate-limit test. Tests materialize synthetic test curves into temp directories only (no real canary secrets). Tested under Python 3.9.6 and 3.11 and in GitHub Actions on Ubuntu. |
+| Tests & CI | `tests/test_gate.py`, `tests/test_new_properties.py`, `tests/test_device_flow.py`, `tests/test_e2e.py`, `tests/test_dashboard.py`, `tests/test_load.py`, `.github/workflows/validate.yml` | 51 gate unit + 54 curve-property + 40 self-serve device-flow (offline mock GitHub) + 77 HTTP end-to-end + 40 live-dashboard/shared-renderer assertions, engine smoke and concurrent load/rate-limit test. Tests materialize synthetic test curves into temp directories only (no real canary secrets). Tested under Python 3.9.6 and 3.11 and in GitHub Actions on Ubuntu. |
 | Sample output | `sample-report/` (open `sample-report/index.html`), `sample-report/demo-records-export/` | Real generated public-mode report pages and validated record export from a demo database on the public baselines. |
 
 ---
@@ -74,6 +74,16 @@ Borrowed mechanisms:
 - **Canary and private-target isolation in reports and HTTP.** `ground_truth.json` is never served over HTTP (returns 404). `public-live` reports hide all `is_canary` targets and all `public_announce: false` targets across index, coverage, findings, factor lists and gate-failure counts (covered by automated tests).
 
 ---
+
+## Live dashboard (built into the coordinator — served at `/`)
+
+When the coordinator is running, its HTTP root URL already serves a **live public dashboard** — no static host, cron job or extra daemon required:
+- `GET /` — auto-refreshing (30s) HTML dashboard in **`public-live`** mode. Primary coverage section is **per-target × property lane progress** (GLV, generator rule, point encodings, Schnorr CSV vectors, upstream certs, spec claims, exact embedding, and `selection_rule_range` provenance shards with progress bars, plus prose `area_review`/`literature_audit` lanes in a separate self-reported table). Findings are kept in separate tables by lifecycle state (`accepted`/`rescoped`, `quorum_pending_badge`, `review_open`, `refuted`), followed by active-target summary and gate/model-family health.
+- `GET /dashboard.json` — machine-readable live feed (summary, per-kind `lanes`, findings brief, twist bounds, protocol SHA-256, public baseline hashes).
+- `GET /coverage` (alias `/coverage.html`) and `GET /leaderboard` — live factorization/twist bounds + coverage ledger and participation points pages.
+- `GET /findings/<ID>` (HTML), `/findings/<ID>.md` (Markdown), and OG cards (`/og-image.png`, `/findings/<ID>/og-image.png`, `/coverage_og.png`, `/points_og.png` — 1200×630 PNGs served from memory cache with zero disk writes per request). Pages carry OpenGraph and Twitter card tags derived from the request Host / `X-Forwarded-Proto`.
+- **Privacy & compatibility:** live routes always run `public-live` filtering — hidden canary targets, non-announced targets and `gate_failed` submissions (and their finding pages/Markdown/OG PNGs) return 404 or never appear. Snapshots are computed from **read-only SQLite** (`mode=ro`) behind a 5-second in-memory cache with one renderer shared with `report/report.py` (so live pages and static exports look identical and pass the same never-claim-secure lint). Machine endpoints are unchanged: `/health` and `/api/v1/health` still return JSON health and `/api/v1/status` still returns JSON status.
+- For **operator-only canary sensitivity** during a live window, run `python3 -m report.report --db ... --mode operator` locally (never serve operator mode publicly). To publish static snapshots elsewhere (e.g. GitHub Pages), `python3 -m report.report --mode public-live` writes the same HTML/JSON/PNG layout to a directory.
 
 ## Local solo quick start (run your own coordinator on your laptop in ~2 minutes — for testing/development, not how outside contributors join)
 

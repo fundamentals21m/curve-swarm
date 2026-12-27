@@ -1,0 +1,68 @@
+{
+  "admin_decided": 0,
+  "claim_key": "ec6f3138e1f5ff892e3bfcc481b17345049818bc25d49bd5271b93f1bf8bce72",
+  "claimed_severity": null,
+  "contributor_id": "demo-carol",
+  "created_at": 1798385131.770135,
+  "decided_at": 1798385131.770135,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "google",
+  "gate": {
+    "claim_key": "ec6f3138e1f5ff892e3bfcc481b17345049818bc25d49bd5271b93f1bf8bce72",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "chunk": [
+        1,
+        978
+      ],
+      "gate_first_hit": {
+        "Gx": "1",
+        "Gy": "29896722852569046015560700294576055776214335159245303116488692907525646231534",
+        "b": 7,
+        "c": 977,
+        "n": "115792089237316195423570985008687907852837564279074904382605163141518161494337",
+        "p": "115792089237316195423570985008687907853269984665640564039457584007908834671663"
+      },
+      "range_exhaustively_verified_by_gate": true
+    },
+    "witness_verified": true
+  },
+  "id": "C-000036",
+  "kind": "selection_rule_range",
+  "lease_id": "LSE-000036",
+  "model_family": "gemini-3",
+  "payload": {
+    "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
+    "baseline_id": "secp256k1",
+    "kind": "selection_rule_range",
+    "lease_id": "LSE-000036",
+    "model_family": "gemini-3",
+    "record_type": "coverage",
+    "result": {
+      "first_hit": {
+        "Gx": "1",
+        "Gy": "29896722852569046015560700294576055776214335159245303116488692907525646231534",
+        "b": 7,
+        "c": 977,
+        "n": "115792089237316195423570985008687907852837564279074904382605163141518161494337",
+        "p": "115792089237316195423570985008687907853269984665640564039457584007908834671663"
+      },
+      "scanned_range": [
+        1,
+        978
+      ]
+    },
+    "summary": "Selection rule scan complete on [1, 978): first hit = (977, 7)",
+    "task_id": "TASK-000046"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Selection rule scan complete on [1, 978): first hit = (977, 7)",
+  "target_id": "secp256k1",
+  "task_id": "TASK-000046",
+  "updated_at": 1798385131.770135
+}

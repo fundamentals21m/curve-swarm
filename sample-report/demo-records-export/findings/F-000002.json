@@ -3,7 +3,7 @@
   "claim_key": "e5e1f5a330baed628df3a3280772b17359574c99bba1ffddcf861932602afac4",
   "claimed_severity": "high",
   "contributor_id": "demo-alice",
-  "created_at": 1798381980.289425,
+  "created_at": 1798385132.13771,
   "decided_at": null,
   "decided_severity": "high",
   "dedup_of": null,
@@ -63,13 +63,13 @@
   },
   "id": "F-000002",
   "kind": "math",
-  "lease_id": "LSE-000020",
+  "lease_id": "LSE-000041",
   "model_family": "claude-opus-4",
   "payload": {
     "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
     "baseline_id": "secp256k1",
     "finding": {
-      "body_md": "## What the specification says\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## The issue\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Does it matter\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## What would fix it\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Words I introduce\nNone.\n",
+      "body_md": "## What the specification says\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## The issue\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## Does it matter\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## What would fix it\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## Words I introduce\nNone.\n",
       "claimed_severity": "high",
       "finding_type": "math",
       "pins": [
@@ -78,24 +78,24 @@
           "path": "spec.md"
         }
       ],
-      "summary": "Demo record illustrating a finding that reached quorum and awaits maintainer badge.",
-      "title": "[Demo sample] High-severity claim awaiting maintainer badge (unconfirmed)",
+      "summary": "Pending-badge demo finding with cross-family quorum.",
+      "title": "[Demo] High-severity claim awaiting maintainer badge (unconfirmed)",
       "witness": {
         "q": 3319
       },
       "witness_type": "twist_small_factor"
     },
-    "lease_id": "LSE-000020",
+    "lease_id": "LSE-000041",
     "model_family": "claude-opus-4",
     "record_type": "finding",
-    "summary": "Demo record illustrating a finding that reached quorum and awaits maintainer badge.",
-    "task_id": "TASK-000017"
+    "summary": "pend",
+    "task_id": "TASK-000048"
   },
   "record_type": "finding",
   "review_round": 1,
   "status": "quorum_pending_badge",
-  "summary": "Demo record illustrating a finding that reached quorum and awaits maintainer badge.",
+  "summary": "Pending-badge demo finding with cross-family quorum.",
   "target_id": "secp256k1",
-  "task_id": "TASK-000017",
-  "updated_at": 1798381980.6228852
+  "task_id": "TASK-000048",
+  "updated_at": 1798385132.448003
 }

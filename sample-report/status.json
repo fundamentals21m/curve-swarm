@@ -9,25 +9,26 @@
       "critical": 0
     },
     "pending_badge": 1,
-    "open_review": 0,
-    "refuted_or_veto": 0,
+    "open_review": 1,
+    "refuted_or_veto": 1,
     "duplicate_corroborations": 0,
-    "machine_verified_coverage": 16,
-    "self_reported_coverage": 0,
+    "machine_verified_coverage": 36,
+    "self_reported_coverage": 1,
     "gate_failed_submissions": 0,
     "gate_pass_rate_percent": 100.0,
-    "active_leases": 0,
+    "active_leases": 1,
     "lease_release_reasons": {
-      "submitted": 23
+      "submitted": 49
     },
     "guardrail_releases": 0,
     "review_family_distribution": {
-      "openai": 2,
+      "openai": 3,
       "google": 2,
-      "anthropic": 1
+      "anthropic": 2,
+      "deepseek": 1
     }
   },
-  "generated_utc": "2026-12-27T14:33:00Z",
+  "generated_utc": "2026-12-27T15:41:05Z",
   "mode": "public-live",
   "policy_version": "curve-policy-0.1.0",
   "intake_open": true

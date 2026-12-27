@@ -61,17 +61,21 @@ def _chunk(tag, data):
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
 
 
-def write_png(path, width, height, rgb_pixels_bytearray):
-    """rgb_pixels_bytearray: flat bytes of length width*height*3."""
+def png_bytes(width, height, rgb_pixels_bytearray):
+    """Encode RGB pixel buffer as PNG bytes in memory (no filesystem writes)."""
     stride = width * 3
     raw = bytearray()
     for y in range(height):
         raw.append(0)  # filter type 0
         raw.extend(rgb_pixels_bytearray[y * stride:(y + 1) * stride])
     ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
-    png = b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + _chunk(b"IEND", b"")
+    return b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + _chunk(b"IEND", b"")
+
+
+def write_png(path, width, height, rgb_pixels_bytearray):
+    """rgb_pixels_bytearray: flat bytes of length width*height*3."""
     with open(path, "wb") as f:
-        f.write(png)
+        f.write(png_bytes(width, height, rgb_pixels_bytearray))
 
 
 def draw_text(buf, W, H, x0, y0, text, scale, color):
@@ -109,12 +113,10 @@ def wrap_text(text, max_chars):
     return lines
 
 
-def make_og_card(path, kicker, title, subtitle="", accent=(56, 189, 248)):
-    """Write a 1200x630 subject-led PNG card."""
+def _render_card_buf(kicker, title, subtitle="", accent=(56, 189, 248)):
     W, H = 1200, 630
     bg = (11, 18, 32)
     buf = bytearray(bg) * (W * H)
-    # accent bar on left and top:
     for y in range(H):
         for x in range(18):
             idx = (y * W + x) * 3
@@ -123,19 +125,28 @@ def make_og_card(path, kicker, title, subtitle="", accent=(56, 189, 248)):
         for x in range(W):
             idx = (y * W + x) * 3
             buf[idx:idx + 3] = bytes(accent)
-    # kicker (cyan) scale 4
     draw_text(buf, W, H, 56, 60, kicker[:48], 4, accent)
-    # title lines scale 8, max 22 chars per line:
     tlines = wrap_text(title, 22)[:4]
     ty = 150
     for ln in tlines:
         draw_text(buf, W, H, 56, ty, ln, 8, (248, 250, 252))
         ty += 76
-    # subtitle bottom in muted light scale 3, max 54 chars per line (54*18 = 972px wide -> ends x<=1028, never clips):
     slines = wrap_text(subtitle, 54)[:3]
     sy = 490 if len(tlines) <= 3 else 505
     for ln in slines:
         draw_text(buf, W, H, 56, min(sy, 570), ln, 3, (148, 163, 184))
         sy += 32
+    return W, H, buf
+
+
+def make_og_card(path, kicker, title, subtitle="", accent=(56, 189, 248)):
+    """Write a 1200x630 subject-led PNG card to disk (static exports)."""
+    W, H, buf = _render_card_buf(kicker, title, subtitle, accent)
     write_png(path, W, H, buf)
     return path
+
+
+def og_card_bytes(kicker, title, subtitle="", accent=(56, 189, 248)):
+    """Return 1200x630 subject-led PNG bytes in memory (live coordinator dashboard — no disk writes)."""
+    W, H, buf = _render_card_buf(kicker, title, subtitle, accent)
+    return png_bytes(W, H, buf)

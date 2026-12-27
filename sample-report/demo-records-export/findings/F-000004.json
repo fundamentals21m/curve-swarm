@@ -1,0 +1,97 @@
+{
+  "admin_decided": 0,
+  "claim_key": "df50525276f679eb76f939370ee6ea0f6ea88674046d2c5d54a28c2e50627d90",
+  "claimed_severity": "medium",
+  "contributor_id": "demo-carol",
+  "created_at": 1798385132.760896,
+  "decided_at": 1798385132.9646778,
+  "decided_severity": "medium",
+  "dedup_of": null,
+  "family_group": "google",
+  "gate": {
+    "claim_key": "df50525276f679eb76f939370ee6ea0f6ea88674046d2c5d54a28c2e50627d90",
+    "errors": [],
+    "is_coverage": false,
+    "pass": true,
+    "quorum_snapshot": {
+      "accept_ratio_observed": 0.0,
+      "accept_threshold_met": false,
+      "assessed_severity_from_support": "medium",
+      "duplicate_review_count": 0,
+      "min_model_families_required": 2,
+      "quorum_required": 2,
+      "refute_count": 2,
+      "refute_ratio_observed": 1.0,
+      "refute_threshold_met": true,
+      "review_round": 1,
+      "reviews_count": 2,
+      "support_count": 0,
+      "support_family_count": 0,
+      "support_model_families": []
+    },
+    "recomputed": {
+      "canonical_witness": {
+        "point": [
+          "0",
+          "113029843850317995804267596953632042932083788185582723957577729686288004851487"
+        ],
+        "q": "3",
+        "twist_coeffs": [
+          "0",
+          "189"
+        ],
+        "type": "twist_small_factor",
+        "u": "3"
+      },
+      "requires_implementation_reproduction": false,
+      "requires_maintainer_badge": true,
+      "twist_small_factor_caution": "Math witness verified (prime factor of twist order), but claimed severity > informational lacks a verified violated power-of-two bound from pinned spec lines (or q is algebraic cofactor torsion such as 3 on j=0). Requires maintainer badge to accept; workers should pin the spec bound or file as informational.",
+      "witness": {
+        "divides_twist_order": true,
+        "q": "3",
+        "q_log2": 1.585,
+        "review_caution": "Small twist factors are common on prime-order curves; severity depends on specification twist claims and point-validation assumptions.",
+        "twist_rho_on_subgroup_log2": 0.6182
+      },
+      "witness_verified": true
+    },
+    "witness_verified": true
+  },
+  "id": "F-000004",
+  "kind": "math",
+  "lease_id": "LSE-000047",
+  "model_family": "gemini-3",
+  "payload": {
+    "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
+    "baseline_id": "secp256k1",
+    "finding": {
+      "body_md": "## What the specification says\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## The issue\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## Does it matter\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## What would fix it\nThis is illustrative demo text for a local live dashboard preview showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this local demo server as a layout preview with synthetic contributors rather than real audit conclusions.\n\n## Words I introduce\nNone.\n",
+      "claimed_severity": "medium",
+      "finding_type": "math",
+      "pins": [
+        {
+          "lines": "1-5",
+          "path": "spec.md"
+        }
+      ],
+      "summary": "Refuted demo record showing transparent rejected claims.",
+      "title": "[Demo] Refuted claim: tiny algebraic twist cofactor submitted as flaw",
+      "witness": {
+        "q": 3
+      },
+      "witness_type": "twist_small_factor"
+    },
+    "lease_id": "LSE-000047",
+    "model_family": "gemini-3",
+    "record_type": "finding",
+    "summary": "ref",
+    "task_id": "TASK-000048"
+  },
+  "record_type": "finding",
+  "review_round": 1,
+  "status": "refuted",
+  "summary": "Refuted demo record showing transparent rejected claims.",
+  "target_id": "secp256k1",
+  "task_id": "TASK-000048",
+  "updated_at": 1798385132.9646778
+}

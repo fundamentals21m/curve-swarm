@@ -1,50 +1,25 @@
 {
   "completed_slots": 1,
-  "created_at": 1798381978.31365,
+  "created_at": 1798384982.618709,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000014",
-  "kind": "embedding_degree",
+  "kind": "selection_rule_range",
   "payload": {
-    "mode": "exact",
-    "modulus_value": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324137",
-    "n_minus_1_factors": [
-      [
-        2,
-        3
-      ],
-      [
-        3,
-        2
-      ],
-      [
-        1451,
-        1
-      ],
-      [
-        2011010467,
-        1
-      ],
-      [
-        2306037724141815431563,
-        1
-      ],
-      [
-        5884780700394733652945328195658870697,
-        1
-      ],
-      [
-        2351347696777653821414374726748581307831974357408568509450034256312608763577896599,
-        1
-      ]
-    ]
+    "c_end": 800001,
+    "c_start": 600001,
+    "gate_scan_timeout_seconds": 60,
+    "k_bits": 383,
+    "offset": 0,
+    "variant": "bk_twist",
+    "worker_timeout_seconds": 90
   },
-  "priority": 90,
+  "priority": 72,
   "record_type": "coverage",
-  "scope": "Scope [demo] [bk511] Independently compute exact embedding degree from proven complete factorization of n-1",
-  "skill_track": "deterministic",
+  "scope": "Scope [demo] [bk383] Selection rule shard 3: c in [600001, 800001)",
+  "skill_track": "hybrid",
   "slots": 1,
   "status": "completed",
-  "target_id": "bk511",
-  "title": "[demo] [bk511] Independently compute exact embedding degree from proven complete factorization of n-1"
+  "target_id": "bk383",
+  "title": "[demo] [bk383] Selection rule shard 3: c in [600001, 800001)"
 }

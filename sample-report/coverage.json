@@ -6,43 +6,71 @@
       "is_canary_hidden": false,
       "by_kind": {
         "glv_check": {
-          "open_tasks": 0,
-          "slots_total": 1,
-          "slots_completed": 1
+          "open_tasks": 1,
+          "slots_total": 2,
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "generator_rule": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "point_encoding_vectors": {
-          "open_tasks": 0,
-          "slots_total": 1,
-          "slots_completed": 1
+          "open_tasks": 1,
+          "slots_total": 2,
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "schnorr_vectors": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "verify_upstream_certs": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "spec_claim_check": {
-          "open_tasks": 0,
-          "slots_total": 1,
-          "slots_completed": 1
+          "open_tasks": 1,
+          "slots_total": 2,
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "embedding_degree": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
+        },
+        "selection_rule_range": {
+          "open_tasks": 0,
+          "slots_total": 8,
+          "slots_completed": 8,
+          "verified_cov": 8,
+          "self_reported_cov": 0
+        },
+        "area_review": {
+          "open_tasks": 1,
+          "slots_total": 3,
+          "slots_completed": 1,
+          "verified_cov": 0,
+          "self_reported_cov": 1
         }
       },
-      "machine_verified_coverage_records": 7,
-      "self_reported_coverage_records": 0
+      "machine_verified_coverage_records": 15,
+      "self_reported_coverage_records": 1
     },
     "bk511": {
       "label": "bk511 (rbitcoin bip-bk-curves draft)",
@@ -50,42 +78,63 @@
       "is_canary_hidden": false,
       "by_kind": {
         "glv_check": {
-          "open_tasks": 0,
-          "slots_total": 1,
-          "slots_completed": 1
+          "open_tasks": 1,
+          "slots_total": 2,
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "generator_rule": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "point_encoding_vectors": {
-          "open_tasks": 0,
-          "slots_total": 1,
-          "slots_completed": 1
+          "open_tasks": 1,
+          "slots_total": 2,
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "schnorr_vectors": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "verify_upstream_certs": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "spec_claim_check": {
-          "open_tasks": 0,
-          "slots_total": 1,
-          "slots_completed": 1
+          "open_tasks": 1,
+          "slots_total": 2,
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "embedding_degree": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
+        },
+        "selection_rule_range": {
+          "open_tasks": 4,
+          "slots_total": 16,
+          "slots_completed": 12,
+          "verified_cov": 12,
+          "self_reported_cov": 0
         }
       },
-      "machine_verified_coverage_records": 7,
+      "machine_verified_coverage_records": 19,
       "self_reported_coverage_records": 0
     },
     "p521": {
@@ -104,17 +153,23 @@
         "spec_claim_check": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "selection_rule_range": {
           "open_tasks": 0,
           "slots_total": 1,
-          "slots_completed": 1
+          "slots_completed": 1,
+          "verified_cov": 1,
+          "self_reported_cov": 0
         },
         "factorization": {
           "open_tasks": 1,
-          "slots_total": 4,
-          "slots_completed": 0
+          "slots_total": 20,
+          "slots_completed": 0,
+          "verified_cov": 0,
+          "self_reported_cov": 0
         }
       },
       "machine_verified_coverage_records": 2,

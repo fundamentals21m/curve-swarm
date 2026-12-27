@@ -1,23 +1,46 @@
 {
-  "completed_slots": 1,
-  "created_at": 1798381971.964682,
+  "completed_slots": 0,
+  "created_at": 1798384961.7935581,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000005",
-  "kind": "verify_upstream_certs",
+  "kind": "point_encoding_vectors",
   "payload": {
-    "files": [
-      "certs/upstream_bk383_p.json",
-      "certs/upstream_bk383_n.json",
-      "certs/upstream_bk383_twist_q.json"
+    "L": 48,
+    "inputs": [
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+      "e18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9adda00",
+      "0c4f0564582bbcd83c1f14bd9f4e591936b8db82afd2c2df1fed6dc7cd8d9f8115b38df35c5be7478851978f63313e4c",
+      "66d8d7e24d2712b5ce0d5f42f8c5d64c7a1e8fa5782d9ab2546f72977ebe9f110befc11b8db83ac74d4f5e1ba63e28c3",
+      "7511d0c1f9b99d752417f68006fde2c7ef3f49f89065600ba8056ad995900fca5fa936b32893971a8149f6d7a7e65c6a",
+      "36e541d547cc1abc413680573bfe042dcae59e662826f780e699836994499deb1e50f20b2df483c908d483cb731f847c",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+      "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+      "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+      "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
     ]
   },
-  "priority": 90,
+  "priority": 85,
   "record_type": "coverage",
-  "scope": "Scope [demo] [bk383] Independently verify upstream PARI ECPP certificates against pinned curve targets",
+  "scope": "Scope [demo open] [bk383] Cross-check point encoding/decoding on parity, boundary, non-residue and length vectors",
   "skill_track": "deterministic",
   "slots": 1,
-  "status": "completed",
+  "status": "open",
   "target_id": "bk383",
-  "title": "[demo] [bk383] Independently verify upstream PARI ECPP certificates against pinned curve targets"
+  "title": "[demo open] [bk383] Cross-check point encoding/decoding on parity, boundary, non-residue and length vectors"
 }

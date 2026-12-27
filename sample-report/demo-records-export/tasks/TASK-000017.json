@@ -1,19 +1,25 @@
 {
-  "completed_slots": 0,
-  "created_at": 1798381979.8812,
+  "completed_slots": 1,
+  "created_at": 1798385001.540628,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000017",
-  "kind": "factorization",
+  "kind": "selection_rule_range",
   "payload": {
-    "target": "twist_order"
+    "c_end": 1400001,
+    "c_start": 1200001,
+    "gate_scan_timeout_seconds": 60,
+    "k_bits": 383,
+    "offset": 0,
+    "variant": "bk_twist",
+    "worker_timeout_seconds": 90
   },
-  "priority": 80,
+  "priority": 72,
   "record_type": "coverage",
-  "scope": "Scope [demo] Twist factorization demo lease",
+  "scope": "Scope [demo] [bk383] Selection rule shard 6: c in [1200001, 1400001)",
   "skill_track": "hybrid",
-  "slots": 4,
-  "status": "open",
-  "target_id": "secp256k1",
-  "title": "[demo] Twist factorization demo lease"
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk383",
+  "title": "[demo] [bk383] Selection rule shard 6: c in [1200001, 1400001)"
 }

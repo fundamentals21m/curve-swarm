@@ -1,15 +1,15 @@
 {
   "admin_decided": 0,
-  "claim_key": "54efbfe1940bd37d8fd81faf338338abef077e7d7b64c04eec7840ff0d7b80d9",
+  "claim_key": "2bb6020494a37f1bff1e6b5e0d903782a678056cacb7add8c08bf1ec1f623d35",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798381971.4445922,
-  "decided_at": 1798381971.4445922,
+  "created_at": 1798384961.737708,
+  "decided_at": 1798384961.737708,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
-    "claim_key": "54efbfe1940bd37d8fd81faf338338abef077e7d7b64c04eec7840ff0d7b80d9",
+    "claim_key": "2bb6020494a37f1bff1e6b5e0d903782a678056cacb7add8c08bf1ec1f623d35",
     "errors": [],
     "is_coverage": true,
     "pass": true,
@@ -35,13 +35,13 @@
       "Gy": "14316316843264254929011856910389197249792713301622298506998399700066851217890286061136381616302926075649411369833560"
     },
     "summary": "Generator point derivation rule (smallest_positive_x_even_y) verified for bk383",
-    "task_id": "TASK-000002"
+    "task_id": "TASK-000003"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
   "summary": "Generator point derivation rule (smallest_positive_x_even_y) verified for bk383",
   "target_id": "bk383",
-  "task_id": "TASK-000002",
-  "updated_at": 1798381971.4445922
+  "task_id": "TASK-000003",
+  "updated_at": 1798384961.737708
 }

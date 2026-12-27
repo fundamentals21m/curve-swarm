@@ -1,15 +1,15 @@
 {
   "admin_decided": 0,
-  "claim_key": "aabb7c3b3454ccdb39392e6b64f5d7c71083fc64c84fe49ec65e3aa26a653a7c",
+  "claim_key": "319df73cdc0c19e00b406eab09ed7c87810a7d191fa7841fb2aeab896cf62c65",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798381973.865642,
-  "decided_at": 1798381973.865642,
+  "created_at": 1798384964.110283,
+  "decided_at": 1798384964.110283,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
-    "claim_key": "aabb7c3b3454ccdb39392e6b64f5d7c71083fc64c84fe49ec65e3aa26a653a7c",
+    "claim_key": "319df73cdc0c19e00b406eab09ed7c87810a7d191fa7841fb2aeab896cf62c65",
     "errors": [],
     "is_coverage": true,
     "pass": true,
@@ -85,13 +85,13 @@
       ]
     },
     "summary": "Independently computed 12 typed numeric specification claims for bk383",
-    "task_id": "TASK-000006"
+    "task_id": "TASK-000008"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
   "summary": "Independently computed 12 typed numeric specification claims for bk383",
   "target_id": "bk383",
-  "task_id": "TASK-000006",
-  "updated_at": 1798381973.865642
+  "task_id": "TASK-000008",
+  "updated_at": 1798384964.110283
 }

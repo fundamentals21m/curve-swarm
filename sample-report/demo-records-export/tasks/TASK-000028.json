@@ -1,0 +1,50 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798385027.160567,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000028",
+  "kind": "embedding_degree",
+  "payload": {
+    "mode": "exact",
+    "modulus_value": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324137",
+    "n_minus_1_factors": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1451,
+        1
+      ],
+      [
+        2011010467,
+        1
+      ],
+      [
+        2306037724141815431563,
+        1
+      ],
+      [
+        5884780700394733652945328195658870697,
+        1
+      ],
+      [
+        2351347696777653821414374726748581307831974357408568509450034256312608763577896599,
+        1
+      ]
+    ]
+  },
+  "priority": 90,
+  "record_type": "coverage",
+  "scope": "Scope [demo] [bk511] Independently compute exact embedding degree from proven complete factorization of n-1",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk511",
+  "title": "[demo] [bk511] Independently compute exact embedding degree from proven complete factorization of n-1"
+}

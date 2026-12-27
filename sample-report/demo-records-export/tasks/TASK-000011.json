@@ -1,30 +1,25 @@
 {
   "completed_slots": 1,
-  "created_at": 1798381974.583135,
+  "created_at": 1798384964.566118,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000011",
-  "kind": "schnorr_vectors",
+  "kind": "selection_rule_range",
   "payload": {
-    "L": 64,
-    "indices": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
-    "name": "BK511"
+    "c_end": 200001,
+    "c_start": 1,
+    "gate_scan_timeout_seconds": 60,
+    "k_bits": 383,
+    "offset": 0,
+    "variant": "bk_twist",
+    "worker_timeout_seconds": 90
   },
-  "priority": 90,
+  "priority": 72,
   "record_type": "coverage",
-  "scope": "Scope [demo] [bk511] Independently verify BK Schnorr published test vectors rows 0..7 (pure Python spec math)",
-  "skill_track": "deterministic",
+  "scope": "Scope [demo] [bk383] Selection rule shard 0: c in [1, 200001)",
+  "skill_track": "hybrid",
   "slots": 1,
   "status": "completed",
-  "target_id": "bk511",
-  "title": "[demo] [bk511] Independently verify BK Schnorr published test vectors rows 0..7 (pure Python spec math)"
+  "target_id": "bk383",
+  "title": "[demo] [bk383] Selection rule shard 0: c in [1, 200001)"
 }

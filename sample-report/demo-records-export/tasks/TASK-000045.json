@@ -1,0 +1,70 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798385130.998996,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000045",
+  "kind": "spec_claim_check",
+  "payload": {
+    "claims": [
+      {
+        "claimed": 977,
+        "field": "c",
+        "id": "sk_c",
+        "k_bits": 256,
+        "kind": "param_value",
+        "offset": 4294967296,
+        "spec_lines": "98"
+      },
+      {
+        "claimed": 7,
+        "field": "b",
+        "id": "sk_b",
+        "kind": "param_value",
+        "spec_lines": "98"
+      },
+      {
+        "claimed": 127.0,
+        "id": "sk_rho",
+        "kind": "rho_log2_aut",
+        "spec_lines": "224"
+      },
+      {
+        "claimed": 108.7,
+        "factors": [
+          "3",
+          "3",
+          "13",
+          "13",
+          "3319",
+          "22639",
+          "1013176677300131846900870239606035638738100997248092069256697437031"
+        ],
+        "id": "sk_trho",
+        "kind": "twist_rho_log2",
+        "spec_lines": "99"
+      },
+      {
+        "L_bytes": 32,
+        "claimed": 33,
+        "id": "sk_fold",
+        "kind": "fold_bits",
+        "spec_lines": "102"
+      },
+      {
+        "claimed": false,
+        "id": "sk_tw_not_3q",
+        "kind": "twist_structure_3q",
+        "spec_lines": "99"
+      }
+    ]
+  },
+  "priority": 88,
+  "record_type": "coverage",
+  "scope": "Scope [demo] [secp256k1] Cross-check BIP comparative claims about secp256k1 parameters, rho and fold constant",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "secp256k1",
+  "title": "[demo] [secp256k1] Cross-check BIP comparative claims about secp256k1 parameters, rho and fold constant"
+}

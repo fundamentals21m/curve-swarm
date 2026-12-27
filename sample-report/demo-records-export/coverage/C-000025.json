@@ -1,0 +1,54 @@
+{
+  "admin_decided": 0,
+  "claim_key": "77eaa3a38a0f62b4dc90ef832f1d9b3fdc1a8ae77b60d1ecebaba05192b16b2a",
+  "claimed_severity": null,
+  "contributor_id": "demo-carol",
+  "created_at": 1798385054.891711,
+  "decided_at": 1798385054.891711,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "google",
+  "gate": {
+    "claim_key": "77eaa3a38a0f62b4dc90ef832f1d9b3fdc1a8ae77b60d1ecebaba05192b16b2a",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "chunk": [
+        400001,
+        600001
+      ],
+      "gate_first_hit": null,
+      "range_exhaustively_verified_by_gate": true
+    },
+    "witness_verified": true
+  },
+  "id": "C-000025",
+  "kind": "selection_rule_range",
+  "lease_id": "LSE-000025",
+  "model_family": "gemini-3",
+  "payload": {
+    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+    "baseline_id": "bk511",
+    "kind": "selection_rule_range",
+    "lease_id": "LSE-000025",
+    "model_family": "gemini-3",
+    "record_type": "coverage",
+    "result": {
+      "first_hit": null,
+      "scanned_range": [
+        400001,
+        600001
+      ]
+    },
+    "summary": "Selection rule scan complete on [400001, 600001): first hit = None",
+    "task_id": "TASK-000031"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Selection rule scan complete on [400001, 600001): first hit = None",
+  "target_id": "bk511",
+  "task_id": "TASK-000031",
+  "updated_at": 1798385054.891711
+}

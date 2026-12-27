@@ -1,25 +1,25 @@
 {
   "completed_slots": 1,
-  "created_at": 1798381979.420257,
+  "created_at": 1798384997.395421,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000016",
   "kind": "selection_rule_range",
   "payload": {
-    "c_end": 978,
-    "c_start": 1,
-    "gate_scan_timeout_seconds": 30,
-    "k_bits": 256,
-    "offset": 4294967296,
-    "variant": "prime_order",
-    "worker_timeout_seconds": 60
+    "c_end": 1200001,
+    "c_start": 1000001,
+    "gate_scan_timeout_seconds": 60,
+    "k_bits": 383,
+    "offset": 0,
+    "variant": "bk_twist",
+    "worker_timeout_seconds": 90
   },
-  "priority": 88,
+  "priority": 72,
   "record_type": "coverage",
-  "scope": "Scope [demo] [secp256k1] Verify BIP regeneration claim: secp256k1 template without twist clause -> (c,b)=(977,7)",
+  "scope": "Scope [demo] [bk383] Selection rule shard 5: c in [1000001, 1200001)",
   "skill_track": "hybrid",
   "slots": 1,
   "status": "completed",
-  "target_id": "secp256k1",
-  "title": "[demo] [secp256k1] Verify BIP regeneration claim: secp256k1 template without twist clause -> (c,b)=(977,7)"
+  "target_id": "bk383",
+  "title": "[demo] [bk383] Selection rule shard 5: c in [1000001, 1200001)"
 }

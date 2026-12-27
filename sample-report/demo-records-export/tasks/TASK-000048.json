@@ -1,0 +1,19 @@
+{
+  "completed_slots": 0,
+  "created_at": 1798385131.804497,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000048",
+  "kind": "factorization",
+  "payload": {
+    "target": "twist_order"
+  },
+  "priority": 80,
+  "record_type": "coverage",
+  "scope": "Scope [demo] Finding submission lease pool",
+  "skill_track": "hybrid",
+  "slots": 20,
+  "status": "open",
+  "target_id": "secp256k1",
+  "title": "[demo] Finding submission lease pool"
+}

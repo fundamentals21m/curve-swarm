@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import threading
 import time
 import uuid
@@ -27,6 +28,9 @@ if __package__ in (None, ""):
 from server import db as dbmod
 from server import engine as E
 from server import device_auth
+from report import report as REP
+from report.pngcard import og_card_bytes
+from report import dashboard_ui as DUI
 
 
 class RateLimiter:
@@ -75,6 +79,31 @@ class CoordinatorApp:
             "github_api_url": os.environ.get("CURVE_SWARM_GITHUB_API_URL", "https://api.github.com"),
             "admin_logins": {x.strip() for x in os.environ.get("CURVE_SWARM_ADMIN_GITHUB_LOGINS", "").split(",") if x.strip()},
         }
+        self.dash_cache_lock = threading.Lock()
+        self.dash_cache = None
+        self.dash_cache_at = 0.0
+        self.dash_cache_ttl = 5.0  # seconds; rebuild at most once per TTL, cached HTML strings reused across requests
+
+    def get_public_dashboard_cache(self):
+        """Return cached public-live dashboard snapshot + in-memory OG PNG bytes (5s default TTL, zero disk writes)."""
+        now = time.monotonic()
+        with self.dash_cache_lock:
+            if self.dash_cache is not None and (now - self.dash_cache_at) < self.dash_cache_ttl:
+                return self.dash_cache
+            snap = REP.build_snapshot(self.db_path, self.root, mode="public-live")
+            s = snap["summary"]
+            ogs = {
+                "og-image.png": og_card_bytes("CURVE REVIEW SWARM LIVE", f"{s['accepted_findings']} accepted - {s['pending_badge']} pending badge",
+                                              f"Machine-verified coverage: {s['machine_verified_coverage']} | Public live dashboard"),
+                "coverage_og.png": og_card_bytes("COVERAGE AND LANES", f"{s['machine_verified_coverage']} machine-verified records",
+                                                 "Lane progress and bounds - coverage is not assurance", accent=(52, 211, 153)),
+                "points_og.png": og_card_bytes("INCENTIVE POINTS", "Participation points",
+                                               "Incentive metric only - never a truth score", accent=(251, 191, 36)),
+            }
+            entry = {"snapshot": snap, "og_pngs": ogs, "finding_ogs": {}, "html_cache": {}}
+            self.dash_cache = entry
+            self.dash_cache_at = time.monotonic()
+            return entry
 
     def start_sweeper(self, interval_sec=20.0):
         self.sweep_interval = interval_sec
@@ -128,6 +157,166 @@ def make_handler(app):
             except (BrokenPipeError, ConnectionResetError):
                 pass
             return status, body
+
+        def _send_html(self, text, status=200, cache_control="public, max-age=5"):
+            body = text.encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", cache_control)
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'unsafe-inline' 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return status, body
+
+        def _send_markdown(self, text, status=200):
+            body = text.encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "text/markdown; charset=utf-8")
+            self.send_header("Cache-Control", "public, max-age=5")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return status, body
+
+        def _send_png(self, data, status=200):
+            self.send_response(status)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "public, max-age=5")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            try:
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return status, data
+
+        def _public_base_url(self):
+            proto = (self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip().lower()
+            if proto not in ("http", "https"):
+                proto = "http"
+            host = self.headers.get("Host", "").strip()
+            if re.fullmatch(r"[A-Za-z0-9.-]+(:[0-9]{1,5})?", host):
+                return f"{proto}://{host}"
+            return ""
+
+        def _cached_page_html(self, entry, cache_key, build_fn):
+            base_url = self._public_base_url()
+            k = (cache_key, base_url)
+            hc = entry["html_cache"]
+            if k in hc:
+                return hc[k]
+            html_txt = build_fn(base_url)
+            REP.assert_no_banned_phrases(html_txt)
+            if len(hc) > 64:
+                hc.clear()
+            hc[k] = html_txt
+            return html_txt
+
+        def _route_dashboard_get(self, path):
+            if path == "/dashboard.js":
+                self._send_text(200, DUI.JS, content_type="application/javascript; charset=utf-8")
+                return True
+            entry = app.get_public_dashboard_cache()
+            snap = entry["snapshot"]
+
+            if path == "/":
+                html_txt = self._cached_page_html(entry, "index", lambda bu: REP.page_html(
+                    "Curve Review Swarm — Live Public Dashboard", REP.build_overview_body(snap, live=True),
+                    bu, og_rel="/og-image.png", live=True, refresh_sec=30,
+                    subtitle="Live public curve review dashboard — coverage is not assurance",
+                ))
+                self._send_html(html_txt)
+                return True
+
+            if path == "/dashboard.json":
+                d = REP.dashboard_json(snap)
+                d["protocol_version"] = app.policy["protocol_version"]
+                d["protocol_sha256"] = app.protocol_sha256
+                d["public_baseline_hashes"] = {
+                    bid: app.store.get(bid)["manifest"]["baseline_hash"]
+                    for bid in app.store.list_ids() if bid in snap["coverage_matrix"]
+                }
+                self._send_json(200, d)
+                return True
+
+            if path in ("/coverage", "/coverage.html"):
+                html_txt = self._cached_page_html(entry, "coverage", lambda bu: REP.page_html(
+                    "Coverage and Factorization Bounds — Curve Review Swarm", REP.build_coverage_body(snap, live=True),
+                    bu, og_rel="/coverage_og.png", live=True, subtitle="Machine-verified coverage records and group-order factorization bounds",
+                ))
+                self._send_html(html_txt)
+                return True
+
+            if path in ("/leaderboard", "/leaderboard.html"):
+                html_txt = self._cached_page_html(entry, "leaderboard", lambda bu: REP.page_html(
+                    "Participation Points — Curve Review Swarm", REP.build_leaderboard_body(snap, live=True),
+                    bu, og_rel="/points_og.png", live=True, subtitle="Participation incentive points (incentive metric, never a truth score)",
+                ))
+                self._send_html(html_txt)
+                return True
+
+            if path == "/llms.txt":
+                s = snap["summary"]
+                txt = (f"# Curve Review Swarm live public dashboard\n- HTML dashboard: /\n- JSON feed: /dashboard.json\n"
+                       f"- Machine status: /api/v1/status\n- Agent protocol: /protocol.txt\n"
+                       f"- Finding pages: /findings/<ID> (Markdown at /findings/<ID>.md)\n\n"
+                       f"Counts measure coverage and review states, never proof that a curve is secure.\n"
+                       f"Accepted findings: {s['accepted_findings']}, pending maintainer badge (unconfirmed): {s['pending_badge']}, "
+                       f"in review: {s['open_review']}, machine-verified coverage records: {s['machine_verified_coverage']}.\n")
+                self._send_text(200, txt)
+                return True
+
+            if path in ("/og-image.png", "/coverage_og.png", "/points_og.png"):
+                self._send_png(entry["og_pngs"][path.lstrip("/")])
+                return True
+
+            if path.startswith("/findings/"):
+                rest = path[len("/findings/"):]
+                if rest.endswith(".md") and "/" not in rest[:-3] and re.fullmatch(r"[A-Za-z0-9-]{1,64}", rest[:-3]):
+                    f = REP.find_in_groups(snap, rest[:-3])
+                    if f is None:
+                        self._send_text(404, "finding not found (or not public)\n")
+                        return True
+                    self._send_markdown(REP.finding_markdown_text(f))
+                    return True
+                if rest.endswith("/og-image.png") and "/" not in rest[:-len("/og-image.png")]:
+                    fid = rest[:-len("/og-image.png")]
+                    f = REP.find_in_groups(snap, fid) if re.fullmatch(r"[A-Za-z0-9-]{1,64}", fid) else None
+                    if f is None:
+                        self._send_text(404, "finding not found\n")
+                        return True
+                    if fid not in entry["finding_ogs"]:
+                        fobj = f["payload"].get("finding", {})
+                        entry["finding_ogs"][fid] = og_card_bytes(
+                            f"FINDING {fid} - {f['severity_display'].upper()}", fobj.get("title", f["summary"])[:70],
+                            f"Status: {f['status_label'][:45]}",
+                        )
+                    self._send_png(entry["finding_ogs"][fid])
+                    return True
+                if re.fullmatch(r"[A-Za-z0-9-]{1,64}", rest):
+                    f = REP.find_in_groups(snap, rest)
+                    if f is None:
+                        self._send_html("<!doctype html><title>Not found</title><p>Finding not found or not public.</p>", status=404)
+                        return True
+                    fobj = f["payload"].get("finding", {})
+                    title = fobj.get("title", f["summary"])
+                    html_txt = self._cached_page_html(entry, ("finding", rest), lambda bu: REP.page_html(
+                        f"{rest} — {title}", REP.build_finding_body(f, live=True),
+                        bu, og_rel=f"/findings/{rest}/og-image.png", live=True, subtitle=title[:150],
+                    ))
+                    self._send_html(html_txt)
+                    return True
+            return False
 
         def _client_ip(self):
             # Only trust X-Forwarded-For when explicitly enabled? Keep direct client address by default for anti-spoof:
@@ -267,7 +456,10 @@ def make_handler(app):
                     conn.close()
             self._rate_check(trow_opt)
 
-            if path in ("/", "/health", "/api/v1/health"):
+            if self._route_dashboard_get(path):
+                return
+
+            if path in ("/health", "/api/v1/health"):
                 return self._send_json(200, {"ok": True, "service": "curve-review-swarm", "time": time.time()})
 
             if path in ("/protocol.txt", "/api/v1/protocol"):
