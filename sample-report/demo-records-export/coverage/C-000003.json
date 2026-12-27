@@ -1,50 +1,166 @@
 {
   "admin_decided": 0,
-  "claim_key": "0bc52ab96cc1eb3fb7060fcab35bc652c389ca960798c882f43558707702558a",
+  "claim_key": "4c6812180d9965eea34a59ce139b72df0e181412f031ae937ca6345f30926082",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798221390.269064,
-  "decided_at": 1798221390.269064,
+  "created_at": 1798381971.501267,
+  "decided_at": 1798381971.501267,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
-    "claim_key": "0bc52ab96cc1eb3fb7060fcab35bc652c389ca960798c882f43558707702558a",
+    "claim_key": "4c6812180d9965eea34a59ce139b72df0e181412f031ae937ca6345f30926082",
     "errors": [],
     "is_coverage": true,
     "pass": true,
     "recomputed": {
-      "aut": 6,
-      "expected_rho_log2": 254.533267,
-      "formula": "aut",
-      "order": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324137"
+      "b_non_residue": true,
+      "encoding_vectors_checked": 25,
+      "valid_point_decodes_in_set": 9
     },
     "witness_verified": true
   },
   "id": "C-000003",
-  "kind": "rho",
+  "kind": "point_encoding_vectors",
   "lease_id": "LSE-000003",
   "model_family": "claude-opus-4",
   "payload": {
-    "baseline_hash": "25ae2c5476d5a926bbc8418227f668a79a4155d4161d7a75f6fcd3c65cb92fc3",
-    "baseline_id": "bk511",
-    "kind": "rho",
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "point_encoding_vectors",
     "lease_id": "LSE-000003",
     "model_family": "claude-opus-4",
     "record_type": "coverage",
     "result": {
-      "aut": 6,
-      "formula": "aut",
-      "rho_log2": 254.5332668143756
+      "vectors": [
+        {
+          "input_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "ok": true,
+          "x": "3",
+          "y": "14316316843264254929011856910389197249792713301622298506998399700066851217890286061136381616302926075649411369833560"
+        },
+        {
+          "input_hex": "e18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9adda00",
+          "ok": true,
+          "x": "15016008458991798480289268330847413797667583563439575711870538644910717138527900385447510005672605046039111275502080",
+          "y": "18804457327516620071825561699352825937303232409248519052446360719767273706046514129080959508670017158111752431040689"
+        },
+        {
+          "input_hex": "0c4f0564582bbcd83c1f14bd9f4e591936b8db82afd2c2df1fed6dc7cd8d9f8115b38df35c5be7478851978f63313e4c",
+          "ok": true,
+          "x": "1894478628922052655111011661759582885909343513737148865659368823601788846180589223648613295637588003392456798322252",
+          "y": "3230655840236681557409031394726630635555375465033282265839711973623624443364521293432282910072028167418640363568504"
+        },
+        {
+          "input_hex": "66d8d7e24d2712b5ce0d5f42f8c5d64c7a1e8fa5782d9ab2546f72977ebe9f110befc11b8db83ac74d4f5e1ba63e28c3",
+          "ok": true,
+          "x": "15829608867275867553613715603558231787445310969918636241047256649468463933730016881582136049056446626165303973652675",
+          "y": "8450680929322124834542515586473086458722428134211892230936331801994216829111410985175474364474029944254159168257198"
+        },
+        {
+          "input_hex": "7511d0c1f9b99d752417f68006fde2c7ef3f49f89065600ba8056ad995900fca5fa936b32893971a8149f6d7a7e65c6a",
+          "ok": true,
+          "x": "18018659278153420752561676002118545393397777512320374609552120189412299171252863467447734746788999770739406354668650",
+          "y": "10123983703053697161924025744808495074226779376562662108337248922589409475777960184562041464859311427337617967184370"
+        },
+        {
+          "input_hex": "36e541d547cc1abc413680573bfe042dcae59e662826f780e699836994499deb1e50f20b2df483c908d483cb731f847c",
+          "ok": true,
+          "x": "8449196254326116172508786866969205361951404337357164325788882200118166605509645371304230862255695794711202084390012",
+          "y": "3707996808121633867436989525713368282940235042476203064735620557933389016265968667461799968612032628688367806501034"
+        },
+        {
+          "input_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "ok": false
+        },
+        {
+          "input_hex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "ok": false
+        },
+        {
+          "input_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "ok": false
+        },
+        {
+          "input_hex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "ok": false
+        },
+        {
+          "input_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "ok": false
+        },
+        {
+          "input_hex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "ok": false
+        },
+        {
+          "input_hex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "ok": true,
+          "x": "3",
+          "y": "5384686254932984677127663139682609652747156333610424826975747002056009667858319244570751511139531744753902623625171"
+        },
+        {
+          "input_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+          "ok": false
+        },
+        {
+          "input_hex": "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+          "ok": false
+        },
+        {
+          "input_hex": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+          "ok": true,
+          "x": "19701003098197239606139520050071806902539869635232723333974146702122860885748605305707133127442457820403313993458730",
+          "y": "16323500684298376246391844294769535471833852543260232641104266271426698988339562681419280716708614671820481685369112"
+        },
+        {
+          "input_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+          "ok": true,
+          "x": "19701003098197239606139520050071806902539869635232723333974146702122860885748605305707133127442457820403313993458730",
+          "y": "3377502413898863359747675755302271430706017091972490692869880430696161897409042624287852410733843148582832308089619"
+        },
+        {
+          "input_hex": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+          "ok": false
+        },
+        {
+          "input_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+          "ok": false
+        },
+        {
+          "input_hex": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+          "ok": false
+        },
+        {
+          "input_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+          "ok": false
+        },
+        {
+          "input_hex": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ok": false
+        },
+        {
+          "input_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ok": false
+        },
+        {
+          "input_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "ok": false
+        },
+        {
+          "input_hex": "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+          "ok": false
+        }
+      ]
     },
-    "summary": "Verified rho on bk511 via exact recomputation (demo record)",
+    "summary": "Computed reference decode results for 25 point encoding edge cases (9 decode to curve points)",
     "task_id": "TASK-000003"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
-  "summary": "Verified rho on bk511 via exact recomputation (demo record)",
-  "target_id": "bk511",
+  "summary": "Computed reference decode results for 25 point encoding edge cases (9 decode to curve points)",
+  "target_id": "bk383",
   "task_id": "TASK-000003",
-  "updated_at": 1798221390.269064
+  "updated_at": 1798381971.501267
 }

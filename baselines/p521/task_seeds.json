@@ -1,142 +1,34 @@
 [
   {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "params_check",
-    "payload": {},
-    "priority": 95,
-    "record_type": "coverage",
-    "scope": "Verify p is prime, G lies on y^2=x^3+ax+b over F_p, 4a^3+27b^2 != 0 mod p, and coefficients match pinned public.json.",
-    "skill_track": "deterministic",
-    "slots": 2,
-    "title": "[p521] Verify domain parameters, field primality and curve non-singularity"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "group_order",
+    "kind": "spec_claim_check",
     "payload": {
-      "a": "0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc",
-      "b": "0x51953eb9618e1c9a1f929a21a0b68540eea2da725b99b315f3b8b489918ef109e156193951ec7e937b1652c0bd3bb1bf073573df883d2c34f1ef451fd46b503f00",
-      "p": "0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      "claims": [
+        {
+          "claimed": 260.3,
+          "id": "p521_rho",
+          "kind": "rho_log2_aut",
+          "spec_lines": "166"
+        },
+        {
+          "claimed": 230.1,
+          "factors": [
+            "5",
+            "7",
+            "69697531",
+            "635884237",
+            "4425519345383052063960940216361212373866754693415047924167660586115655637650866586571630996155993224198113180285273286296779187895872675299"
+          ],
+          "id": "p521_trho",
+          "kind": "twist_rho_log2",
+          "spec_lines": "166"
+        }
+      ]
     },
-    "priority": 90,
+    "priority": 50,
     "record_type": "coverage",
-    "scope": "Compute #E(F_p) from p, a, b independently (Cornacchia for j=0, or SEA if PARI available) and confirm group order is prime with cofactor 1.",
-    "skill_track": "deterministic",
-    "slots": 2,
-    "title": "[p521] Independently verify group order and cofactor from curve equation"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "rho",
-    "payload": {
-      "n": "0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409"
-    },
-    "priority": 60,
-    "record_type": "coverage",
-    "scope": "Compute log2 of expected rho additions from group order n under stated formula and aut value.",
+    "scope": "Verify the BIP's stated comparative figures for P-521 (rho and twist rho) by exact recomputation on curve parameters and proven twist factors.",
     "skill_track": "deterministic",
     "slots": 1,
-    "title": "[p521] Compute generic rho cost under explicit automorphism and SafeCurves conventions"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "factorization",
-    "payload": {
-      "target": "twist_order"
-    },
-    "priority": 88,
-    "record_type": "coverage",
-    "scope": "Factor twist order n' = 2p+2-n completely into proven prime factors (use PARI factor or external ECM). Gate checks product equals twist order and every factor prime.",
-    "skill_track": "hybrid",
-    "slots": 3,
-    "title": "[p521] Fully factor quadratic twist order into proven primes"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "partial_factorization",
-    "payload": {
-      "target_n": "8686010947518764000493340485319251269434254259172527620677065040319390409295451248399471796941544773224489068299950553585175735406616468529993634152791"
-    },
-    "priority": 82,
-    "record_type": "coverage",
-    "scope": "Find prime factors of target composite N (502 bits). Workers may use PARI factor, GMP-ECM, CADO-NFS, or pure-Python ECM. Submit prime factors whose product divides N; gate verifies primality and divisibility and credits only novel factors.",
-    "skill_track": "hybrid",
-    "slots": 6,
-    "title": "[p521] ECM search for novel prime factors of cofactor (group order n-1 leftover cofactor after 2^3*7*11*1283)"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "primality_cert",
-    "payload": {
-      "target_prime": "6864797660130609714981900799081393217269435300143305409394463459185543183397655394245057746333217197532963996371363321113864768612440380340372808892707005449"
-    },
-    "priority": 70,
-    "record_type": "coverage",
-    "scope": "Submit ECPP primality certificate for the curve's group order n. Gate runs PARI primecertisvalid on JSON-serialized certificate.",
-    "skill_track": "hybrid",
-    "slots": 2,
-    "title": "[p521] Produce and verify ECPP primality certificate for group order n"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "embedding_degree",
-    "payload": {
-      "max_lower_bound_check": 3000,
-      "mode": "lower_bound",
-      "modulus_value": "6864797660130609714981900799081393217269435300143305409394463459185543183397655394245057746333217197532963996371363321113864768612440380340372808892707005449"
-    },
-    "priority": 65,
-    "record_type": "coverage",
-    "scope": "Verify p^k != 1 (mod n) for all k <= bound (lower-bound mode). Gate re-checks modular power residues.",
-    "skill_track": "deterministic",
-    "slots": 2,
-    "title": "[p521] Verify embedding-degree lower bound for multiplicative transfers"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "point_vectors",
-    "payload": {
-      "include_edge_cases": true,
-      "min_vectors": 24
-    },
-    "priority": 75,
-    "record_type": "coverage",
-    "scope": "Generate at least 24 (k, k*G) vectors from an independent library or implementation and submit for machine cross-check against reference Jacobian math. Must include k=0, 1, n-1, n.",
-    "skill_track": "hybrid",
-    "slots": 3,
-    "title": "[p521] Cross-implementation scalar multiplication vectors including boundary scalars"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "area_review",
-    "payload": {},
-    "priority": 78,
-    "record_type": "coverage",
-    "scope": "Read pinned spec.md and design_rationale.md. Audit every stated curve parameter, generation rule claim, encoding rule and rigidity claim against spec lines. File machine-witness findings for math discrepancies or pin-backed findings for spec ambiguities. Close with a coverage note.",
-    "skill_track": "agent",
-    "slots": 4,
-    "title": "[p521] Specification-to-parameters consistency and provenance review"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "area_review",
-    "payload": {},
-    "priority": 85,
-    "record_type": "coverage",
-    "scope": "Audit all non-trivial twist classes (quadratic twist for j!=0,1728; sextic twists for j=0). Check twist cofactor smoothness and whether spec/protocol requires point validation. Submit witness findings for weak subgroups and a coverage note.",
-    "skill_track": "agent",
-    "slots": 4,
-    "title": "[p521] Twist security, invalid-curve exposure and sextic twist review"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "literature_audit",
-    "payload": {},
-    "priority": 65,
-    "record_type": "coverage",
-    "scope": "Map which published attack classes apply or fail for this curve (rho/automorphisms, MOV/Frey-Ruck, anomalous, CM/GLV structure, Weil descent for non-prime fields, index calculus / recent subexponential claims, side-channel classes on implementations). Every cited claim must name primary citation and be verified. Gate checks pins and structure; reviewers check citations.",
-    "skill_track": "agent",
-    "slots": 3,
-    "title": "[p521] Attack-class literature map and citation audit"
+    "title": "[p521] Cross-check BIP comparative rho and twist-rho claims about NIST P-521"
   }
 ]

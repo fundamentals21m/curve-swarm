@@ -28,6 +28,9 @@ if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gate import mathlib as m
+from gate import curveprops
+import csv as _csv
+import io as _io
 from worker.client import SwarmClient, LeaseSession, SwarmAPIError
 
 
@@ -133,6 +136,10 @@ def execute_packet(client, packet, allow_sea=False, factor_timeout=90):
         client.release(lid, reason="cannot-assess", note="Deterministic worker does not execute prose/literature review tasks; releasing immediately without penalty.")
         return {"action": "released", "reason": "cannot-assess"}
 
+    if pl.get("ecm_tool_required"):
+        client.release(lid, reason="blocked-tool", note=f"Task explicitly requires external ECM/NFS tool ({pl.get('ecm_tool_required')}); pure-Python/PARI-timeout worker releases cleanly rather than running unproductive low-B1 sweeps.")
+        return {"action": "released", "reason": "blocked-tool"}
+
     if kind == "params_check":
         ok = m.is_on_curve((gx, gy), a, b, p) and ((4 * a**3 + 27 * b**2) % p != 0)
         res = dict(base_env, summary=f"Parameter, primality and curve non-singularity check for {bid}: {'consistent' if ok else 'mismatch found'}",
@@ -170,12 +177,29 @@ def execute_packet(client, packet, allow_sea=False, factor_timeout=90):
         return {"action": "submitted", "kind": kind, "result": out}
 
     if kind == "rho":
-        n_val = m.to_int(pl.get("n", pub["n"]))
-        formula = "aut"
+        target = pl.get("target", "group")
+        formula = pl.get("formula", "aut")
         aut = m.automorphism_count(a, b, p)
-        r_log = m.log2_rho(n_val, aut, formula)
-        res = dict(base_env, summary=f"Computed generic rho log2 cost ({r_log:.4f} bits, formula={formula}) for {bid}",
-                   result={"target": "group", "formula": formula, "aut": aut, "rho_log2": r_log})
+        n_val = m.to_int(pl.get("n", pub["n"]))
+        res_fields = {"formula": formula, "aut": aut, "target": target}
+        if target in ("twist", "twist_order"):
+            nt = 2 * p + 2 - m.to_int(pub["n"])
+            if pl.get("l_max") is not None:
+                lm = m.to_int(pl.get("l_max"))
+            else:
+                facs, complete = factor_number_bounded(nt, timeout_seconds=min(factor_timeout, 60))
+                if not complete:
+                    client.release(lid, reason="time-exhausted", note="Could not fully factor twist order within budget to compute largest prime subgroup rho.")
+                    return {"action": "released", "reason": "time-exhausted"}
+                lm = max(facs)
+                res_fields["factors"] = [str(x) for x in facs]
+            r_log = m.log2_rho(lm, aut if formula == "aut" else 2, formula if formula == "aut" else "safecurves")
+            res_fields["l_max"] = str(lm)
+            res_fields["rho_log2"] = r_log
+        else:
+            r_log = m.log2_rho(n_val, aut, formula)
+            res_fields["rho_log2"] = r_log
+        res = dict(base_env, summary=f"Computed rho log2 cost ({r_log:.4f} bits, target={target}, formula={formula}) for {bid}", result=res_fields)
         return {"action": "submitted", "kind": kind, "result": client.submit(res)}
 
     if kind == "factorization":
@@ -206,7 +230,7 @@ def execute_packet(client, packet, allow_sea=False, factor_timeout=90):
                 f_sub = {
                     "lease_id": lid, "record_type": "finding", "baseline_id": bid, "baseline_hash": bhash, "summary": "Quadratic twist contains a small prime-order factor below expected security margin",
                     "finding": {
-                        "finding_type": "math", "claimed_severity": "medium", "title": "Quadratic twist has small prime-order subgroup",
+                        "finding_type": "math", "claimed_severity": "informational", "title": "Quadratic twist has small prime-order subgroup",
                         "summary": f"Twist order has prime factor {q} (log2 ~ {math.log2(q):.2f}), lowering twist subgroup security.",
                         "body_md": body_md, "pins": [], "witness_type": "twist_small_factor", "witness": {"q": q},
                     },
@@ -257,6 +281,18 @@ def execute_packet(client, packet, allow_sea=False, factor_timeout=90):
             bound = int(pl.get("max_lower_bound_check", 3000))
             res = dict(base_env, summary=f"Verified p^k != 1 modulo target for all k <= {bound} via direct modular exponentiation",
                        result={"mode": "lower_bound", "k": bound})
+            return {"action": "submitted", "kind": kind, "result": client.submit(res)}
+        elif mode == "exact":
+            pairs = pl.get("n_minus_1_factors")
+            if not pairs:
+                client.release(lid, reason="blocked-tool", note="Exact embedding_degree task requires payload.n_minus_1_factors (complete factorization of modulus-1) for pure Python exact order computation.")
+                return {"action": "released", "reason": "blocked-tool"}
+            ok_ex, exact_k, ex_err = curveprops.exact_embedding_order(p, N_t, pairs)
+            if not ok_ex:
+                client.release(lid, reason="premise-doubtful", note=f"Supplied n_minus_1_factors failed local verification: {str(ex_err)[:200]}")
+                return {"action": "released", "reason": "premise-doubtful"}
+            res = dict(base_env, summary=f"Computed exact multiplicative order of p modulo group order ({math.log2(exact_k):.2f} bits)",
+                       result={"mode": "exact", "k": str(exact_k), "n_minus_1_factors": pairs})
             return {"action": "submitted", "kind": kind, "result": client.submit(res)}
         else:
             max_k = int(pl.get("max_k_witness", 10000))
@@ -310,6 +346,74 @@ def execute_packet(client, packet, allow_sea=False, factor_timeout=90):
         # Verify found factors are prime or include composite divisors (gate checks divisibility):
         res = dict(base_env, summary=f"Seeded pure-Python ECM sweep over [{s0}, {s1}) at B1={b1} on {bid}: {len(facs)} factor(s) found",
                    result={"target_n": str(N_t), "b1": b1, "seed_start": s0, "seed_end": s1, "curves_run": count, "found_factors": [str(x) for x in facs], "tool": "pure_python_ecm"})
+        return {"action": "submitted", "kind": kind, "result": client.submit(res)}
+
+    if kind == "glv_check":
+        try:
+            res_fields = curveprops.compute_glv_worker_result(pub, pl)
+        except Exception as e:
+            client.release(lid, reason="cannot-assess", note=f"Missing GLV parameters or malformed payload: {str(e)[:200]}")
+            return {"action": "released", "reason": "cannot-assess"}
+        res = dict(base_env, summary=f"GLV endomorphism and lattice decomposition vectors computed for {bid} ({len(res_fields['splits'])} scalars)", result=res_fields)
+        return {"action": "submitted", "kind": kind, "result": client.submit(res)}
+
+    if kind == "generator_rule":
+        res_fields = curveprops.compute_generator_worker_result(pl, pub)
+        res = dict(base_env, summary=f"Generator point derivation rule ({pl.get('rule', 'fixed_spec')}) verified for {bid}", result=res_fields)
+        return {"action": "submitted", "kind": kind, "result": client.submit(res)}
+
+    if kind == "point_encoding_vectors":
+        res_fields = curveprops.compute_encoding_worker_result(pl, pub)
+        ok_c = sum(1 for v in res_fields["vectors"] if v["ok"])
+        res = dict(base_env, summary=f"Computed reference decode results for {len(res_fields['vectors'])} point encoding edge cases ({ok_c} decode to curve points)", result=res_fields)
+        return {"action": "submitted", "kind": kind, "result": client.submit(res)}
+
+    if kind == "schnorr_vectors":
+        name = pl.get("name") or bid.upper()
+        csv_txt = client.fetch_baseline_file(bid, "test-vectors.csv")
+        wanted = set(int(i) for i in pl["indices"]) if pl.get("indices") is not None else None
+        rows = []
+        for r in _csv.DictReader(_io.StringIO(csv_txt)):
+            if r.get("curve") != name:
+                continue
+            ridx = int(r["index"])
+            if wanted is None or ridx in wanted:
+                rows.append((ridx, r))
+        rows.sort(key=lambda x: x[0])
+        L = len(bytes.fromhex(rows[0][1]["public key"])) if rows and rows[0][1]["public key"] else int(pl.get("L", (p.bit_length() + 8) // 8))
+        vecs = curveprops.compute_schnorr_row_results(rows, pub, name, L)
+        res = dict(base_env, summary=f"Computed pure-Python Schnorr reference verification/signing results for {len(vecs)} vectors of {name}", result={"vectors": vecs})
+        return {"action": "submitted", "kind": kind, "result": client.submit(res)}
+
+    if kind == "verify_upstream_certs":
+        try:
+            index = json.loads(client.fetch_baseline_file(bid, "certs/upstream_index.json"))
+        except Exception as e:
+            client.release(lid, reason="cannot-assess", note=f"Baseline has no upstream cert index or fetch failed: {str(e)[:200]}")
+            return {"action": "released", "reason": "cannot-assess"}
+        only_files = set(pl["files"]) if pl.get("files") else None
+        out_c = []
+        try:
+            for entry in index:
+                if only_files is not None and entry["file"] not in only_files:
+                    continue
+                cert = json.loads(client.fetch_baseline_file(bid, entry["file"]))
+                valid_c = bool(m.pari_primecertisvalid(cert, timeout=60))
+                top = curveprops._first_int(cert)
+                out_c.append({"file": entry["file"], "valid": valid_c, "prime": str(top) if top is not None else None})
+        except Exception as e:
+            client.release(lid, reason="blocked-tool", note=f"PARI primecertisvalid unavailable or failed on worker: {str(e)[:200]}")
+            return {"action": "released", "reason": "blocked-tool"}
+        res = dict(base_env, summary=f"Independently verified {len(out_c)} upstream ECPP primality certificates via PARI primecertisvalid", result={"certificates": out_c})
+        return {"action": "submitted", "kind": kind, "result": client.submit(res)}
+
+    if kind == "spec_claim_check":
+        try:
+            res_fields = curveprops.compute_spec_claim_worker_result(pub, pl.get("claims", []))
+        except Exception as e:
+            client.release(lid, reason="cannot-assess", note=f"Claim computation failed locally: {str(e)[:200]}")
+            return {"action": "released", "reason": "cannot-assess"}
+        res = dict(base_env, summary=f"Independently computed {len(res_fields['results'])} typed numeric specification claims for {bid}", result=res_fields)
         return {"action": "submitted", "kind": kind, "result": client.submit(res)}
 
     client.release(lid, reason="out-of-scope", note=f"Worker does not support task kind {kind}")

@@ -1,5 +1,6 @@
 {
-  "baseline_hash": "9fc15c9de43a18360ebbee9b183ad83064f0b9913de1de458771084928f33e5e",
+  "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
+  "baseline_hash_algorithm": "sha256_of_sorted_worker_visible_sha256_map",
   "baseline_id": "secp256k1",
   "created_utc": "2026-12-25T16:53:21Z",
   "files": {
@@ -11,6 +12,10 @@
       "sha256": "a4869a30b353c3d7a2d60c6eed91f146cfcde5cbcb04239679157eee8ada2201",
       "worker_visible": true
     },
+    "known_factors.json": {
+      "sha256": "51dc540e24a084c951ec99e225857ee4f13ec587da1b9946068cf952e9b417e3",
+      "worker_visible": true
+    },
     "public.json": {
       "sha256": "6c44f0e7208ab02d3b4c4de52ba9d30f1e10606ea2681d1d59fdc42b07f0403d",
       "worker_visible": true
@@ -20,7 +25,7 @@
       "worker_visible": true
     },
     "task_seeds.json": {
-      "sha256": "33bb9a2de55d231b1bb20185db41de6a6255e2e5cc9e856ef72a99a496a1f8f9",
+      "sha256": "fa63be721273e105a66a74963ffda7d4a03cbe1fd4855322d7428e7c8dd28415",
       "worker_visible": true
     }
   },

@@ -1,14 +1,43 @@
 {
-  "baseline_hash": "95435bb10843326df4841ad9ff81ab5e22096384bd839db2f34364d0d32069ff",
+  "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+  "baseline_hash_algorithm": "sha256_of_sorted_worker_visible_sha256_map",
   "baseline_id": "bk383",
   "created_utc": "2026-12-25T16:53:23Z",
   "files": {
+    "bip-bk-schnorr.md": {
+      "sha256": "d83c82d76af4ed1bacbb45a70a3fc6417de1b1811cdb5bef2085eeda6fbb22f6",
+      "worker_visible": true
+    },
     "certs/n_ecpp.json": {
       "sha256": "e0226a652783cd2cc776bb7857bc0008b80a2ef473a1d7fa4039000935092614",
       "worker_visible": true
     },
+    "certs/upstream_bk383_n.json": {
+      "sha256": "958177e66e58a0a77e3741770384293cdb01f3c444c1767b19f8bcd142352794",
+      "worker_visible": true
+    },
+    "certs/upstream_bk383_p.json": {
+      "sha256": "2088666d3f91dd09fe07ba9de8a0a3fcae305e3b365c83f40f95812525c7fce9",
+      "worker_visible": true
+    },
+    "certs/upstream_bk383_twist_q.json": {
+      "sha256": "f6a420a2291734efdd633006b4b65117201dd7532b8a893489e0281dc099dbc7",
+      "worker_visible": true
+    },
+    "certs/upstream_index.json": {
+      "sha256": "9d795a8ba45c3d3cac855b3b8c86f69b556b3b877351d6193788489cbb6da396",
+      "worker_visible": true
+    },
+    "curves-spec.md": {
+      "sha256": "3d06958e6a50b1892de61d717da9c1207dbd0733c6b2f2cff59143523b6f20ed",
+      "worker_visible": true
+    },
     "design_rationale.md": {
       "sha256": "1c2e0a1c4f50afa656951c4eef01e9a3f5974471f6baae73c4fa4f0c142edfae",
+      "worker_visible": true
+    },
+    "known_factors.json": {
+      "sha256": "70aac3f5d44991bced58517e543ec740eac5ec5311ddd81fbba4269d08f38b06",
       "worker_visible": true
     },
     "public.json": {
@@ -20,7 +49,11 @@
       "worker_visible": true
     },
     "task_seeds.json": {
-      "sha256": "d26f59cf8dc155271701cecf191d956f8f8cf4f26e27ac1ae1e86f3d1178f046",
+      "sha256": "7a5b501f4204ab0a1c4bb25f967e5ed69ecda1e266a151b8cdc5420cbdd8fc58",
+      "worker_visible": true
+    },
+    "test-vectors.csv": {
+      "sha256": "1b2fd7c4ad9d25bb2d551e5f0958a5b06496feaa6999016ed6f84a1694293e47",
       "worker_visible": true
     }
   },

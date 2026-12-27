@@ -642,7 +642,8 @@ def evaluate_quorum_tx(conn, submission_id, policy):
     # Findings that cannot be verified purely by math witness (claimed implementation output mismatch, or prose/pin findings)
     # NEVER auto-accept on model votes alone; they require an explicit maintainer badge after reproduction/pin check.
     req_impl = bool((gj_state.get("recomputed") or {}).get("requires_implementation_reproduction", gj_state.get("requires_implementation_reproduction", False)))
-    accept_badge_needed = badge_needed or req_impl or not bool(gj_state.get("witness_verified", False))
+    req_badge_flag = bool((gj_state.get("recomputed") or {}).get("requires_maintainer_badge", False))
+    accept_badge_needed = badge_needed or req_impl or req_badge_flag or not bool(gj_state.get("witness_verified", False))
     new_status = s["status"]
     dec_sev = s["decided_severity"]
     decided_at = s["decided_at"]
@@ -731,7 +732,19 @@ def submit_bundle(db_path, policy, store, token_row, body, instance_secret_hex=N
         t_payload = task.get("payload", {})
         target_for_factors = t_payload.get("target_n")
         if target_for_factors:
-            known_factors = get_known_factors_tx(conn0, target_for_factors)
+            known_factors = list(get_known_factors_tx(conn0, target_for_factors))
+            # Merge baseline-preloaded published/known factors from known_factors.json so spec-published factors cannot be claimed novel:
+            kf_path = os.path.join(bstore["dir"], "known_factors.json")
+            if os.path.isfile(kf_path):
+                try:
+                    kf_map = json.load(open(kf_path, "r", encoding="utf-8"))
+                    pre_list = kf_map.get(str(target_for_factors)) or kf_map.get(str(int(target_for_factors))) or []
+                    for fv in pre_list:
+                        fi = int(m.to_int(fv, "preloaded_factor")) if isinstance(fv, str) else int(fv)
+                        if fi not in known_factors:
+                            known_factors.append(fi)
+                except Exception:
+                    pass
         instance_secret = instance_secret_hex or dbmod.get_meta(conn0, "instance_secret", "default")
         if isinstance(instance_secret, str):
             instance_secret = instance_secret.encode()
@@ -957,7 +970,7 @@ def submit_review(db_path, policy, store, token_row, body):
             wtype = fobj.get("witness_type")
             bstore = store.get(s["target_id"])
             if wtype:
-                wok, werrs, cw, wrec = verify_witness(wtype, fobj.get("witness") or {}, bstore["pub"], bstore["ground"], policy)
+                wok, werrs, cw, wrec = verify_witness(wtype, dict(fobj.get("witness") or {}, _pins=fobj.get("pins") or []), bstore["pub"], bstore["ground"], policy, baseline_dir=bstore["dir"], manifest=bstore["manifest"])
                 gate_recheck = {"witness_type": wtype, "reproduced_math_witness": wok, "errors": werrs}
                 if not wok and verdict in policy["finding_verdicts"]["support"]:
                     raise EngineError(400, f"server re-check failed to reproduce math witness ({werrs[:2]}); cannot cast support verdict")

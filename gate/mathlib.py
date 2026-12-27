@@ -12,11 +12,11 @@ from decimal import Decimal, getcontext
 
 getcontext().prec = 60
 
-INT_STR_RE = re.compile(r"^(0x[0-9a-fA-F]+|[0-9]+)$")
+INT_STR_RE = re.compile(r"^-?(0[xX][0-9a-fA-F]+|[0-9]+)$")
 
 
 def to_int(v, name="value", allow_zero=True):
-    """Strictly parse an int, decimal string or 0x-hex string into a Python int. Reject floats/bools/other strings."""
+    """Strictly parse an int, decimal string or 0x-hex string (optional leading -) into a Python int. Reject floats/bools/exprs."""
     if isinstance(v, bool):
         raise ValueError(f"{name}: bool is not an integer")
     if isinstance(v, int):
@@ -25,7 +25,8 @@ def to_int(v, name="value", allow_zero=True):
         s = v.strip()
         if not INT_STR_RE.match(s):
             raise ValueError(f"{name}: not a clean integer literal (len={len(s)})")
-        out = int(s, 16) if s.lower().startswith("0x") else int(s, 10)
+        body = s[1:] if s.startswith("-") else s
+        out = int(s, 16) if body.lower().startswith("0x") else int(s, 10)
     else:
         raise ValueError(f"{name}: unsupported type {type(v).__name__}")
     if not allow_zero and out == 0:
@@ -539,3 +540,116 @@ def run_ecm_range(N, seed_start, seed_end, b1, max_curves=None):
         if f and 1 < f < N and N % f == 0:
             found.append(f)
     return sorted(set(found)), count
+
+
+# ---------------- BIP-bk-curves point encoding & BIP-bk-schnorr reference (pure Python) ----------------
+
+def bip_tagged_hash(tag_ascii, data_bytes):
+    """BIP340 tagged hash with ASCII tag string: SHA256(SHA256(tag)||SHA256(tag)||data)."""
+    import hashlib
+    th = hashlib.sha256(tag_ascii.encode("ascii")).digest()
+    return hashlib.sha256(th + th + bytes(data_bytes)).digest()
+
+
+def bip_hash_to_scalar(name, tag, x_bytes, L, n):
+    """bip-bk-schnorr line 51: (H0||H1)[0:L] big-endian reduced mod 2^bitlen(n) then mod n."""
+    n_int = int(n)
+    h0 = bip_tagged_hash(f"{name}/{tag}/0", x_bytes)
+    h1 = bip_tagged_hash(f"{name}/{tag}/1", x_bytes)
+    buf = (h0 + h1)[:int(L)]
+    return int.from_bytes(buf, "big") % (1 << n_int.bit_length()) % n_int
+
+
+def bip_encode_point(pt, L):
+    """BIP-bk-curves encode_point: big-endian L bytes of x + (y mod 2)*2^{8L-1}."""
+    L = int(L)
+    x, y = int(pt[0]), int(pt[1])
+    return (x + (y & 1) * (1 << (8 * L - 1))).to_bytes(L, "big")
+
+
+def bip_decode_point(b_bytes, L, a, b, p):
+    """BIP-bk-curves decode_point lines 109-114. Returns (x, y) or None on failure."""
+    L = int(L)
+    p, a, b = int(p), int(a), int(b)
+    if not isinstance(b_bytes, (bytes, bytearray)) or len(b_bytes) != L:
+        return None
+    v = int.from_bytes(bytes(b_bytes), "big")
+    t = v >> (8 * L - 1)
+    x = v % (1 << (8 * L - 1))
+    if x >= p:
+        return None
+    c = (pow(x, 3, p) + b) % p
+    y = pow(c, (p + 1) // 4, p)  # p ≡ 3 mod 4 square root candidate
+    if (y * y - c) % p != 0:
+        return None
+    if (y & 1) != t:
+        y = p - y
+    return (x, y)
+
+
+def _ec_point_sub(P, Q, p):
+    """Affine P - Q for prime field p (returns None for infinity)."""
+    if Q is None:
+        return P
+    nq = (int(Q[0]), (-int(Q[1])) % int(p))
+    return ec_add(P, nq, 0, int(p))[0]
+
+
+def bip_schnorr_verify(pk_b, msg_b, sig_b, p, a, b, n, G, L, name, check_decode_r=True):
+    """Pure-Python reference of bip-bk-schnorr Verification (lines 94-101)."""
+    p, a, b, n, L = int(p), int(a), int(b), int(n), int(L)
+    pk_b, msg_b, sig_b = bytes(pk_b), bytes(msg_b), bytes(sig_b)
+    if len(pk_b) != L or len(sig_b) != 2 * L:
+        return False
+    P = bip_decode_point(pk_b, L, a, b, p)
+    if P is None:
+        return False
+    r_b = sig_b[:L]
+    if check_decode_r:
+        if bip_decode_point(r_b, L, a, b, p) is None:
+            return False
+    s = int.from_bytes(sig_b[L:2 * L], "big")
+    if s >= n:
+        return False
+    e = bip_hash_to_scalar(name, "challenge", r_b + pk_b + msg_b, L, n)
+    sG = ec_mul_projective(s, G, a, p)
+    eP = ec_mul_projective(e, P, a, p)
+    neg_eP = None if eP is None else (eP[0], (-eP[1]) % p)
+    Rp = ec_add(sG, neg_eP, a, p)[0]
+    if Rp is None:
+        return False
+    return bip_encode_point(Rp, L) == r_b
+
+
+def bip_schnorr_sign(sk_b, msg_b, aux_b, p, a, b, n, G, L, name):
+    """Pure-Python reference of bip-bk-schnorr Default signing (lines 71-79). Returns (pk_bytes, sig_bytes)."""
+    p, a, b, n, L = int(p), int(a), int(b), int(n), int(L)
+    sk_b, msg_b, aux_b = bytes(sk_b), bytes(msg_b), bytes(aux_b)
+    d = int.from_bytes(sk_b, "big")
+    if d == 0 or d >= n or len(sk_b) != L:
+        return None, None
+    P = ec_mul_projective(d, G, a, p)
+    pk_b = bip_encode_point(P, L)
+    aux_cat = bip_tagged_hash(f"{name}/aux/0", aux_b) + bip_tagged_hash(f"{name}/aux/1", aux_b)
+    t = bytes(x ^ y for x, y in zip(sk_b, aux_cat[:L]))
+    k = bip_hash_to_scalar(name, "nonce", t + pk_b + msg_b, L, n)
+    if k == 0:
+        return None, None
+    R = ec_mul_projective(k, G, a, p)
+    r_b = bip_encode_point(R, L)
+    e = bip_hash_to_scalar(name, "challenge", r_b + pk_b + msg_b, L, n)
+    sig_b = r_b + ((k + e * d) % n).to_bytes(L, "big")
+    return pk_b, sig_b
+
+
+def batch_j0_orders(pairs):
+    """Exact #E(F_p) for a list of (p, b) j=0 (y^2=x^3+b) curves via native PARI ellcard in ONE gp process."""
+    pairs = [(int(p), int(b)) for p, b in pairs]
+    if not pairs:
+        return []
+    gp_script = "\n".join(f"print(ellcard(ellinit([0, {to_gp_literal(b)}], {to_gp_literal(p)})));" for p, b in pairs)
+    rc, out, _ = run_gp(gp_script, timeout=120)
+    vals = [l.strip() for l in out.splitlines() if l.strip().isdigit()]
+    if rc != 0 or len(vals) != len(pairs):
+        raise RuntimeError(f"batch ellcard failed ({len(vals)}/{len(pairs)} lines)")
+    return [int(v) for v in vals]

@@ -1,0 +1,63 @@
+{
+  "admin_decided": 0,
+  "claim_key": "87597cdf1a50575506498346e79d89c8f58132faa4c6c9772f13706806c6b494",
+  "claimed_severity": null,
+  "contributor_id": "demo-alice",
+  "created_at": 1798381972.794923,
+  "decided_at": 1798381972.794923,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "anthropic",
+  "gate": {
+    "claim_key": "87597cdf1a50575506498346e79d89c8f58132faa4c6c9772f13706806c6b494",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "all_upstream_certificates_valid_and_bound_to_targets": true,
+      "failing_cert_files": [],
+      "upstream_certificates_checked": 3
+    },
+    "witness_verified": true
+  },
+  "id": "C-000005",
+  "kind": "verify_upstream_certs",
+  "lease_id": "LSE-000005",
+  "model_family": "claude-opus-4",
+  "payload": {
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "verify_upstream_certs",
+    "lease_id": "LSE-000005",
+    "model_family": "claude-opus-4",
+    "record_type": "coverage",
+    "result": {
+      "certificates": [
+        {
+          "file": "certs/upstream_bk383_p.json",
+          "prime": "19701003098197239606139520050071806902539869635232723333974146702122860885748605305707133127442457820403313993458731",
+          "valid": true
+        },
+        {
+          "file": "certs/upstream_bk383_n.json",
+          "prime": "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522091",
+          "valid": true
+        },
+        {
+          "file": "certs/upstream_bk383_twist_q.json",
+          "prime": "6567001032732413202046506683357268967513289878410907777994281831436983698364994138256368397310396697635972905131791",
+          "valid": true
+        }
+      ]
+    },
+    "summary": "Independently verified 3 upstream ECPP primality certificates via PARI primecertisvalid",
+    "task_id": "TASK-000005"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Independently verified 3 upstream ECPP primality certificates via PARI primecertisvalid",
+  "target_id": "bk383",
+  "task_id": "TASK-000005",
+  "updated_at": 1798381972.794923
+}

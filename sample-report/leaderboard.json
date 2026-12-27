@@ -1,15 +1,15 @@
 {
   "demo-alice": {
-    "total": 65,
-    "findings": 50,
+    "total": 45,
+    "findings": 10,
     "reviews": 0,
-    "coverage": 15,
+    "coverage": 35,
     "penalties": 0,
     "gate_fail_penalties": 0,
     "details": [
       {
-        "amount": 50,
-        "reason": "finding accepted at low",
+        "amount": 10,
+        "reason": "finding accepted at informational",
         "ref": "F-000001"
       },
       {
@@ -26,25 +26,75 @@
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
         "ref": "C-000003"
-      }
-    ]
-  },
-  "demo-bob": {
-    "total": 25,
-    "findings": 0,
-    "reviews": 20,
-    "coverage": 5,
-    "penalties": 0,
-    "gate_fail_penalties": 0,
-    "details": [
+      },
       {
         "amount": 5,
         "reason": "machine-verified deterministic coverage",
         "ref": "C-000004"
       },
       {
-        "amount": 20,
-        "reason": "matched support review on accepted finding (low)",
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000005"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000006"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000007"
+      }
+    ]
+  },
+  "demo-bob": {
+    "total": 45,
+    "findings": 0,
+    "reviews": 10,
+    "coverage": 35,
+    "penalties": 0,
+    "gate_fail_penalties": 0,
+    "details": [
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000008"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000009"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000010"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000011"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000012"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000013"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000014"
+      },
+      {
+        "amount": 10,
+        "reason": "matched support review on accepted finding (informational)",
         "ref": "F-000001"
       }
     ]
@@ -52,14 +102,24 @@
   "demo-carol": {
     "total": 20,
     "findings": 0,
-    "reviews": 20,
-    "coverage": 0,
+    "reviews": 10,
+    "coverage": 10,
     "penalties": 0,
     "gate_fail_penalties": 0,
     "details": [
       {
-        "amount": 20,
-        "reason": "matched support review on accepted finding (low)",
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000015"
+      },
+      {
+        "amount": 5,
+        "reason": "machine-verified deterministic coverage",
+        "ref": "C-000016"
+      },
+      {
+        "amount": 10,
+        "reason": "matched support review on accepted finding (informational)",
         "ref": "F-000001"
       }
     ]

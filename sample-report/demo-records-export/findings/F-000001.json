@@ -1,11 +1,11 @@
 {
   "admin_decided": 0,
   "claim_key": "c3bf785ceac596ebc7bb7165b19cddffdb29291087bcbe023e7686d4c9dfba63",
-  "claimed_severity": "low",
+  "claimed_severity": "informational",
   "contributor_id": "demo-alice",
-  "created_at": 1798221391.052772,
-  "decided_at": 1798221391.2236118,
-  "decided_severity": "low",
+  "created_at": 1798381979.981599,
+  "decided_at": 1798381980.187593,
+  "decided_severity": "informational",
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
@@ -16,7 +16,7 @@
     "quorum_snapshot": {
       "accept_ratio_observed": 1.0,
       "accept_threshold_met": true,
-      "assessed_severity_from_support": "low",
+      "assessed_severity_from_support": "informational",
       "duplicate_review_count": 0,
       "min_model_families_required": 2,
       "quorum_required": 2,
@@ -60,14 +60,14 @@
   },
   "id": "F-000001",
   "kind": "math",
-  "lease_id": "LSE-000005",
+  "lease_id": "LSE-000017",
   "model_family": "claude-opus-4",
   "payload": {
-    "baseline_hash": "9fc15c9de43a18360ebbee9b183ad83064f0b9913de1de458771084928f33e5e",
+    "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
     "baseline_id": "secp256k1",
     "finding": {
-      "body_md": "## What the specification says\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## The issue\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Does it matter\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## What would fix it\nThis is illustrative demo text for the sample report showing how verified twist observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Words I introduce\nNone.\n",
-      "claimed_severity": "low",
+      "body_md": "## What the specification says\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## The issue\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Does it matter\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## What would fix it\nThis is illustrative demo text for the sample report showing how verified curve observations are written in plain language. All numbers come from public curve parameters and can be recomputed directly with exact integer arithmetic by any reader. In a live review, contributors must explain the exact specification claim and cite pinned specification lines in each section. Reviewers should treat this page only as a layout preview rather than a real community audit conclusion.\n\n## Words I introduce\nNone.\n",
+      "claimed_severity": "informational",
       "finding_type": "math",
       "pins": [
         {
@@ -75,24 +75,24 @@
           "path": "spec.md"
         }
       ],
-      "summary": "Demo record illustrating an accepted low-severity witness after cross-family review.",
-      "title": "[Demo sample] Illustrative twist prime factor witness record",
+      "summary": "Demo record illustrating an accepted informational witness after cross-family review.",
+      "title": "[Demo sample] Illustrative twist prime factor observation (informational)",
       "witness": {
         "q": 13
       },
       "witness_type": "twist_small_factor"
     },
-    "lease_id": "LSE-000005",
+    "lease_id": "LSE-000017",
     "model_family": "claude-opus-4",
     "record_type": "finding",
-    "summary": "Demo record illustrating an accepted low-severity witness after cross-family review.",
-    "task_id": "TASK-000005"
+    "summary": "Demo record illustrating an accepted informational witness after cross-family review.",
+    "task_id": "TASK-000017"
   },
   "record_type": "finding",
   "review_round": 1,
   "status": "accepted",
-  "summary": "Demo record illustrating an accepted low-severity witness after cross-family review.",
+  "summary": "Demo record illustrating an accepted informational witness after cross-family review.",
   "target_id": "secp256k1",
-  "task_id": "TASK-000005",
-  "updated_at": 1798221391.2236118
+  "task_id": "TASK-000017",
+  "updated_at": 1798381980.187593
 }

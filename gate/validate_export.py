@@ -63,7 +63,7 @@ def validate_exported_records(root, records_dir):
             if fobj.get("witness_type") and rec.get("status") in ("accepted", "rescoped", "quorum_pending_badge"):
                 gt_path = os.path.join(bdir, "ground_truth.json")
                 ground = json.load(open(gt_path)) if os.path.isfile(gt_path) else {}
-                wok, werrs, _, _ = verify_witness(fobj["witness_type"], fobj.get("witness") or {}, pub, ground, policy)
+                wok, werrs, _, _ = verify_witness(fobj["witness_type"], dict(fobj.get("witness") or {}, _pins=fobj.get("pins") or []), pub, ground, policy, baseline_dir=bdir, manifest=manifest)
                 if not wok:
                     errors.append(f"{fn}: witness failed re-verification: {werrs[:2]}")
             checked_findings += 1

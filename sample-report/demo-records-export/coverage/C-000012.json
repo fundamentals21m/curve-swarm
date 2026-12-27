@@ -1,0 +1,73 @@
+{
+  "admin_decided": 0,
+  "claim_key": "8baaa6703be6de9b8b4d7f3f869bf8f7095d2c94b9375fc5ad191db256496f2a",
+  "claimed_severity": null,
+  "contributor_id": "demo-bob",
+  "created_at": 1798381976.788714,
+  "decided_at": 1798381976.788714,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "openai",
+  "gate": {
+    "claim_key": "8baaa6703be6de9b8b4d7f3f869bf8f7095d2c94b9375fc5ad191db256496f2a",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "all_upstream_certificates_valid_and_bound_to_targets": true,
+      "failing_cert_files": [],
+      "upstream_certificates_checked": 5
+    },
+    "witness_verified": true
+  },
+  "id": "C-000012",
+  "kind": "verify_upstream_certs",
+  "lease_id": "LSE-000012",
+  "model_family": "gpt-5",
+  "payload": {
+    "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+    "baseline_id": "bk511",
+    "kind": "verify_upstream_certs",
+    "lease_id": "LSE-000012",
+    "model_family": "gpt-5",
+    "record_type": "coverage",
+    "result": {
+      "certificates": [
+        {
+          "file": "certs/upstream_bk511_p.json",
+          "prime": "6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824436577947",
+          "valid": true
+        },
+        {
+          "file": "certs/upstream_bk511_n.json",
+          "prime": "6703903964971298549787012499102923063739682910296196688861780721860882015036705898662070759515341366652457836131634545758633041609877100314167580129324137",
+          "valid": true
+        },
+        {
+          "file": "certs/upstream_bk511_twist_q.json",
+          "prime": "2234634654990432849929004166367641021246560970098732229620593573953627338345613692713267846217187353679191340684950501698373613734023156544088689581277253",
+          "valid": true
+        },
+        {
+          "file": "certs/upstream_bk511_nm1_f37.json",
+          "prime": "5884780700394733652945328195658870697",
+          "valid": true
+        },
+        {
+          "file": "certs/upstream_bk511_nm1_f82.json",
+          "prime": "2351347696777653821414374726748581307831974357408568509450034256312608763577896599",
+          "valid": true
+        }
+      ]
+    },
+    "summary": "Independently verified 5 upstream ECPP primality certificates via PARI primecertisvalid",
+    "task_id": "TASK-000012"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Independently verified 5 upstream ECPP primality certificates via PARI primecertisvalid",
+  "target_id": "bk511",
+  "task_id": "TASK-000012",
+  "updated_at": 1798381976.788714
+}

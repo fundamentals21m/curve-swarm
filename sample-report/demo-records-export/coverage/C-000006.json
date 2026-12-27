@@ -1,0 +1,97 @@
+{
+  "admin_decided": 0,
+  "claim_key": "aabb7c3b3454ccdb39392e6b64f5d7c71083fc64c84fe49ec65e3aa26a653a7c",
+  "claimed_severity": null,
+  "contributor_id": "demo-alice",
+  "created_at": 1798381973.865642,
+  "decided_at": 1798381973.865642,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "anthropic",
+  "gate": {
+    "claim_key": "aabb7c3b3454ccdb39392e6b64f5d7c71083fc64c84fe49ec65e3aa26a653a7c",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "claims_verified_against_gate": 12,
+      "mismatch_count": 0,
+      "spec_claim_mismatches": [],
+      "spec_discrepancy_detected": false
+    },
+    "witness_verified": true
+  },
+  "id": "C-000006",
+  "kind": "spec_claim_check",
+  "lease_id": "LSE-000006",
+  "model_family": "claude-opus-4",
+  "payload": {
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
+    "baseline_id": "bk383",
+    "kind": "spec_claim_check",
+    "lease_id": "LSE-000006",
+    "model_family": "claude-opus-4",
+    "record_type": "coverage",
+    "result": {
+      "results": [
+        {
+          "id": "fold_bits",
+          "value": 22
+        },
+        {
+          "id": "rho_aut",
+          "value": 190.533267
+        },
+        {
+          "id": "twist_rho",
+          "value": 189.740786
+        },
+        {
+          "id": "c_param",
+          "value": 1694677
+        },
+        {
+          "id": "b_param",
+          "value": 14
+        },
+        {
+          "id": "gx_param",
+          "value": 3
+        },
+        {
+          "id": "n_lt_p",
+          "value": true
+        },
+        {
+          "id": "gy_even",
+          "value": true
+        },
+        {
+          "id": "b_non_res",
+          "value": true
+        },
+        {
+          "id": "p_mod_12",
+          "value": 7
+        },
+        {
+          "id": "twist_3q",
+          "value": true
+        },
+        {
+          "id": "emb_exact_ratio",
+          "value": 10
+        }
+      ]
+    },
+    "summary": "Independently computed 12 typed numeric specification claims for bk383",
+    "task_id": "TASK-000006"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Independently computed 12 typed numeric specification claims for bk383",
+  "target_id": "bk383",
+  "task_id": "TASK-000006",
+  "updated_at": 1798381973.865642
+}

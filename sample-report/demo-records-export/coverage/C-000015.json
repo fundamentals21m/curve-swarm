@@ -1,0 +1,73 @@
+{
+  "admin_decided": 0,
+  "claim_key": "3c5cd5a31ce5764f5a9db686e7c0cd124dceb581af08c8647de6385c151f4068",
+  "claimed_severity": null,
+  "contributor_id": "demo-carol",
+  "created_at": 1798381979.414498,
+  "decided_at": 1798381979.414498,
+  "decided_severity": null,
+  "dedup_of": null,
+  "family_group": "google",
+  "gate": {
+    "claim_key": "3c5cd5a31ce5764f5a9db686e7c0cd124dceb581af08c8647de6385c151f4068",
+    "errors": [],
+    "is_coverage": true,
+    "pass": true,
+    "recomputed": {
+      "claims_verified_against_gate": 6,
+      "mismatch_count": 0,
+      "spec_claim_mismatches": [],
+      "spec_discrepancy_detected": false
+    },
+    "witness_verified": true
+  },
+  "id": "C-000015",
+  "kind": "spec_claim_check",
+  "lease_id": "LSE-000015",
+  "model_family": "gemini-3",
+  "payload": {
+    "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
+    "baseline_id": "secp256k1",
+    "kind": "spec_claim_check",
+    "lease_id": "LSE-000015",
+    "model_family": "gemini-3",
+    "record_type": "coverage",
+    "result": {
+      "results": [
+        {
+          "id": "sk_c",
+          "value": 977
+        },
+        {
+          "id": "sk_b",
+          "value": 7
+        },
+        {
+          "id": "sk_rho",
+          "value": 127.033267
+        },
+        {
+          "id": "sk_trho",
+          "value": 108.666337
+        },
+        {
+          "id": "sk_fold",
+          "value": 33
+        },
+        {
+          "id": "sk_tw_not_3q",
+          "value": false
+        }
+      ]
+    },
+    "summary": "Independently computed 6 typed numeric specification claims for secp256k1",
+    "task_id": "TASK-000015"
+  },
+  "record_type": "coverage",
+  "review_round": 1,
+  "status": "verified",
+  "summary": "Independently computed 6 typed numeric specification claims for secp256k1",
+  "target_id": "secp256k1",
+  "task_id": "TASK-000015",
+  "updated_at": 1798381979.414498
+}

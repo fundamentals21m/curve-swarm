@@ -1,0 +1,25 @@
+{
+  "completed_slots": 1,
+  "created_at": 1798381975.537183,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000012",
+  "kind": "verify_upstream_certs",
+  "payload": {
+    "files": [
+      "certs/upstream_bk511_p.json",
+      "certs/upstream_bk511_n.json",
+      "certs/upstream_bk511_twist_q.json",
+      "certs/upstream_bk511_nm1_f37.json",
+      "certs/upstream_bk511_nm1_f82.json"
+    ]
+  },
+  "priority": 90,
+  "record_type": "coverage",
+  "scope": "Scope [demo] [bk511] Independently verify upstream PARI ECPP certificates against pinned curve targets",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk511",
+  "title": "[demo] [bk511] Independently verify upstream PARI ECPP certificates against pinned curve targets"
+}

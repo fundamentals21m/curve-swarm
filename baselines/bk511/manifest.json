@@ -1,14 +1,51 @@
 {
-  "baseline_hash": "25ae2c5476d5a926bbc8418227f668a79a4155d4161d7a75f6fcd3c65cb92fc3",
+  "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
+  "baseline_hash_algorithm": "sha256_of_sorted_worker_visible_sha256_map",
   "baseline_id": "bk511",
   "created_utc": "2026-12-25T16:53:25Z",
   "files": {
+    "bip-bk-schnorr.md": {
+      "sha256": "d83c82d76af4ed1bacbb45a70a3fc6417de1b1811cdb5bef2085eeda6fbb22f6",
+      "worker_visible": true
+    },
     "certs/n_ecpp.json": {
       "sha256": "7fc6a52bbae78e2a83407c270d8b252ab6450e8f9ab7269c828026346f96f891",
       "worker_visible": true
     },
+    "certs/upstream_bk511_n.json": {
+      "sha256": "e0e2d3dba8b4e15e3135a426d3ee7689e6aa35627f1cfd559840bc6c0d5b829f",
+      "worker_visible": true
+    },
+    "certs/upstream_bk511_nm1_f37.json": {
+      "sha256": "1f95400377bed784899d5b3cda00afa7be6c1a92f813ce85e5f592200f11d140",
+      "worker_visible": true
+    },
+    "certs/upstream_bk511_nm1_f82.json": {
+      "sha256": "3d77ba61075d359f626aa3be96c1fd45224486657592b070a2c8bfaa51f6bcc6",
+      "worker_visible": true
+    },
+    "certs/upstream_bk511_p.json": {
+      "sha256": "fcd0aed02f476b1ffa876c8133b6f5ee22bb1aff4823c593e886fe60bd6b9138",
+      "worker_visible": true
+    },
+    "certs/upstream_bk511_twist_q.json": {
+      "sha256": "44e812c6c0882e60c62389f876e161ce3fa0886a0a5e9239616d29e44d1e5288",
+      "worker_visible": true
+    },
+    "certs/upstream_index.json": {
+      "sha256": "49938f4e57e15103df93ec0d5eb3582f1f7141f5f8937604d06dfe106c6e65c8",
+      "worker_visible": true
+    },
+    "curves-spec.md": {
+      "sha256": "3d06958e6a50b1892de61d717da9c1207dbd0733c6b2f2cff59143523b6f20ed",
+      "worker_visible": true
+    },
     "design_rationale.md": {
       "sha256": "8dbe8c89206b9b4581b33f41b3cf8993f10c9f5502a0ef4f38af46e9a68b35a5",
+      "worker_visible": true
+    },
+    "known_factors.json": {
+      "sha256": "62b3836da3efbeaec3eaf206d536034c1a069ea3893ff966bcbdc6395a97c750",
       "worker_visible": true
     },
     "public.json": {
@@ -20,7 +57,11 @@
       "worker_visible": true
     },
     "task_seeds.json": {
-      "sha256": "7bf25a3ea1e623d86465945235e6dcd36a4ad4ac6ba07e5b7046df6533cf77f4",
+      "sha256": "4ddf64b3e7ed8423cc27bd2c7a9ab18e537d671f13e15031c7206e26e33eaa3e",
+      "worker_visible": true
+    },
+    "test-vectors.csv": {
+      "sha256": "1b2fd7c4ad9d25bb2d551e5f0958a5b06496feaa6999016ed6f84a1694293e47",
       "worker_visible": true
     }
   },

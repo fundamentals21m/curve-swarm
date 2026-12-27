@@ -5,13 +5,43 @@
       "public_announce": true,
       "is_canary_hidden": false,
       "by_kind": {
-        "params_check": {
+        "glv_check": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "generator_rule": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "point_encoding_vectors": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "schnorr_vectors": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "verify_upstream_certs": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "spec_claim_check": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "embedding_degree": {
           "open_tasks": 0,
           "slots_total": 1,
           "slots_completed": 1
         }
       },
-      "machine_verified_coverage_records": 1,
+      "machine_verified_coverage_records": 7,
       "self_reported_coverage_records": 0
     },
     "bk511": {
@@ -19,13 +49,43 @@
       "public_announce": true,
       "is_canary_hidden": false,
       "by_kind": {
-        "rho": {
+        "glv_check": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "generator_rule": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "point_encoding_vectors": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "schnorr_vectors": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "verify_upstream_certs": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "spec_claim_check": {
+          "open_tasks": 0,
+          "slots_total": 1,
+          "slots_completed": 1
+        },
+        "embedding_degree": {
           "open_tasks": 0,
           "slots_total": 1,
           "slots_completed": 1
         }
       },
-      "machine_verified_coverage_records": 1,
+      "machine_verified_coverage_records": 7,
       "self_reported_coverage_records": 0
     },
     "p521": {
@@ -41,14 +101,14 @@
       "public_announce": true,
       "is_canary_hidden": false,
       "by_kind": {
-        "params_check": {
+        "spec_claim_check": {
           "open_tasks": 0,
           "slots_total": 1,
           "slots_completed": 1
         },
-        "point_vectors": {
-          "open_tasks": 1,
-          "slots_total": 2,
+        "selection_rule_range": {
+          "open_tasks": 0,
+          "slots_total": 1,
           "slots_completed": 1
         },
         "factorization": {
@@ -61,5 +121,187 @@
       "self_reported_coverage_records": 0
     }
   },
-  "known_factor_counts": {}
+  "known_factor_counts": {},
+  "twist_exposure": [
+    {
+      "target_id": "bk383",
+      "class_label": "main group order",
+      "order_bits": 383,
+      "factors_removed_count": 0,
+      "sample_factors": "none",
+      "residual_bits": 383,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk383",
+      "class_label": "other sextic twist order",
+      "order_bits": 383,
+      "factors_removed_count": 5,
+      "sample_factors": "2, 3, 5, 7, 31",
+      "residual_bits": 368,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk383",
+      "class_label": "other sextic twist order",
+      "order_bits": 383,
+      "factors_removed_count": 6,
+      "sample_factors": "3, 19, 97, 1723, 3907, +1 more",
+      "residual_bits": 322,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk383",
+      "class_label": "other sextic twist order",
+      "order_bits": 384,
+      "factors_removed_count": 1,
+      "sample_factors": "79",
+      "residual_bits": 377,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk383",
+      "class_label": "other sextic twist order",
+      "order_bits": 384,
+      "factors_removed_count": 3,
+      "sample_factors": "2, 7, 73",
+      "residual_bits": 367,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk383",
+      "class_label": "quadratic twist order",
+      "order_bits": 384,
+      "factors_removed_count": 1,
+      "sample_factors": "3",
+      "residual_bits": 382,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk511",
+      "class_label": "other sextic twist order",
+      "order_bits": 511,
+      "factors_removed_count": 5,
+      "sample_factors": "3, 7, 19, 37, 1213",
+      "residual_bits": 481,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk511",
+      "class_label": "other sextic twist order",
+      "order_bits": 511,
+      "factors_removed_count": 5,
+      "sample_factors": "2, 7, 43, 2113, 31723",
+      "residual_bits": 472,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk511",
+      "class_label": "main group order",
+      "order_bits": 511,
+      "factors_removed_count": 0,
+      "sample_factors": "none",
+      "residual_bits": 511,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk511",
+      "class_label": "quadratic twist order",
+      "order_bits": 512,
+      "factors_removed_count": 1,
+      "sample_factors": "3",
+      "residual_bits": 510,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk511",
+      "class_label": "other sextic twist order",
+      "order_bits": 512,
+      "factors_removed_count": 2,
+      "sample_factors": "2, 3",
+      "residual_bits": 508,
+      "fully_factored": false
+    },
+    {
+      "target_id": "bk511",
+      "class_label": "other sextic twist order",
+      "order_bits": 512,
+      "factors_removed_count": 1,
+      "sample_factors": "97729",
+      "residual_bits": 495,
+      "fully_factored": false
+    },
+    {
+      "target_id": "p521",
+      "class_label": "main group order",
+      "order_bits": 521,
+      "factors_removed_count": 0,
+      "sample_factors": "none",
+      "residual_bits": 521,
+      "fully_factored": false
+    },
+    {
+      "target_id": "p521",
+      "class_label": "quadratic twist order",
+      "order_bits": 522,
+      "factors_removed_count": 2,
+      "sample_factors": "5, 7",
+      "residual_bits": 516,
+      "fully_factored": false
+    },
+    {
+      "target_id": "secp256k1",
+      "class_label": "other sextic twist order",
+      "order_bits": 256,
+      "factors_removed_count": 2,
+      "sample_factors": "2, 3",
+      "residual_bits": 253,
+      "fully_factored": false
+    },
+    {
+      "target_id": "secp256k1",
+      "class_label": "main group order",
+      "order_bits": 256,
+      "factors_removed_count": 0,
+      "sample_factors": "none",
+      "residual_bits": 256,
+      "fully_factored": false
+    },
+    {
+      "target_id": "secp256k1",
+      "class_label": "other sextic twist order",
+      "order_bits": 256,
+      "factors_removed_count": 0,
+      "sample_factors": "none",
+      "residual_bits": 256,
+      "fully_factored": false
+    },
+    {
+      "target_id": "secp256k1",
+      "class_label": "other sextic twist order",
+      "order_bits": 257,
+      "factors_removed_count": 3,
+      "sample_factors": "3, 199, 18979",
+      "residual_bits": 233,
+      "fully_factored": false
+    },
+    {
+      "target_id": "secp256k1",
+      "class_label": "quadratic twist order",
+      "order_bits": 257,
+      "factors_removed_count": 4,
+      "sample_factors": "3, 13, 3319, 22639",
+      "residual_bits": 220,
+      "fully_factored": false
+    },
+    {
+      "target_id": "secp256k1",
+      "class_label": "other sextic twist order",
+      "order_bits": 257,
+      "factors_removed_count": 3,
+      "sample_factors": "2, 7, 10903",
+      "residual_bits": 235,
+      "fully_factored": false
+    }
+  ]
 }

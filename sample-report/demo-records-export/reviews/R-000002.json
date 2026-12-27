@@ -1,5 +1,5 @@
 {
-  "created_at": 1798221391.145559,
+  "created_at": 1798381980.12036,
   "duplicate_of": null,
   "family_group": "google",
   "gate_json": "{\"errors\":[],\"reproduced_math_witness\":true,\"witness_type\":\"twist_small_factor\"}",
@@ -9,7 +9,7 @@
   "rationale": "Demo review: independently verified that the stated prime divides the quadratic twist order and has exact prime order on the twist curve.",
   "review_round": 1,
   "reviewer_contributor_id": "demo-carol",
-  "severity_assessment": "low",
+  "severity_assessment": "informational",
   "submission_id": "F-000001",
   "verdict": "valid"
 }

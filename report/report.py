@@ -27,6 +27,8 @@ if __package__ in (None, ""):
 from server import db as dbmod
 from server import engine as E
 from server.points import compute_points, SEV_ORDER
+from gate import mathlib as m
+import math as _math
 from report.pngcard import make_og_card
 
 STATUS_LABELS = {
@@ -51,6 +53,71 @@ def esc(s):
 
 def sev_label_for(s):
     return s.get("decided_severity") or s.get("claimed_severity") or "informational"
+
+
+
+def build_twist_exposure_rows(store, visible_bids, db_known_factors):
+    """Compute known-factor reductions and open residual bit sizes per group-order/twist class.
+
+    Purely describes integer factorization progress on group orders for invalid-curve context. Never a curve score.
+    """
+    db_map = {}
+    for row in db_known_factors:
+        try:
+            tn = int(str(row["target_n"]))
+            f = int(str(row["factor"]))
+            db_map.setdefault(tn, set()).add(f)
+        except Exception:
+            continue
+    out_rows = []
+    for bid in visible_bids:
+        try:
+            b = store.get(bid)
+            pub = b["pub"]
+            p, a, b_c, n = m.to_int(pub["p"]), m.to_int(pub["a"]), m.to_int(pub["b"]), m.to_int(pub["n"])
+            pre_set = set()
+            kfp = os.path.join(b["dir"], "known_factors.json")
+            if os.path.isfile(kfp):
+                kfm = json.load(open(kfp, "r", encoding="utf-8"))
+                for vals in kfm.values():
+                    for v in vals:
+                        try:
+                            pre_set.add(int(v))
+                        except Exception:
+                            pass
+            nt_q = 2 * p + 2 - n
+            if a == 0 and p % 3 == 1:
+                orders = sorted(set(m.cornacchia_j0_orders(p)))
+            else:
+                orders = sorted(set([n, nt_q]))
+            small_primes = m.primes_up_to(100000)
+            for N in orders:
+                label = "main group order" if N == n else ("quadratic twist order" if N == nt_q else "other sextic twist order")
+                rem = N
+                removed = set()
+                for q in small_primes:
+                    while rem % q == 0:
+                        rem //= q
+                        removed.add(q)
+                cand_f = set(pre_set) | set(db_map.get(N, set())) | set(db_map.get(rem, set()))
+                for f in sorted(cand_f):
+                    if f > 1 and rem % f == 0:
+                        # Only divide proven primes (DB & preloaded are proven; double check small via is_probable_prime):
+                        if f < 100000 or m.is_probable_prime(f):
+                            while rem % f == 0:
+                                rem //= f
+                                removed.add(f)
+                f_sorted = sorted(removed)
+                sample_f = [str(x) for x in f_sorted[:5]]
+                f_display = ", ".join(sample_f) + (f", +{len(f_sorted)-5} more" if len(f_sorted) > 5 else "") if sample_f else "none"
+                out_rows.append({
+                    "target_id": bid, "class_label": label, "order_bits": N.bit_length(),
+                    "factors_removed_count": len(f_sorted), "sample_factors": f_display,
+                    "residual_bits": (rem.bit_length() if rem > 1 else 0), "fully_factored": rem == 1,
+                })
+        except Exception:
+            continue
+    return out_rows
 
 
 def build_snapshot(db_path, root, mode="public-live"):
@@ -189,6 +256,7 @@ def build_snapshot(db_path, root, mode="public-live"):
             })
 
     known_factor_counts = Counter(kf["target_n"] for kf in known_factors)
+    twist_exposure = build_twist_exposure_rows(store, visible_bids, known_factors)
 
     return {
         "generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -219,6 +287,7 @@ def build_snapshot(db_path, root, mode="public-live"):
         "points": points,
         "canary_stats": canary_stats,
         "known_factor_counts": {k: v for k, v in known_factor_counts.items()},
+        "twist_exposure": twist_exposure,
         "tasks_count": len(tasks),
     }
 
@@ -443,8 +512,16 @@ def generate_reports(db_path, root, out_dir, mode="public-live", base_url="", wr
     for c in sorted(snap["coverage"], key=lambda x: -x["created_at"])[:500]:
         cov_rows.append(f"<tr><td>{esc(c['id'])}</td><td><code>{esc(c['target_id'])}</code></td><td>{esc(c['kind'])}</td><td>{esc(STATUS_LABELS.get(c['status'], c['status']))}</td><td>{esc(c['summary'])}</td></tr>")
     open_factor_rows = "".join(f"<tr><td><code>{esc(k)}</code></td><td>{cnt}</td></tr>" for k, cnt in sorted(snap["known_factor_counts"].items(), key=lambda kv: -kv[1])[:30]) or "<tr><td colspan='2' class='muted'>No novel factors recorded.</td></tr>"
+    te_rows = []
+    for r in snap.get("twist_exposure", []):
+        fstat = "fully factored (residual 1)" if r["fully_factored"] else f"{r['residual_bits']} bits residual"
+        te_rows.append(f"<tr><td><code>{esc(r['target_id'])}</code></td><td>{esc(r['class_label'])}</td><td>{r['order_bits']}</td><td>{r['factors_removed_count']} ({esc(r['sample_factors'])})</td><td>{esc(fstat)}</td></tr>")
+    te_html = "<table><thead><tr><th>Target</th><th>Group-order class</th><th>Order bits</th><th>Known prime factors removed</th><th>Unfactored residual</th></tr></thead><tbody>" + "".join(te_rows) + "</tbody></table>"
     cov_body = f"""
 <p><a href="index.html">← Back to overview</a></p>
+<h2 id="twist-exposure">Twist and group-order factorization bounds (invalid-curve subgroup context, not assurance)</h2>
+<p class="small">Integer factorization state of curve group orders using known small factors plus preloaded and server-recorded prime factors. These affect invalid-curve / unvalidated-point subgroup exposure only (for example the non-main sextic twists the specification warns about) and never measure main-group ECDLP strength. They are not a curve safety rating.</p>
+{te_html}
 <h2>Coverage ledger ({len(snap['coverage'])} records)</h2>
 <p class="small">Machine-verified records had their math independently recomputed by the server gate. Self-reported records had structure and pins checked, and count as community-reviewed only after review or maintainer acceptance.</p>
 <table><thead><tr><th>ID</th><th>Target</th><th>Kind</th><th>Status</th><th>Summary</th></tr></thead><tbody>{''.join(cov_rows)}</tbody></table>
@@ -493,7 +570,7 @@ def generate_reports(db_path, root, out_dir, mode="public-live", base_url="", wr
     # JSON feeds:
     pub_snap = dict(snap)
     open(os.path.join(out_dir, "status.json"), "w").write(json.dumps({"summary": snap["summary"], "generated_utc": snap["generated_utc"], "mode": mode, "policy_version": snap["policy_version"], "intake_open": snap["intake_open"]}, indent=2))
-    open(os.path.join(out_dir, "coverage.json"), "w").write(json.dumps({"coverage_matrix": snap["coverage_matrix"], "known_factor_counts": snap["known_factor_counts"]}, indent=2))
+    open(os.path.join(out_dir, "coverage.json"), "w").write(json.dumps({"coverage_matrix": snap["coverage_matrix"], "known_factor_counts": snap["known_factor_counts"], "twist_exposure": snap.get("twist_exposure", [])}, indent=2))
     open(os.path.join(out_dir, "leaderboard.json"), "w").write(json.dumps(snap["points"], indent=2))
     open(os.path.join(out_dir, "findings.json"), "w").write(json.dumps({gname: [f["id"] for f in fl] for gname, fl in snap["groups"].items()}, indent=2))
 

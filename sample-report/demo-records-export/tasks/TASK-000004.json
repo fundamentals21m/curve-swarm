@@ -1,20 +1,30 @@
 {
   "completed_slots": 1,
-  "created_at": 1798221390.27357,
+  "created_at": 1798381971.512002,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000004",
-  "kind": "point_vectors",
+  "kind": "schnorr_vectors",
   "payload": {
-    "include_edge_cases": true,
-    "min_vectors": 24
+    "L": 48,
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "name": "BK383"
   },
-  "priority": 70,
+  "priority": 90,
   "record_type": "coverage",
-  "scope": "Scope [demo] secp256k1 scalar vector cross-check",
-  "skill_track": "hybrid",
-  "slots": 2,
-  "status": "open",
-  "target_id": "secp256k1",
-  "title": "[demo] secp256k1 scalar vector cross-check"
+  "scope": "Scope [demo] [bk383] Independently verify BK Schnorr published test vectors rows 0..7 (pure Python spec math)",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk383",
+  "title": "[demo] [bk383] Independently verify BK Schnorr published test vectors rows 0..7 (pure Python spec math)"
 }

@@ -19,8 +19,11 @@ def tokrow(t):
     c.close()
     return r
 
-E.seed_tasks_from_baselines(dbp, root, baseline_ids=["secp256k1"], policy=pol, max_per_kind_override={"params_check": 1})
-lse = E.claim_lease(dbp, pol, tokrow(t1), {"kind": "params_check"}, store)
+c = dbmod.connect(dbp); c.execute("BEGIN IMMEDIATE")
+tid_p = E.create_task_tx(c, "secp256k1", "params_check", "Smoke params task", "Scope params", 95, 1, "deterministic", "coverage", {})
+tid_g = E.create_task_tx(c, "secp256k1", "group_order", "Smoke group order task", "Scope order", 90, 1, "deterministic", "coverage", {})
+c.execute("COMMIT"); c.close()
+lse = E.claim_lease(dbp, pol, tokrow(t1), {"task_id": tid_p}, store)
 bp = store.public_baseline_info("secp256k1")["parameters"]
 r = E.submit_bundle(dbp, pol, store, tokrow(t1), {
     "lease_id": lse["lease"]["id"], "record_type": "coverage", "kind": "params_check",
@@ -30,7 +33,7 @@ r = E.submit_bundle(dbp, pol, store, tokrow(t1), {
 assert r["status"] == "verified", r
 print("PASS params_check verified")
 
-lse2 = E.claim_lease(dbp, pol, tokrow(t1), {"kind": "group_order"}, store)
+lse2 = E.claim_lease(dbp, pol, tokrow(t1), {"task_id": tid_g}, store)
 rb = E.submit_bundle(dbp, pol, store, tokrow(t1), {
     "lease_id": lse2["lease"]["id"], "record_type": "coverage", "kind": "group_order",
     "summary": "bad order test", "result": {"order": str(int(bp["n"], 16) - 1)},
@@ -56,7 +59,7 @@ tid_c = E.create_task_tx(c, "secp256k1", "factorization", "Factor twist of secp2
 c.execute("COMMIT"); c.close()
 lseF = E.claim_lease(dbp, pol, tokrow(t1), {"task_id": tid_c}, store)
 finding = {
-    "finding_type": "math", "claimed_severity": "medium",
+    "finding_type": "math", "claimed_severity": "informational",
     "title": "Smoke test twist prime factor witness",
     "summary": "Verifies witness pipeline on public twist factor 13.",
     "body_md": body_md, "pins": [{"path": "spec.md", "lines": "1-5"}],
@@ -71,17 +74,17 @@ assert E.claim_lease(dbp, pol, tokrow(t1), {"lease_type": "review", "submission_
 
 lse_r1 = E.claim_lease(dbp, pol, tokrow(t2), {"lease_type": "review", "submission_id": fid}, store)
 rr1 = E.submit_review(dbp, pol, store, tokrow(t2), {
-    "submission_id": fid, "lease_id": lse_r1["lease"]["id"], "verdict": "valid", "severity_assessment": "medium",
+    "submission_id": fid, "lease_id": lse_r1["lease"]["id"], "verdict": "valid", "severity_assessment": "informational",
     "rationale": "Independently checked that 13 divides the quadratic twist order and verified a point of exact order 13 on the twist curve."})
 assert rr1["status"] == "review_open"
 
 t3 = E.mint_token(dbp, pol, "carol", "gemini-3", tier="T1")
 lse_r2 = E.claim_lease(dbp, pol, tokrow(t3), {"lease_type": "review", "submission_id": fid}, store)
 rr2 = E.submit_review(dbp, pol, store, tokrow(t3), {
-    "submission_id": fid, "lease_id": lse_r2["lease"]["id"], "verdict": "valid", "severity_assessment": "medium",
+    "submission_id": fid, "lease_id": lse_r2["lease"]["id"], "verdict": "valid", "severity_assessment": "informational",
     "rationale": "Confirmed using a separate PARI script that the reported prime divides 2p+2-n and that q times witness point is infinity while Q is non-identity."})
-assert rr2["status"] == "accepted"
-print("PASS two-model-family quorum accepts medium finding")
+assert rr2["status"] == "accepted", rr2
+print("PASS two-model-family quorum accepts informational finding")
 
 # Second distinct witness on secp256k1 twist (prime factor 3319) for high quorum/badge test:
 q_high = 3319

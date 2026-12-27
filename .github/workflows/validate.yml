@@ -23,6 +23,8 @@ jobs:
           python3 -m gate.gate --selftest
       - name: Unit gate tests (verifiers, witnesses, injection resistance, plain writing, pins)
         run: python3 tests/test_gate.py
+      - name: Curve property gate tests (GLV, encodings, Schnorr CSV parity, upstream certs, twist rho, preloaded novelty)
+        run: python3 tests/test_new_properties.py
       - name: Self-serve GitHub device-flow auth and onboarding tests (mock GitHub server, offline)
         run: python3 tests/test_device_flow.py
       - name: Verify README pinned protocol SHA-256 matches AGENT_PROMPT.md

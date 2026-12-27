@@ -1,258 +1,695 @@
 [
   {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "params_check",
-    "payload": {},
+    "kind": "glv_check",
+    "payload": {
+      "glv": {
+        "a1": 3838267696835419015597418257785654886219720228097397198549,
+        "a2": 1022256794419371315182272546400754716292832048409927539541,
+        "b1": -1022256794419371315182272546400754716292832048409927539541,
+        "b2": 4860524491254790330779690804186409602512552276507324738090,
+        "g1": 61020013437889816070638770326531095324888060852553911444430804307430827941309086163168130838758734616124933075461359,
+        "g2": 12833619796521322076484565801935848887279322917081662643900894517046077888519689981154246846702352123834668487125672,
+        "shift": 576
+      },
+      "ks": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "5",
+        "17",
+        "1000",
+        "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522089",
+        "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522090",
+        "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522091",
+        "91159885636650869000010030771815899981473126742485055872328818212544090727026",
+        "53192397436094532630209411224025874009512825447239612515324910637896781180876",
+        "64433235248779748730447767609072984911661945706507510645054096740024265411853",
+        "101715400772028146876287231057110981462554040546082962100666114238710699615394",
+        "3426584426354072430887415659768875580500058496270579348707119974369859803064",
+        "32248792383443912471270784907154055291117139291936221969621968820930211467843",
+        "35146401368095677314063248468248913802188890916755496132536072905091252086151",
+        "30253368342004361553282244077981856289764772978790122132961372425435505103544",
+        "102442615260336209775545375584245207130441691833875380458488993814343742509114",
+        "70906531134491950070837944022784188578158642539127414139642177979892216888713",
+        "51694775999943744958386217072620279506741128245594040967614662720685896317840",
+        "62189914679500503917533080419621394230890063485401487853911372852477647177958"
+      ]
+    },
     "priority": 95,
     "record_type": "coverage",
-    "scope": "Verify p is prime, G lies on y^2=x^3+ax+b over F_p, 4a^3+27b^2 != 0 mod p, and coefficients match pinned public.json.",
+    "scope": "Check beta^3=1 mod p, lambda^3=1 mod n, (beta*x,y)==lambda*P, basis determinant == n, basis eigenvalue congruences, and recompute k1,k2 decompositions for all payload.ks scalars with half-size bit bounds.",
     "skill_track": "deterministic",
     "slots": 2,
-    "title": "[bk383] Verify domain parameters, field primality and curve non-singularity"
+    "title": "[bk383] Verify GLV beta/lambda endomorphism and curves-spec lattice basis decomposition"
   },
   {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "group_order",
+    "kind": "generator_rule",
     "payload": {
-      "a": "0x0",
-      "b": "0xe",
-      "p": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b"
+      "rule": "smallest_positive_x_even_y"
+    },
+    "priority": 95,
+    "record_type": "coverage",
+    "scope": "Find smallest integer x >= 1 such that x^3+b is a square mod p, take the even root y, and confirm published Gx and Gy match (BIP Selection rule step 4).",
+    "skill_track": "deterministic",
+    "slots": 1,
+    "title": "[bk383] Verify published generator G equals smallest positive x lift with even y"
+  },
+  {
+    "kind": "point_encoding_vectors",
+    "payload": {
+      "L": 48,
+      "inputs": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+        "e18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9c18f9adda00",
+        "0c4f0564582bbcd83c1f14bd9f4e591936b8db82afd2c2df1fed6dc7cd8d9f8115b38df35c5be7478851978f63313e4c",
+        "66d8d7e24d2712b5ce0d5f42f8c5d64c7a1e8fa5782d9ab2546f72977ebe9f110befc11b8db83ac74d4f5e1ba63e28c3",
+        "7511d0c1f9b99d752417f68006fde2c7ef3f49f89065600ba8056ad995900fca5fa936b32893971a8149f6d7a7e65c6a",
+        "36e541d547cc1abc413680573bfe042dcae59e662826f780e699836994499deb1e50f20b2df483c908d483cb731f847c",
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+        "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+        "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+        "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e",
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242a",
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b",
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242c",
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      ]
     },
     "priority": 90,
     "record_type": "coverage",
-    "scope": "Compute #E(F_p) from p, a, b independently (Cornacchia for j=0, or SEA if PARI available) and confirm group order is prime with cofactor 1.",
+    "scope": "Apply the BIP decode_point rule (len == L, x < p, y = c^((p+1)/4), y^2 == c, parity adjust) to every payload.inputs hex string and report ok plus decoded x,y.",
     "skill_track": "deterministic",
     "slots": 2,
-    "title": "[bk383] Independently verify group order and cofactor from curve equation"
+    "title": "[bk383] Cross-check point encoding/decoding on parity, boundary, non-residue and length vectors"
   },
   {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "rho",
+    "kind": "schnorr_vectors",
     "payload": {
-      "n": "0x7ffffffffffffffffffffffffffffffffffffffffffffffe9d3c5f38208f2de0d5b2dc052a6530781d50115218da2b2b"
+      "L": 48,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "name": "BK383"
     },
-    "priority": 60,
+    "priority": 92,
     "record_type": "coverage",
-    "scope": "Compute log2 of expected rho additions from group order n under stated formula and aut value.",
+    "scope": "Implement bip-bk-schnorr tagged_hash/hash_to_scalar/sign/verify directly from pinned bip-bk-schnorr.md formulas (never execute reference.py). Compute verification result and, for rows with a secret key, reference pk and signature bytes.",
     "skill_track": "deterministic",
-    "slots": 1,
-    "title": "[bk383] Compute generic rho cost under explicit automorphism and SafeCurves conventions"
+    "slots": 2,
+    "title": "[bk383] Independently verify BK Schnorr published test vectors rows 0..7 (pure Python spec math)"
   },
   {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "factorization",
+    "kind": "schnorr_vectors",
     "payload": {
-      "target": "twist_order"
+      "L": 48,
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "name": "BK383"
+    },
+    "priority": 92,
+    "record_type": "coverage",
+    "scope": "Verify rows 8..15 of pinned test-vectors.csv for this curve including non-canonical x=p, s=n, s+n, short signature and r=0 infinity R' cases. Do not run external scripts.",
+    "skill_track": "deterministic",
+    "slots": 2,
+    "title": "[bk383] Independently verify BK Schnorr published test vectors rows 8..15 incl negative encodings and infinity R' case"
+  },
+  {
+    "kind": "verify_upstream_certs",
+    "payload": {
+      "files": [
+        "certs/upstream_bk383_p.json",
+        "certs/upstream_bk383_n.json",
+        "certs/upstream_bk383_twist_q.json"
+      ]
     },
     "priority": 88,
     "record_type": "coverage",
-    "scope": "Factor twist order n' = 2p+2-n completely into proven prime factors (use PARI factor or external ECM). Gate checks product equals twist order and every factor prime.",
-    "skill_track": "hybrid",
-    "slots": 3,
-    "title": "[bk383] Fully factor quadratic twist order into proven primes"
+    "scope": "For every file in payload.files, parse the pinned JSON certificate and run PARI primecertisvalid plus check its top integer equals the target prime (p, n, twist q, or proven factor of n-1).",
+    "skill_track": "deterministic",
+    "slots": 2,
+    "title": "[bk383] Independently verify upstream PARI ECPP certificates against pinned curve targets"
   },
   {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "partial_factorization",
+    "kind": "spec_claim_check",
     "payload": {
-      "target_n": "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522090"
+      "claims": [
+        {
+          "L_bytes": 48,
+          "claimed": 22,
+          "id": "fold_bits",
+          "kind": "fold_bits",
+          "spec_lines": "102"
+        },
+        {
+          "claimed": 190.5,
+          "id": "rho_aut",
+          "kind": "rho_log2_aut",
+          "spec_lines": "214"
+        },
+        {
+          "claimed": 189.7,
+          "factors": [
+            "3",
+            "6567001032732413202046506683357268967513289878410907777994281831436983698364994138256368397310396697635972905131791"
+          ],
+          "id": "twist_rho",
+          "kind": "twist_rho_log2",
+          "spec_lines": "215"
+        },
+        {
+          "claimed": 1694677,
+          "field": "c",
+          "id": "c_param",
+          "k_bits": 383,
+          "kind": "param_value",
+          "spec_lines": "86"
+        },
+        {
+          "claimed": 14,
+          "field": "b",
+          "id": "b_param",
+          "kind": "param_value",
+          "spec_lines": "86"
+        },
+        {
+          "claimed": 3,
+          "field": "Gx",
+          "id": "gx_param",
+          "kind": "param_value",
+          "spec_lines": "86"
+        },
+        {
+          "claimed": true,
+          "id": "n_lt_p",
+          "kind": "curve_property",
+          "prop": "n_lt_p",
+          "spec_lines": "92"
+        },
+        {
+          "claimed": true,
+          "id": "gy_even",
+          "kind": "curve_property",
+          "prop": "gy_even",
+          "spec_lines": "84"
+        },
+        {
+          "claimed": true,
+          "id": "b_non_res",
+          "kind": "curve_property",
+          "prop": "b_non_residue",
+          "spec_lines": "118"
+        },
+        {
+          "claimed": 7,
+          "id": "p_mod_12",
+          "kind": "curve_property",
+          "prop": "p_mod_12",
+          "spec_lines": "89"
+        },
+        {
+          "claimed": true,
+          "id": "twist_3q",
+          "kind": "twist_structure_3q",
+          "spec_lines": "94"
+        },
+        {
+          "claimed": 10,
+          "id": "emb_exact_ratio",
+          "kind": "embedding_exact_ratio",
+          "n_minus_1_factors": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              577,
+              1
+            ],
+            [
+              76771,
+              1
+            ],
+            [
+              19550501083,
+              1
+            ],
+            [
+              490552297037339,
+              1
+            ],
+            [
+              7950913209686677,
+              1
+            ],
+            [
+              31301356642915904699685054049,
+              1
+            ],
+            [
+              690125673629528345786750198474762501,
+              1
+            ]
+          ],
+          "spec_lines": "216"
+        }
+      ]
+    },
+    "priority": 90,
+    "record_type": "coverage",
+    "scope": "Compute each typed claim from curve integers and return {id, value} matching exact math. Gate compares against its own computation and separately flags any disagreements between BIP claimed values and computed math.",
+    "skill_track": "deterministic",
+    "slots": 2,
+    "title": "[bk383] Independently recompute published numeric security and parameter claims in spec table"
+  },
+  {
+    "kind": "embedding_degree",
+    "payload": {
+      "mode": "exact",
+      "modulus_value": "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522091",
+      "n_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          577,
+          1
+        ],
+        [
+          76771,
+          1
+        ],
+        [
+          19550501083,
+          1
+        ],
+        [
+          490552297037339,
+          1
+        ],
+        [
+          7950913209686677,
+          1
+        ],
+        [
+          31301356642915904699685054049,
+          1
+        ],
+        [
+          690125673629528345786750198474762501,
+          1
+        ]
+      ]
+    },
+    "priority": 85,
+    "record_type": "coverage",
+    "scope": "Given complete factorization pairs [q, e] of n-1 in payload, verify factors prime and product n-1, compute exact ord_n(p) in pure Python, and submit k with n_minus_1_factors.",
+    "skill_track": "deterministic",
+    "slots": 1,
+    "title": "[bk383] Independently compute exact embedding degree from proven complete factorization of n-1"
+  },
+  {
+    "kind": "spec_claim_check",
+    "payload": {
+      "claims": [
+        {
+          "b": 7,
+          "c": 314258493,
+          "claimed": true,
+          "id": "roas_p_prime",
+          "k_bits": 512,
+          "kind": "competitor_metric",
+          "metric": "p_prime",
+          "offset": 0,
+          "spec_lines": "167-171"
+        },
+        {
+          "b": 7,
+          "c": 314258493,
+          "claimed": true,
+          "id": "roas_n_prime",
+          "k_bits": 512,
+          "kind": "competitor_metric",
+          "metric": "n_prime",
+          "offset": 0,
+          "spec_lines": "167-171"
+        },
+        {
+          "b": 7,
+          "c": 314258493,
+          "claimed": true,
+          "id": "roas_cof1",
+          "k_bits": 512,
+          "kind": "competitor_metric",
+          "metric": "cofactor_one",
+          "offset": 0,
+          "spec_lines": "167-171"
+        },
+        {
+          "b": 7,
+          "c": 314258493,
+          "claimed": true,
+          "id": "roas_tw3q",
+          "k_bits": 512,
+          "kind": "competitor_metric",
+          "metric": "twist_is_3_times_prime",
+          "offset": 0,
+          "spec_lines": "167-171"
+        },
+        {
+          "b": 7,
+          "c": 314258493,
+          "claimed": 255.0,
+          "id": "roas_rho",
+          "k_bits": 512,
+          "kind": "competitor_metric",
+          "metric": "rho_log2_aut",
+          "offset": 0,
+          "spec_lines": "228"
+        },
+        {
+          "L_bytes": 64,
+          "b": 7,
+          "c": 314258493,
+          "claimed": 29,
+          "id": "roas_fold",
+          "k_bits": 512,
+          "kind": "competitor_metric",
+          "metric": "fold_bits",
+          "offset": 0,
+          "spec_lines": "171"
+        }
+      ]
     },
     "priority": 82,
     "record_type": "coverage",
-    "scope": "Find prime factors of target composite N (383 bits). Workers may use PARI factor, GMP-ECM, CADO-NFS, or pure-Python ECM. Submit prime factors whose product divides N; gate verifies primality and divisibility and credits only novel factors.",
-    "skill_track": "hybrid",
-    "slots": 6,
-    "title": "[bk383] ECM search for novel prime factors of cofactor (group order n-1 cofactor after small factor removal)"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "primality_cert",
-    "payload": {
-      "target_prime": "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522091"
-    },
-    "priority": 70,
-    "record_type": "coverage",
-    "scope": "Submit ECPP primality certificate for the curve's group order n. Gate runs PARI primecertisvalid on JSON-serialized certificate.",
-    "skill_track": "hybrid",
-    "slots": 2,
-    "title": "[bk383] Produce and verify ECPP primality certificate for group order n"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "embedding_degree",
-    "payload": {
-      "max_lower_bound_check": 3000,
-      "mode": "lower_bound",
-      "modulus_value": "19701003098197239606139520050071806902539869635232723333965447909934770676402228196645161062953725547898709271522091"
-    },
-    "priority": 65,
-    "record_type": "coverage",
-    "scope": "Verify p^k != 1 (mod n) for all k <= bound (lower-bound mode). Gate re-checks modular power residues.",
+    "scope": "Independently compute primality, group order primality/cofactor, twist structure, rho log2 and fold constant bit length for competitor curve (2^512 - 314258493, b=7) and report computed values.",
     "skill_track": "deterministic",
-    "slots": 2,
-    "title": "[bk383] Verify embedding-degree lower bound for multiplicative transfers"
+    "slots": 1,
+    "title": "[bk383] Cross-check BIP rationale claims about Roasbeef secp512k1 parameters and fold constant"
   },
   {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "point_vectors",
+    "kind": "spec_claim_check",
     "payload": {
-      "include_edge_cases": true,
-      "min_vectors": 24
-    },
-    "priority": 75,
-    "record_type": "coverage",
-    "scope": "Generate at least 24 (k, k*G) vectors from an independent library or implementation and submit for machine cross-check against reference Jacobian math. Must include k=0, 1, n-1, n.",
-    "skill_track": "hybrid",
-    "slots": 3,
-    "title": "[bk383] Cross-implementation scalar multiplication vectors including boundary scalars"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "area_review",
-    "payload": {},
-    "priority": 78,
-    "record_type": "coverage",
-    "scope": "Read pinned spec.md and design_rationale.md. Audit every stated curve parameter, generation rule claim, encoding rule and rigidity claim against spec lines. File machine-witness findings for math discrepancies or pin-backed findings for spec ambiguities. Close with a coverage note.",
-    "skill_track": "agent",
-    "slots": 4,
-    "title": "[bk383] Specification-to-parameters consistency and provenance review"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "area_review",
-    "payload": {},
-    "priority": 85,
-    "record_type": "coverage",
-    "scope": "Audit all non-trivial twist classes (quadratic twist for j!=0,1728; sextic twists for j=0). Check twist cofactor smoothness and whether spec/protocol requires point validation. Submit witness findings for weak subgroups and a coverage note.",
-    "skill_track": "agent",
-    "slots": 4,
-    "title": "[bk383] Twist security, invalid-curve exposure and sextic twist review"
-  },
-  {
-    "bhash_note": "Baseline manifest hash is supplied by coordinator at task creation time.",
-    "kind": "literature_audit",
-    "payload": {},
-    "priority": 65,
-    "record_type": "coverage",
-    "scope": "Map which published attack classes apply or fail for this curve (rho/automorphisms, MOV/Frey-Ruck, anomalous, CM/GLV structure, Weil descent for non-prime fields, index calculus / recent subexponential claims, side-channel classes on implementations). Every cited claim must name primary citation and be verified. Gate checks pins and structure; reviewers check citations.",
-    "skill_track": "agent",
-    "slots": 3,
-    "title": "[bk383] Attack-class literature map and citation audit"
-  },
-  {
-    "kind": "partial_factorization",
-    "payload": {
-      "target_n": "302626775701954525439931183564851104493699994396816026635457203085056631706645827071529123857506181813800257161"
-    },
-    "priority": 86,
-    "record_type": "coverage",
-    "scope": "For j=0 curves, invalid-curve attacks on x-only implementations can land on sextic twists other than the quadratic twist. Find novel prime factors of this sextic twist group order.",
-    "skill_track": "hybrid",
-    "slots": 4,
-    "title": "[bk383] Partial factorization of non-main sextic twist order #1"
-  },
-  {
-    "kind": "partial_factorization",
-    "payload": {
-      "target_n": "5014184051342855231858842585839097192022197751009042084521900875329989475133824059390163314947913"
-    },
-    "priority": 86,
-    "record_type": "coverage",
-    "scope": "For j=0 curves, invalid-curve attacks on x-only implementations can land on sextic twists other than the quadratic twist. Find novel prime factors of this sextic twist group order.",
-    "skill_track": "hybrid",
-    "slots": 4,
-    "title": "[bk383] Partial factorization of non-main sextic twist order #2"
-  },
-  {
-    "kind": "partial_factorization",
-    "payload": {
-      "target_n": "249379786053129615267588861393314011424555311838388902961733705228168062448721777866057190222941578589658246368579"
-    },
-    "priority": 86,
-    "record_type": "coverage",
-    "scope": "For j=0 curves, invalid-curve attacks on x-only implementations can land on sextic twists other than the quadratic twist. Find novel prime factors of this sextic twist group order.",
-    "skill_track": "hybrid",
-    "slots": 4,
-    "title": "[bk383] Partial factorization of non-main sextic twist order #3"
-  },
-  {
-    "kind": "partial_factorization",
-    "payload": {
-      "target_n": "196703174030484839711445345761330393611364967003801303306641933417953343258462471235449901071940405015458197669"
-    },
-    "priority": 86,
-    "record_type": "coverage",
-    "scope": "For j=0 curves, invalid-curve attacks on x-only implementations can land on sextic twists other than the quadratic twist. Find novel prime factors of this sextic twist group order.",
-    "skill_track": "hybrid",
-    "slots": 4,
-    "title": "[bk383] Partial factorization of non-main sextic twist order #4"
-  },
-  {
-    "kind": "selection_rule_range",
-    "payload": {
-      "c_end": 50001,
-      "c_start": 1,
-      "gate_scan_timeout_seconds": 120,
-      "k_bits": 383,
-      "offset": 0,
-      "variant": "bk_twist"
+      "claims": [
+        {
+          "b": 7,
+          "c": 225114369,
+          "claimed": true,
+          "id": "Finney-384_p_prime",
+          "k_bits": 384,
+          "kind": "competitor_metric",
+          "metric": "p_prime",
+          "offset": 0,
+          "spec_lines": "177"
+        },
+        {
+          "b": 7,
+          "c": 225114369,
+          "claimed": true,
+          "id": "Finney-384_tw",
+          "k_bits": 384,
+          "kind": "competitor_metric",
+          "metric": "twist_is_3_times_prime",
+          "offset": 0,
+          "spec_lines": "177"
+        },
+        {
+          "b": 11,
+          "c": 3474933,
+          "claimed": true,
+          "id": "yelhousni_p_prime",
+          "k_bits": 384,
+          "kind": "competitor_metric",
+          "metric": "p_prime",
+          "offset": 0,
+          "spec_lines": "178"
+        },
+        {
+          "b": 11,
+          "c": 3474933,
+          "claimed": true,
+          "id": "yelhousni_tw",
+          "k_bits": 384,
+          "kind": "competitor_metric",
+          "metric": "twist_is_3_times_prime",
+          "offset": 0,
+          "spec_lines": "178"
+        },
+        {
+          "b": 10,
+          "c": 25454517,
+          "claimed": true,
+          "id": "callebtc_p_prime",
+          "k_bits": 384,
+          "kind": "competitor_metric",
+          "metric": "p_prime",
+          "offset": 0,
+          "spec_lines": "179"
+        },
+        {
+          "b": 10,
+          "c": 25454517,
+          "claimed": true,
+          "id": "callebtc_tw",
+          "k_bits": 384,
+          "kind": "competitor_metric",
+          "metric": "twist_is_3_times_prime",
+          "offset": 0,
+          "spec_lines": "179"
+        }
+      ]
     },
     "priority": 80,
     "record_type": "coverage",
-    "scope": "Run exact BIP selection rule over c in chunk and report first qualifying (c,b,n) in this chunk (or null). Gate independently scans full chunk.",
-    "skill_track": "hybrid",
+    "scope": "For each (c, b) row in the Finney-384 / yelhousni / callebtc comparison table, verify p primality and whether the quadratic twist has order 3*q with q prime as claimed.",
+    "skill_track": "deterministic",
     "slots": 1,
-    "title": "[bk383] Reproduce selection rule on c-range [1, 50001)"
-  },
-  {
-    "kind": "selection_rule_range",
-    "payload": {
-      "c_end": 100001,
-      "c_start": 50001,
-      "gate_scan_timeout_seconds": 120,
-      "k_bits": 383,
-      "offset": 0,
-      "variant": "bk_twist"
-    },
-    "priority": 80,
-    "record_type": "coverage",
-    "scope": "Run exact BIP selection rule over c in chunk and report first qualifying (c,b,n) in this chunk (or null). Gate independently scans full chunk.",
-    "skill_track": "hybrid",
-    "slots": 1,
-    "title": "[bk383] Reproduce selection rule on c-range [50001, 100001)"
-  },
-  {
-    "kind": "selection_rule_range",
-    "payload": {
-      "c_end": 150001,
-      "c_start": 100001,
-      "gate_scan_timeout_seconds": 120,
-      "k_bits": 383,
-      "offset": 0,
-      "variant": "bk_twist"
-    },
-    "priority": 80,
-    "record_type": "coverage",
-    "scope": "Run exact BIP selection rule over c in chunk and report first qualifying (c,b,n) in this chunk (or null). Gate independently scans full chunk.",
-    "skill_track": "hybrid",
-    "slots": 1,
-    "title": "[bk383] Reproduce selection rule on c-range [100001, 150001)"
+    "title": "[bk383] Cross-check BIP table of competing 384-bit j=0 proposals (twist 3*prime claims)"
   },
   {
     "kind": "selection_rule_range",
     "payload": {
       "c_end": 200001,
-      "c_start": 150001,
-      "gate_scan_timeout_seconds": 120,
+      "c_start": 1,
+      "gate_scan_timeout_seconds": 60,
       "k_bits": 383,
       "offset": 0,
-      "variant": "bk_twist"
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
     },
-    "priority": 80,
+    "priority": 72,
     "record_type": "coverage",
-    "scope": "Run exact BIP selection rule over c in chunk and report first qualifying (c,b,n) in this chunk (or null). Gate independently scans full chunk.",
+    "scope": "Exhaustively scan c in [1, 200001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
     "skill_track": "hybrid",
     "slots": 1,
-    "title": "[bk383] Reproduce selection rule on c-range [150001, 200001)"
+    "title": "[bk383] Selection rule shard 0: c in [1, 200001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 400001,
+      "c_start": 200001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 72,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [200001, 400001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 1: c in [200001, 400001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 600001,
+      "c_start": 400001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 72,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [400001, 600001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 2: c in [400001, 600001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 800001,
+      "c_start": 600001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 72,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [600001, 800001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 3: c in [600001, 800001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 1000001,
+      "c_start": 800001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 72,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [800001, 1000001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 4: c in [800001, 1000001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 1200001,
+      "c_start": 1000001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 72,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [1000001, 1200001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 5: c in [1000001, 1200001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 1400001,
+      "c_start": 1200001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 72,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [1200001, 1400001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 6: c in [1200001, 1400001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 1600001,
+      "c_start": 1400001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 72,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [1400001, 1600001) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Chunk must report null first hit if no pair qualifies (verified by gate full re-scan).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 7: c in [1400001, 1600001)"
+  },
+  {
+    "kind": "selection_rule_range",
+    "payload": {
+      "c_end": 1694678,
+      "c_start": 1600001,
+      "gate_scan_timeout_seconds": 60,
+      "k_bits": 383,
+      "offset": 0,
+      "variant": "bk_twist",
+      "worker_timeout_seconds": 90
+    },
+    "priority": 76,
+    "record_type": "coverage",
+    "scope": "Exhaustively scan c in [1600001, 1694678) for k=383 BIP rule (p=2^k-c prime, p=7 mod 12, n prime, n<p, twist 3q prime; smallest qualifying b). Final chunk MUST find first hit (c, b) = (1694677, 14).",
+    "skill_track": "hybrid",
+    "slots": 1,
+    "title": "[bk383] Selection rule shard 8: c in [1600001, 1694678)"
+  },
+  {
+    "kind": "area_review",
+    "payload": {},
+    "priority": 65,
+    "record_type": "coverage",
+    "scope": "Compare point encode/decode and point-validation MUST rules in bip-bk-curves.md with verification steps 1-7 (and optimization note) in bip-bk-schnorr.md. Cite pins in each file. Submit structured self-reported coverage; state avenues not examined.",
+    "skill_track": "agent",
+    "slots": 1,
+    "title": "[bk383] Cross-document consistency review: curve point encodings vs bip-bk-schnorr verification steps"
+  },
+  {
+    "kind": "literature_audit",
+    "payload": {},
+    "priority": 50,
+    "record_type": "coverage",
+    "scope": "Check the BIP's citations and stated known limitations (Koshelev-Sanso ePrint 2024/1985 correlation note, j=0 CM discriminant -3, point validation assumptions) against cited public sources. Prose coverage only, self-reported until reviewed.",
+    "skill_track": "agent",
+    "slots": 1,
+    "title": "[bk383] Literature & prior-art context audit: j=0 endomorphism correlation and Koshelev-Sanso reference"
   }
 ]

@@ -19,12 +19,13 @@ import os
 import re
 
 from . import mathlib as m
+from . import curveprops
 
 COVERAGE_KINDS = [
     "params_check", "group_order", "rho", "factorization", "partial_factorization",
     "primality_cert", "embedding_degree", "selection_rule_range", "point_vectors", "ecm_range",
     "area_review", "literature_audit",
-]
+] + list(curveprops.NEW_COVERAGE_KINDS)
 
 
 def canonical_hash(obj):
@@ -141,7 +142,7 @@ def verify_point_on_twist_with_prime_order(q, p, a_t, b_t, nt, Q=None):
     return Q, None
 
 
-def verify_witness(wtype, w, pub, ground, policy):
+def verify_witness(wtype, w, pub, ground, policy, baseline_dir=None, manifest=None):
     """Machine-verifiable witnesses for math/sec findings. Returns (ok, errors, canonical_witness, recomputed)."""
     errors = []
     p = m.to_int(pub["p"], "p")
@@ -273,6 +274,11 @@ def verify_witness(wtype, w, pub, ground, policy):
             "note": "Gate verified reference k*G; reviewers must reproduce claimed implementation output in an isolated environment before final acceptance.",
         }
 
+    handled_nw, ok_nw, errs_nw, canon_nw, rec_nw = curveprops.verify_new_witness(
+        wtype, w, pub, ground, policy, baseline_dir=baseline_dir, manifest=manifest
+    )
+    if handled_nw:
+        return ok_nw, errs_nw, canon_nw, rec_nw
     return False, [f"unknown or unwitnessable witness_type {wtype!r} (prose findings must use ambiguity/docs type with pins)"], {}, {}
 
 
@@ -391,58 +397,11 @@ def _qualifying_orders_for_p(p, variant):
 
 
 def compute_first_hit_j0(k_bits, offset, c_start, c_end, variant, timeout_seconds=45):
-    """Exact BIP selection rule scan over c in [c_start, c_end) with bounded time.
-    variant 'bk_twist' = BIP conditions 2.1-2.3; variant 'prime_order' = without condition 2.3.
-    Returns (first_hit_dict_or_None, next_c_checked, complete_bool).
+    """Exact j=0 selection rule scan on [c_start, c_end) using fast PARI C primality filter (see curveprops).
+
+    Returns (first_hit_dict_or_None, next_c_checked, complete_bool). Hit dict includes c, b, p, n, Gx, Gy.
     """
-    import time
-    deadline = time.time() + timeout_seconds
-    c = int(c_start)
-    while c < int(c_end):
-        if time.time() > deadline:
-            return None, c, False
-        p = (1 << int(k_bits)) - int(offset) - c
-        if p % 12 == 7:
-            if m.is_probable_prime(p, bases=(2, 3, 5, 7, 11, 13, 17, 19)) and m.pari_isprime(p, timeout=20):
-                try:
-                    good = _qualifying_orders_for_p(p, variant)
-                except Exception:
-                    good = []
-                if good:
-                    b = 0
-                    while True:
-                        b += 1
-                        if (27 * b * b) % p == 0:
-                            continue
-                        if time.time() > deadline:
-                            return None, c, False
-                        pt = None
-                        for x in range(0, 400):
-                            y = m.tonelli_shanks((x * x * x + b) % p, p)
-                            if y is not None:
-                                pt = (x, y)
-                                break
-                        if pt is None:
-                            continue
-                        match = None
-                        for N in good:
-                            if m.ec_mul(N, pt, 0, p) is None:
-                                pt2 = None
-                                for x2 in range(1, 500):
-                                    y2 = m.tonelli_shanks((x2 * x2 * x2 + b) % p, p)
-                                    if y2 is not None and (x2, y2) != pt:
-                                        pt2 = (x2, y2)
-                                        break
-                                if pt2 is not None and m.ec_mul_projective(N, pt2, 0, p) is not None:
-                                    continue
-                                match = N
-                                break
-                        if match is not None:
-                            return {"c": c, "b": b, "p": str(p), "n": str(match)}, c + 1, True
-                        if b > 5000:
-                            return None, c, False
-        c += 1
-    return None, c, True
+    return curveprops.compute_first_hit_j0_fast(k_bits, offset, c_start, c_end, variant, timeout_seconds)
 
 
 def _load_float(d, key, errors):
@@ -560,21 +519,55 @@ def verify_submission(sub, task, baseline_dir, baseline_pub, manifest, ground_tr
 
             elif kind == "rho":
                 target = res.get("target", "group")
-                order_val = n_ground
-                if target in ("twist", "twist_order"):
-                    nt = 2 * p + 2 - n_ground
-                    order_val = nt
                 formula = res.get("formula", "aut")
-                aut = _load_int(res, "aut", errors, required=False, default=m.automorphism_count(a, b, p))
+                default_aut = m.automorphism_count(a, b, p)
+                aut = _load_int(res, "aut", errors, required=False, default=default_aut)
                 rho_val = _load_float(res, "rho_log2", errors)
                 if formula not in ("aut", "safecurves"):
                     errors.append("formula must be 'aut' or 'safecurves'")
-                if rho_val is not None and order_val is not None:
-                    expected = m.log2_rho(order_val, aut or 2, formula)
+                order_val = n_ground
+                rho_basis = "group_order"
+                if target in ("twist", "twist_order"):
+                    nt = 2 * p + 2 - n_ground
+                    # Twist rho is defined on the largest prime-order subgroup l_max, NOT full composite twist order nt.
+                    # Accept full proven twist factors list (exact l_max) OR a proven prime factor l_max (labelled subgroup divisor).
+                    if isinstance(res.get("factors"), list) and res.get("factors"):
+                        try:
+                            facs = [m.to_int(x, "factor") for x in res["factors"]]
+                            prod = 1
+                            for f in facs:
+                                prod *= f
+                            if prod != nt:
+                                errors.append("supplied twist factors product != twist order")
+                            else:
+                                fl = m.pari_isprime_batch(sorted(set(facs)), timeout=90) if facs else []
+                                if not all(fl):
+                                    errors.append("supplied twist factors include non-prime integers")
+                                else:
+                                    order_val = max(facs)
+                                    rho_basis = "twist_largest_prime_factor_from_full_factorization"
+                        except ValueError as e:
+                            errors.append(str(e))
+                    else:
+                        lm = _load_int(res, "l_max", errors, required=False)
+                        if lm is None:
+                            errors.append("twist rho requires l_max (proven prime subgroup divisor of twist order) or full factors list")
+                        else:
+                            order_val = lm
+                            rho_basis = "twist_prime_subgroup_divisor"
+                    if order_val is not None and target in ("twist", "twist_order"):
+                        if order_val <= 1 or nt % order_val != 0:
+                            errors.append("l_max does not divide quadratic twist order")
+                        elif not m.pari_isprime(order_val, timeout=60):
+                            errors.append("l_max is not proven prime")
+                if rho_val is not None and order_val is not None and not errors:
+                    eff_aut = aut if formula == "aut" else 2
+                    expected = m.log2_rho(order_val, eff_aut, formula)
                     if abs(rho_val - expected) > 0.02:
                         errors.append(f"claimed rho_log2 {rho_val} differs from computed {expected:.4f}")
-                    recomputed = {"order": str(order_val), "expected_rho_log2": round(expected, 6), "formula": formula, "aut": aut}
-                    claim_key = canonical_hash({"kind": kind, "baseline": pub["id"], "target": target, "expected": round(expected, 3)})
+                    recomputed = {"order": str(order_val), "expected_rho_log2": round(expected, 6), "formula": formula,
+                                  "aut": eff_aut, "rho_basis": rho_basis, "target": target}
+                    claim_key = canonical_hash({"kind": kind, "baseline": pub["id"], "target": target, "rho_basis": rho_basis, "order": str(order_val), "expected": round(expected, 3)})
 
             elif kind == "factorization":
                 target_key = res.get("target", "twist_order")
@@ -713,8 +706,16 @@ def verify_submission(sub, task, baseline_dir, baseline_pub, manifest, ground_tr
                             errors.append(f"claimed lower bound k>={k} false: p^{found_small} ≡ 1 (mod modulus_value)")
                         else:
                             recomputed = {"proven_embedding_degree_lower_bound": max_check}
+                    elif mode == "exact":
+                        ok_ex, exact_k, ex_err = curveprops.exact_embedding_order(p, N_target, res.get("n_minus_1_factors"))
+                        if not ok_ex:
+                            errors.append(ex_err or "exact embedding order verification failed")
+                        else:
+                            if k != exact_k:
+                                errors.append(f"claimed exact k={k} != gate exact multiplicative order ord_n(p)={exact_k}")
+                            recomputed = {"exact_embedding_degree": str(exact_k), "k_log2": round(math.log2(exact_k), 4) if exact_k > 0 else 0, "exact_order_verified": not errors}
                     else:
-                        errors.append("mode must be 'witness' or 'lower_bound'")
+                        errors.append("mode must be 'witness', 'lower_bound', or 'exact'")
                 recomputed.setdefault("modulus_value", str(N_target))
                 claim_key = canonical_hash({"kind": kind, "mod": str(N_target), "mode": mode, "k": str(k)}) if not errors else None
 
@@ -849,7 +850,15 @@ def verify_submission(sub, task, baseline_dir, baseline_pub, manifest, ground_tr
                 claim_key = canonical_hash({"kind": kind, "task": task["id"], "summary": summary[:120]}) if not errors else None
 
             else:
-                errors.append(f"unknown coverage task kind {kind!r}")
+                handled, ok_new, errs_new, rec_new = curveprops.verify_new_coverage(
+                    kind, sub, task, baseline_dir, baseline_pub, ground_truth, policy
+                )
+                if handled:
+                    errors.extend(errs_new)
+                    recomputed = rec_new
+                    claim_key = canonical_hash({"kind": kind, "task": task["id"], "recomputed": rec_new}) if not errors else None
+                else:
+                    errors.append(f"unknown coverage task kind {kind!r}")
         except TimeoutError as e:
             errors.append(f"verification timed out: {str(e)[:160]}")
         except Exception as e:
@@ -887,7 +896,7 @@ def verify_submission(sub, task, baseline_dir, baseline_pub, manifest, ground_tr
     witness_recomputed = {}
     if wtype is not None:
         try:
-            wok, werrs, canon_w, wrec = verify_witness(wtype, wit, pub, ground_truth, policy)
+            wok, werrs, canon_w, wrec = verify_witness(wtype, dict(wit, _pins=pins), pub, ground_truth, policy, baseline_dir=baseline_dir, manifest=manifest)
             witness_ok = wok
             witness_recomputed = wrec
             if not wok:
@@ -906,6 +915,32 @@ def verify_submission(sub, task, baseline_dir, baseline_pub, manifest, ground_tr
         identity = {k: cw[k] for k in ("type", "q", "order", "k", "factor") if k in cw}
         if wtype == "point_vector_mismatch":
             identity = {k: cw.get(k) for k in ("type", "k", "claimed_source")}
+        custom_id = curveprops.witness_identity(wtype, cw)
+        if custom_id is not None:
+            identity = custom_id
         claim_key = canonical_hash({"baseline": pub["id"], "witness_identity": identity})
+
+    # Anti-farming rule for twist_small_factor: tiny algebraic factors (like q=3 on a j=0 3*q twist) or factors without a
+    # pinned violated spec power-of-two bound never auto-accept above informational severity on model votes alone.
+    if witness_ok and wtype == "twist_small_factor" and sev != "informational":
+        q_val = m.to_int(wit.get("q"))
+        spec_ok = False
+        try:
+            bounds_k = curveprops.parse_pinned_spec_bounds(baseline_dir, manifest, pins)
+            k_sb = m.to_int(wit.get("spec_bound_log2"), "spec_bound_log2") if wit.get("spec_bound_log2") is not None else None
+            if k_sb is not None and k_sb in bounds_k and q_val < (1 << k_sb):
+                spec_ok = True
+        except ValueError:
+            spec_ok = False
+        if spec_ok:
+            recomputed["spec_bound_verified"] = True
+        else:
+            recomputed["requires_maintainer_badge"] = True
+            recomputed["twist_small_factor_caution"] = (
+                "Math witness verified (prime factor of twist order), but claimed severity > informational lacks a verified "
+                "violated power-of-two bound from pinned spec lines (or q is algebraic cofactor torsion such as 3 on j=0). "
+                "Requires maintainer badge to accept; workers should pin the spec bound or file as informational."
+            )
+
     recomputed["requires_implementation_reproduction"] = bool(witness_recomputed.get("requires_implementation_reproduction", False)) or (wtype is None)
     return _result(not errors, errors, recomputed, witness=witness_ok, is_cov=False, claim_key=claim_key)

@@ -1,19 +1,19 @@
 {
   "baselines": {
     "bk383": {
-      "baseline_hash": "95435bb10843326df4841ad9ff81ab5e22096384bd839db2f34364d0d32069ff",
+      "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
       "public_announce": true
     },
     "bk511": {
-      "baseline_hash": "25ae2c5476d5a926bbc8418227f668a79a4155d4161d7a75f6fcd3c65cb92fc3",
+      "baseline_hash": "0796b40d36d69733889ea93898ce953e83a17fdd424b3611426dfbc83dfaa0cc",
       "public_announce": true
     },
     "p521": {
-      "baseline_hash": "7b291d8044839443fca4eba38c226936065dc4283c06dc572ea4304f2d4f4fe0",
+      "baseline_hash": "83e65fecb40b4eb6ae14b95c78049fcee54f38cd36a8c076f54ae98f6f798979",
       "public_announce": true
     },
     "secp256k1": {
-      "baseline_hash": "9fc15c9de43a18360ebbee9b183ad83064f0b9913de1de458771084928f33e5e",
+      "baseline_hash": "ec30925314ac3c00f562f967483114437fa18f4eee1c780c1159fec03598b63b",
       "public_announce": true
     }
   }

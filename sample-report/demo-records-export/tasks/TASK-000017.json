@@ -1,0 +1,19 @@
+{
+  "completed_slots": 0,
+  "created_at": 1798381979.8812,
+  "guardrail_count": 0,
+  "guardrail_hold": 0,
+  "id": "TASK-000017",
+  "kind": "factorization",
+  "payload": {
+    "target": "twist_order"
+  },
+  "priority": 80,
+  "record_type": "coverage",
+  "scope": "Scope [demo] Twist factorization demo lease",
+  "skill_track": "hybrid",
+  "slots": 4,
+  "status": "open",
+  "target_id": "secp256k1",
+  "title": "[demo] Twist factorization demo lease"
+}

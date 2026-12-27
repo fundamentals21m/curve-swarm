@@ -1,6 +1,6 @@
 {
   "version": "curve-policy-0.1.0",
-  "protocol_version": "0.2.0",
+  "protocol_version": "0.3.0",
   "gate_witness": {
     "twist_small_factor_max_q_log2": 128
   },
@@ -105,7 +105,13 @@
       "area_review": 8,
       "literature_audit": 12,
       "unsolicited-finding": 1,
-      "review": 2
+      "review": 2,
+      "glv_check": 2,
+      "generator_rule": 1,
+      "point_encoding_vectors": 2,
+      "schnorr_vectors": 2,
+      "verify_upstream_certs": 2,
+      "spec_claim_check": 4
     },
     "no_progress_minutes": {
       "default": 20,

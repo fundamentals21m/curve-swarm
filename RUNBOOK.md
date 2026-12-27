@@ -51,8 +51,9 @@ export PYTHONPATH=/srv/curve-swarm/app
 DB=/srv/curve-swarm/state/swarm.db
 
 python3 -m server.admin --db $DB init
-# Seed the 4 public baselines (secp256k1, p521, bk383, bk511). Safe to re-run (dedups by target_id, kind, title):
-python3 -m server.admin --db $DB seed-tasks
+# Seed the primary crowd board (bk383 + bk511 primary with spec/Schnorr/GLV/selection tasks, secp256k1 calibration control).
+# Safe to re-run (dedups by target_id, kind, title). To also seed the minimal p521 reference seed, run plain `seed-tasks`:
+python3 -m server.admin --db $DB seed-tasks --baselines bk383,bk511,secp256k1
 
 # Add a partial-factorization task on any composite cofactor you want the crowd to chip at:
 python3 -m server.admin --db $DB add-task --target bk383 --kind partial_factorization \

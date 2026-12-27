@@ -1,19 +1,23 @@
 {
-  "completed_slots": 0,
-  "created_at": 1798221390.9622242,
+  "completed_slots": 1,
+  "created_at": 1798381971.964682,
   "guardrail_count": 0,
   "guardrail_hold": 0,
   "id": "TASK-000005",
-  "kind": "factorization",
+  "kind": "verify_upstream_certs",
   "payload": {
-    "target": "twist_order"
+    "files": [
+      "certs/upstream_bk383_p.json",
+      "certs/upstream_bk383_n.json",
+      "certs/upstream_bk383_twist_q.json"
+    ]
   },
-  "priority": 80,
+  "priority": 90,
   "record_type": "coverage",
-  "scope": "Scope [demo] Twist factorization task",
-  "skill_track": "hybrid",
-  "slots": 4,
-  "status": "open",
-  "target_id": "secp256k1",
-  "title": "[demo] Twist factorization task"
+  "scope": "Scope [demo] [bk383] Independently verify upstream PARI ECPP certificates against pinned curve targets",
+  "skill_track": "deterministic",
+  "slots": 1,
+  "status": "completed",
+  "target_id": "bk383",
+  "title": "[demo] [bk383] Independently verify upstream PARI ECPP certificates against pinned curve targets"
 }

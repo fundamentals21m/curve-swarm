@@ -1,56 +1,47 @@
 {
   "admin_decided": 0,
-  "claim_key": null,
+  "claim_key": "54efbfe1940bd37d8fd81faf338338abef077e7d7b64c04eec7840ff0d7b80d9",
   "claimed_severity": null,
   "contributor_id": "demo-alice",
-  "created_at": 1798221390.2470028,
-  "decided_at": 1798221390.2470028,
+  "created_at": 1798381971.4445922,
+  "decided_at": 1798381971.4445922,
   "decided_severity": null,
   "dedup_of": null,
   "family_group": "anthropic",
   "gate": {
-    "claim_key": null,
+    "claim_key": "54efbfe1940bd37d8fd81faf338338abef077e7d7b64c04eec7840ff0d7b80d9",
     "errors": [],
     "is_coverage": true,
     "pass": true,
     "recomputed": {
-      "p_prime": true,
-      "verified_fields": [
-        "p",
-        "a",
-        "b",
-        "Gx",
-        "Gy"
-      ]
+      "generator_rule_verified": true,
+      "rule": "smallest_positive_x_even_y"
     },
     "witness_verified": true
   },
   "id": "C-000002",
-  "kind": "params_check",
+  "kind": "generator_rule",
   "lease_id": "LSE-000002",
   "model_family": "claude-opus-4",
   "payload": {
-    "baseline_hash": "95435bb10843326df4841ad9ff81ab5e22096384bd839db2f34364d0d32069ff",
+    "baseline_hash": "53c72244eb1bdf7e55afa10542ee5f3dc538695a591c3f1d9c208b34bac920e4",
     "baseline_id": "bk383",
-    "kind": "params_check",
+    "kind": "generator_rule",
     "lease_id": "LSE-000002",
     "model_family": "claude-opus-4",
     "record_type": "coverage",
     "result": {
-      "Gx": "0x3",
-      "Gy": "0x5d03d637b109e79873cc7854abd9d351fbcb19b042897d1f8837103e47e5db40163cea4797fde52cfe623d25f0a29458",
-      "a": "0x0",
-      "b": "0xe",
-      "p": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6242b"
+      "Gx": "3",
+      "Gy": "14316316843264254929011856910389197249792713301622298506998399700066851217890286061136381616302926075649411369833560"
     },
-    "summary": "Verified params_check on bk383 via exact recomputation (demo record)",
+    "summary": "Generator point derivation rule (smallest_positive_x_even_y) verified for bk383",
     "task_id": "TASK-000002"
   },
   "record_type": "coverage",
   "review_round": 1,
   "status": "verified",
-  "summary": "Verified params_check on bk383 via exact recomputation (demo record)",
+  "summary": "Generator point derivation rule (smallest_positive_x_even_y) verified for bk383",
   "target_id": "bk383",
   "task_id": "TASK-000002",
-  "updated_at": 1798221390.2470028
+  "updated_at": 1798381971.4445922
 }
